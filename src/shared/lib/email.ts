@@ -261,20 +261,13 @@ function divider(): string {
 // ── Templates ──────────────────────────────────────────────────────
 
 // 1. Contact → user confirmation
-export async function sendContactUser(to: string, data: {
-  name: string
-  email: string
-  message: string
-}) {
+export async function sendContactUser(to: string) {
   const html = wrap(
     h1(isRu ? 'Мы получили ваше сообщение' : 'We received your message') +
     p(isRu
       ? 'Спасибо за обращение! Мы рассмотрим ваш запрос и ответим в течение одного рабочего дня.'
       : "Thanks for reaching out! We'll review your request and get back to you within one business day."
     ) +
-    divider() +
-    field(isRu ? 'Ваше сообщение' : 'Your message', data.message) +
-    divider() +
     p(isRu
       ? `Если у вас есть вопросы, вы можете ответить на это письмо или написать нам на ${mailto()}.`
       : `If you have any questions in the meantime, you can reply to this email or contact us at ${mailto()}.`

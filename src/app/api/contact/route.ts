@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     after(async () => {
       const results = await Promise.allSettled([
         sendContactAdmin({ name, email, message }),
-        sendContactUser(email, { name, email, message }),
+        sendContactUser(email),
         notifyTelegram({
           title: 'Новая заявка',
           fields: [
