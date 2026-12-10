@@ -172,6 +172,7 @@ $header-mobile: 57px;
 
   // Photo heroes carry longer, hand-broken titles.
   .withImage & { max-width: 760px; }
+  .withImage &:has(.lg) { max-width: 900px; }
 
   &:has(.sm) { max-width: 460px; }
 }

@@ -10,6 +10,7 @@ import { visiblePublishedResearchWhere } from '@/shared/lib/visible-research-whe
 import { visiblePublicAuditWhere } from '@/shared/lib/public-audit-where'
 import { visibleCaseWhere } from '@/shared/lib/visible-case-where'
 import { methodologyContent } from '@/shared/content/methodology'
+import { TOKENIZATION_COUNTRIES } from '@/shared/content/tokenization'
 import { getEventsEnabled } from '@/shared/lib/getEventsEnabled'
 import { visibleEventWhere } from '@/shared/lib/visible-event-where'
 import { getNonEmptyBlogCategories } from '@/shared/lib/blog-nav-categories'
@@ -73,6 +74,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [
           { url: `${BASE}/product/digital-assets`, lastModified: staticDate, priority: 0.8 },
           { url: `${BASE}/product/digital-assets/owners-guide`, lastModified: staticDate, priority: 0.5 },
+          ...TOKENIZATION_COUNTRIES.map((country) => ({
+            url: `${BASE}/product/tokenization/${country}`,
+            lastModified: staticDate,
+            priority: 0.7,
+          })),
         ]
       : []),
     { url: `${BASE}/product/tokenization-readiness`, lastModified: staticDate, priority: 0.8 },
@@ -82,6 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/product/workshop`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/learn/token-vesting-benchmarks`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/${methodologyContent.slug}`, lastModified: new Date(methodologyContent.updatedAt), priority: 0.8 },
+    { url: `${BASE}/methodology/rwa`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/about`,          lastModified: staticDate, priority: 0.6 },
     { url: `${BASE}/contact`,        lastModified: staticDate, priority: 0.5 },
     { url: `${BASE}/privacy-policy`, lastModified: staticDate, priority: 0.3 },

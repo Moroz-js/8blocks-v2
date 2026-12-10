@@ -1,0 +1,447 @@
+@use '@/shared/ds/styles' as *;
+
+// Mockup: the structures, the nudge and the limits share a 918px column.
+$column: 918px;
+
+@mixin column {
+  @include ds-container;
+  max-width: calc(#{$column} + 2 * #{$ds-margin});
+}
+
+// ── Facts under the hero ────────────────────────────────────────────
+.facts {
+  @include ds-container;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 22px;
+
+  @include ds-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 176px;
+  padding: $ds-space-7 20px;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+  text-align: center;
+}
+
+.factValue {
+  @include ds-h3;
+  color: $ds-text;
+  white-space: nowrap;
+}
+
+.factLabel {
+  @include ds-text-sm;
+  color: $ds-text-link;
+}
+
+// ── Nudge ───────────────────────────────────────────────────────────
+.nudgeWrap {
+  @include column;
+  margin-top: calc(#{$ds-inner-gap} - #{$ds-block-gap} / 2);
+
+  @include ds-tablet { margin-top: calc(#{$ds-inner-gap} - #{$ds-block-gap-tablet} / 2); }
+  @include ds-mobile { margin-top: calc(#{$ds-inner-gap-mobile} - #{$ds-block-gap-mobile} / 2); }
+}
+
+.nudge {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $ds-space-7;
+  padding: $ds-space-6 $ds-space-7;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: $ds-space-5 20px;
+  }
+}
+
+.nudgeTitle {
+  @include ds-h5;
+  color: $ds-text;
+}
+
+// ── Two paths by issue size ─────────────────────────────────────────
+.limitsSection {
+  @include column;
+  @include ds-block-spacing;
+  display: flex;
+  flex-direction: column;
+  gap: $ds-inner-gap;
+
+  @include ds-mobile { gap: $ds-inner-gap-mobile; }
+}
+
+.limitsTitle {
+  @include ds-h4;
+  color: $ds-text;
+  text-align: center;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.limit {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-7;
+  padding: 30px;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-mobile { padding: $ds-space-5 20px; }
+}
+
+.limitCost,
+.limitMain {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.limitLabel {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+}
+
+.limitPrice {
+  @include ds-h5;
+  color: $ds-text;
+}
+
+.limitValue {
+  @include ds-h2;
+  color: $ds-text;
+}
+
+.limitText {
+  @include ds-text-sm;
+  color: $ds-text;
+}
+
+.limitDocs {
+  @include ds-text-sm;
+  margin-top: auto;
+  color: $ds-text-faint;
+
+  ul {
+    padding-left: 14px;
+    list-style: disc;
+  }
+}
+
+.limitsNote {
+  @include ds-text-sm;
+  margin-top: calc(16px - #{$ds-inner-gap});
+  color: $ds-text-muted;
+  text-align: center;
+}
+
+// ── Infrastructure ──────────────────────────────────────────────────
+.logos {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+
+  @include ds-tablet { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  @include ds-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+.logoCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $ds-space-5;
+  height: 170px;
+  padding: $ds-space-5 20px 27px;
+  border-radius: $ds-radius-md;
+  background-color: $ds-surface;
+}
+
+.logoArt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+// Partner art in one neutral grey, as in the mockup.
+.logo {
+  display: block;
+  flex-shrink: 0;
+  filter: grayscale(1) brightness(0) invert(0.68);
+}
+
+.wordmark {
+  @include ds-text-sm;
+  color: $ds-text-link;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+.logoLabel {
+  @include ds-text-sm;
+  color: $ds-text-faint;
+  white-space: pre-line;
+}
+
+// ── Our role ────────────────────────────────────────────────────────
+.role {
+  display: flex;
+  gap: 5px;
+
+  @include ds-tablet { flex-direction: column; }
+}
+
+.gets {
+  display: flex;
+  flex: 0 0 595px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $ds-space-7;
+  min-height: 420px;
+  padding: $ds-space-6 37px $ds-space-6 27px;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-tablet { flex-basis: auto; min-height: 0; }
+  @include ds-mobile { padding: $ds-space-5 20px; }
+}
+
+.getsTitle {
+  @include ds-text-sm;
+  margin-left: 10px;
+  color: $ds-text;
+}
+
+.getsList {
+  @include ds-text-lg;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 520px;
+  list-style: none;
+  color: $ds-text;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  svg { flex-shrink: 0; }
+}
+
+.roles {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  min-width: 0;
+  list-style: none;
+
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-2;
+  padding: 30px;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-mobile { padding: $ds-space-5 20px; }
+}
+
+.roleTitle {
+  @include ds-text-sm;
+  color: $ds-text;
+}
+
+.roleText {
+  @include ds-text-lg;
+  color: $ds-text-muted;
+}
+
+.roleBar {
+  @include ds-text-md;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $ds-space-5;
+  margin-top: calc(5px - #{$ds-inner-gap});
+  padding: 20px 20px 20px 30px;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+  color: $ds-text;
+
+  @include ds-mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: calc(5px - #{$ds-inner-gap-mobile});
+    padding: $ds-space-5 20px;
+  }
+}
+
+// ── Office ──────────────────────────────────────────────────────────
+.office {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 394px;
+  padding: $ds-space-7;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-mobile {
+    height: auto;
+    min-height: 420px;
+    padding: $ds-space-5 20px;
+  }
+}
+
+.officeImage {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.officeTitle {
+  @include ds-h3;
+  max-width: 820px;
+  color: $ds-text;
+  white-space: pre-line;
+
+  @include ds-mobile { white-space: normal; }
+}
+
+.officeAddress {
+  @include ds-text-md;
+  margin-top: $ds-space-5;
+  color: rgba($ds-white, 0.9);
+}
+
+.officeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $ds-space-3;
+  margin-top: auto;
+}
+
+.team {
+  position: absolute;
+  right: $ds-space-7;
+  bottom: 44px;
+  display: flex;
+  align-items: center;
+
+  @include ds-mobile { display: none; }
+}
+
+// Each photo is cut where the next one overlaps it.
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  margin-right: -8px;
+  overflow: hidden;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(circle at 64px 24px, transparent 27px, $ds-black 27.5px);
+  mask: radial-gradient(circle at 64px 24px, transparent 27px, $ds-black 27.5px);
+
+  img { object-fit: cover; }
+}
+
+.more {
+  @include ds-text-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: $ds-text;
+  color: $ds-text-inverse;
+}
+
+// ── FAQ, CTA, request ───────────────────────────────────────────────
+.faq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $ds-inner-gap;
+
+  > :last-child { align-self: stretch; }
+
+  @include ds-mobile { gap: $ds-inner-gap-mobile; }
+}
+
+.faqTitle {
+  @include ds-h4;
+  max-width: 380px;
+  color: $ds-text;
+  text-align: center;
+  white-space: pre-line;
+
+  @include ds-mobile { white-space: normal; }
+}
+
+// Mockup: FAQ → CTA 90px, CTA → form 50px.
+// Element + class outranks Section's block spacing regardless of stylesheet order.
+section.ctaSection {
+  padding-top: 0;
+  padding-bottom: 50px;
+}
+
+section.requestSection {
+  padding-top: 0;
+}
+
+.request {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-6;
+}
+
+.requestIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.requestTitle {
+  @include ds-h4;
+  @include ds-title-sheen;
+}
+
+.requestText {
+  @include ds-text-sm;
+  color: $ds-text-faint;
+}

@@ -40,6 +40,10 @@
   @include ds-mobile { white-space: normal; }
 }
 
+.h4 {
+  @include ds-h4;
+}
+
 .heading {
   display: flex;
   flex-direction: column;

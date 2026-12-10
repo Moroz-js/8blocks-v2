@@ -111,22 +111,19 @@
 
 .name {
   @include ds-text-sm;
+  display: inline-flex;
+  align-items: center;
+  gap: $ds-space-1;
   white-space: nowrap;
+
+  svg { color: $ds-text-muted; }
 
   @include ds-mobile { white-space: normal; }
 }
 
-.more {
-  @include ds-text-xs;
-  display: inline-flex;
-  align-items: center;
-  gap: $ds-space-1;
-  color: $ds-text-muted;
-}
-
 // ── Dialog ────────────────────────────────────────────────────────────
 .dialog {
-  width: min(560px, calc(100vw - 2 * #{$ds-margin-mobile}));
+  width: min(720px, calc(100vw - 2 * #{$ds-margin-mobile}));
   max-height: min(80vh, 720px);
   margin: auto;
   padding: 0;
@@ -146,7 +143,7 @@
   display: flex;
   flex-direction: column;
   gap: $ds-space-4;
-  padding: $ds-space-6;
+  padding: $ds-space-7 $ds-space-8 $ds-space-8;
 
   @include ds-mobile { padding: $ds-space-5 20px; }
 }
@@ -186,4 +183,30 @@
 .paragraph {
   @include ds-text-md;
   color: $ds-text-muted;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-4;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-1;
+}
+
+.rowLabel {
+  @include ds-text-xs;
+  color: $ds-text-faint;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.note {
+  @include ds-text-sm;
+  padding-top: $ds-space-4;
+  border-top: 1px solid $ds-border;
+  color: $ds-text-faint;
 }

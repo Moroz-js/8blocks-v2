@@ -39,20 +39,29 @@ export const siteNav = {
       label: 'Asset Tokenization',
       intro: {
         href: '/product/digital-assets',
-        title: 'Start with the business case',
-        text: 'From strategy to implementation: turn real-world assets and financial instruments into digital products.',
-        more: 'Explore Asset Tokenization',
+        title: 'Tokenize a real asset',
+        text: 'Raise capital against an asset you already own.',
+        more: 'See how it works',
       },
       columns: [
         {
           heading: 'Services',
-          links: [{ label: 'Digital Assets Strategy', href: '/product/digital-assets' }],
+          links: [{ label: 'Tokenization Consulting', href: '/product/digital-assets' }],
         },
         {
           heading: 'Explore & Assess',
           links: [
             { label: 'Tokenization Readiness', href: '/product/tokenization-readiness' },
             { label: 'Tokenization Use Cases', href: '/product/tokenization-cases' },
+          ],
+        },
+        {
+          heading: 'By country',
+          links: [
+            { label: 'Germany', footerLabel: 'Tokenization in Germany', href: '/product/tokenization/germany' },
+            { label: 'Switzerland', footerLabel: 'Tokenization in Switzerland', href: '/product/tokenization/switzerland' },
+            { label: 'Spain', footerLabel: 'Tokenization in Spain', href: '/product/tokenization/spain' },
+            { label: 'Liechtenstein', footerLabel: 'Tokenization in Liechtenstein', href: '/product/tokenization/liechtenstein' },
           ],
         },
       ],
@@ -98,6 +107,7 @@ export const siteNav = {
           links: [
             { label: 'About Us', href: '/about' },
             { label: 'Our Methodology', href: '/methodology' },
+            { label: 'RWA Methodology', href: '/methodology/rwa' },
             { label: 'Events', href: '/events' },
             { label: 'Press', href: '/press' },
           ],

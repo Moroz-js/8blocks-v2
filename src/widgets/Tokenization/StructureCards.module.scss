@@ -1,0 +1,364 @@
+@use '@/shared/ds/styles' as *;
+
+// Mockup: 918px column; cards fold from --full to 64px under the sticky header (92px).
+$column: 918px;
+$full: clamp(264px, calc((100vh - 301px) * 0.8), 480px);
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+.root {
+  @include ds-container;
+  @include ds-block-spacing;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: calc(#{$column} + 2 * #{$ds-margin});
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.title {
+  @include ds-h4;
+  @include ds-title-sheen;
+  max-width: 701px;
+  text-wrap: balance;
+}
+
+.subtitle {
+  @include ds-text-sm;
+  max-width: 476px;
+  color: $ds-text-faint;
+}
+
+.cmp {
+  --rs-x: 0px;
+  --rsp: 0;
+  --rst: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cards {
+  position: sticky;
+  top: 92px;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  height: calc(12px + #{$full} - var(--rs-x));
+  padding-top: 12px;
+  background-color: $ds-bg;
+  box-shadow: 0 12px 0 $ds-bg;
+
+  @include ds-mobile {
+    position: static;
+    grid-template-columns: 1fr;
+    height: auto;
+    box-shadow: none;
+  }
+}
+
+.spacer {
+  flex: 0 0 auto;
+  height: var(--rs-x);
+  margin-bottom: $ds-space-5;
+}
+
+// ── Card ────────────────────────────────────────────────────────────
+.card {
+  position: relative;
+  min-width: 0;
+  perspective: 1400px;
+  cursor: pointer;
+  outline: none;
+
+  @include ds-mobile { height: 320px; }
+
+  &:hover:not(.flipped) .face:not(.back) .arrow { transform: translateX(3px); }
+  &:focus-visible .face { box-shadow: inset 0 0 0 2px rgba($ds-white, 0.6); }
+}
+
+.flip {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s $ease-out;
+
+  .flipped & { transform: rotateY(180deg); }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: calc(24px - 4px * var(--rsp)) $ds-space-5;
+  border-radius: $ds-radius-card;
+  backface-visibility: hidden;
+  background-color: var(--card-bg);
+  color: var(--card-text);
+}
+
+.back { transform: rotateY(180deg); }
+
+.paper {
+  --card-bg: #{$ds-art-paper};
+  --card-text: #{$ds-black};
+  --arrow-bg: #{$ds-overlay-darken};
+}
+
+.blue {
+  --card-bg: #{$ds-art-blue};
+  --card-text: #{$ds-white};
+}
+
+.dark {
+  --card-bg: #{$ds-surface-raised};
+  --card-text: #{$ds-white};
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-2;
+  padding-right: 40px;
+}
+
+.back .head { gap: $ds-space-1; }
+
+.cardTitle,
+.like {
+  @include ds-h5;
+  font-size: calc(24px - 6px * var(--rst));
+  line-height: calc(30px - 6px * var(--rst));
+}
+
+.cardTitle { white-space: nowrap; }
+
+.description {
+  @include ds-text-sm;
+  max-width: 240px;
+  opacity: max(0, min(0.7, calc((0.9 - var(--rsp)) * 3.9)));
+}
+
+.backLabel {
+  @include ds-text-sm;
+  font-size: calc(14px + 4px * var(--rst));
+  line-height: calc(20px + 4px * var(--rst));
+  opacity: calc(0.6 + 0.4 * var(--rst));
+}
+
+.like { opacity: calc(1 - var(--rst) * 1.6); }
+
+.bestFor {
+  @include ds-text-md;
+  max-width: 250px;
+  padding-right: 40px;
+  opacity: calc(0.9 - 0.9 * var(--rsp) * 2.2);
+}
+
+.arrow {
+  position: absolute;
+  right: $ds-space-5;
+  bottom: calc(24px - 4px * var(--rsp));
+  z-index: 2;
+  width: 29px;
+  height: 29px;
+  padding: 7px;
+  border-radius: 50%;
+  background-color: var(--arrow-bg, #{$ds-surface-glass});
+  opacity: calc(1 - var(--rsp) * 3);
+  transition: transform 0.45s $ease-out;
+
+  svg { display: block; width: 100%; height: 100%; }
+
+  .back & { transform: rotate(180deg); }
+}
+
+// Illustration keeps its 208px and rides the card's bottom edge as the card folds.
+.art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  pointer-events: none;
+  opacity: calc(1 - var(--rsp) * 4);
+}
+
+.ill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 208px;
+  height: 208px;
+  transform-origin: 0 100%;
+
+  .paper & { transform: translate(-12.5%, 16.3%); filter: invert(1); }
+  .blue & { transform: scale(0.85) translate(-17.3%, 9.6%); mix-blend-mode: screen; filter: brightness(2.4) contrast(1.3); }
+  .dark & { transform: scale(1.18) translate(-12.5%, 19%); filter: brightness(1.8) contrast(1.2); }
+}
+
+// ── Badge ───────────────────────────────────────────────────────────
+.badge {
+  @include ds-text-sm;
+  position: absolute;
+  top: -14px;
+  left: $ds-space-5;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: $ds-space-2;
+  height: 28px;
+  padding: 0 $ds-space-3;
+  border: 1px solid rgba($ds-white, 0.22);
+  border-radius: $ds-radius-pill;
+  background-color: rgba($ds-black, 0.55);
+  backdrop-filter: blur(12px);
+  color: $ds-text;
+  white-space: nowrap;
+  opacity: max(0, calc(1 - var(--rsp) * 3));
+  transition: opacity 0.4s ease;
+
+  .flipped & { opacity: 0; }
+}
+
+.badgeFlag {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 11px;
+  overflow: hidden;
+  border-radius: 2px;
+
+  svg { display: block; width: 100%; height: 100%; }
+}
+
+.info {
+  display: inline-flex;
+  margin-left: 2px;
+  color: $ds-text;
+  cursor: help;
+}
+
+// ── Comparison table ────────────────────────────────────────────────
+.row {
+  padding: $ds-space-5 0;
+  border-bottom: 1px solid $ds-border;
+}
+
+.grid {
+  @include ds-text-md;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  @include ds-mobile {
+    grid-template-columns: 1fr;
+    gap: $ds-space-4;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-1;
+  min-width: 0;
+  padding-right: $ds-space-5;
+}
+
+// Columns line up with the cards on desktop; mobile names each cell.
+.columnLabel {
+  display: none;
+
+  @include ds-mobile {
+    @include ds-text-xs;
+    display: block;
+    color: $ds-text-faint;
+  }
+}
+
+.cell { color: $ds-text; }
+
+.rest { color: rgba($ds-white, 0.5); }
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $ds-text;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  @include ds-focus-visible;
+}
+
+.toggleTitle { @include ds-text-lg; }
+
+.chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 0.55s $ease-out;
+
+  .open & { transform: rotate(180deg); }
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    grid-template-rows 0.55s $ease-out,
+    transform 0.55s $ease-out,
+    opacity 0.25s ease;
+
+  .open & {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: none;
+    transition:
+      grid-template-rows 0.55s $ease-out,
+      transform 0.55s $ease-out,
+      opacity 0.45s ease 0.12s;
+  }
+}
+
+.panelClip {
+  min-height: 0;
+  overflow: hidden;
+
+  > .grid { padding-top: $ds-space-3; }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-2;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: $ds-space-2;
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip,
+  .panel,
+  .chevron { transition: none; }
+}

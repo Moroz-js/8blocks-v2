@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import type { CountryId, DigitalAssetsContent } from '@/shared/content/digitalAssets'
 import globe from './assets/globe.webp'
 import { FLAGS } from './flags'
@@ -12,15 +13,20 @@ import styles from './Jurisdictions.module.scss'
  * The US and the BVI lie off the photo: they sit at its western edge.
  */
 const MARKERS: { id: CountryId; x: number; y: number }[] = [
-  { id: 'uk', x: 9.5, y: 51 },
-  { id: 'eu', x: 19, y: 57 },
-  { id: 'ch', x: 11, y: 64.5 },
-  { id: 'us', x: 4, y: 76 },
-  { id: 'kz', x: 41, y: 66 },
-  { id: 'jp', x: 90.5, y: 72 },
-  { id: 'ae', x: 34, y: 86 },
-  { id: 'sg', x: 72, y: 90 },
-  { id: 'vg', x: 10, y: 92 },
+  { id: 'us', x: 4.7, y: 36.2 },
+  { id: 'no', x: 19.1, y: 42.4 },
+  { id: 'uk', x: 10.5, y: 47.2 },
+  { id: 'fr', x: 8.7, y: 58.5 },
+  { id: 'de', x: 16.8, y: 58.1 },
+  { id: 'eu', x: 24.2, y: 60.4 },
+  { id: 'es', x: 3.3, y: 62.3 },
+  { id: 'ch', x: 10.2, y: 72.2 },
+  { id: 'li', x: 18.4, y: 70.7 },
+  { id: 'kz', x: 43.2, y: 70.3 },
+  { id: 'jp', x: 82.4, y: 70.3 },
+  { id: 'ae', x: 27, y: 87.3 },
+  { id: 'sg', x: 63, y: 91.3 },
+  { id: 'vg', x: 12.1, y: 93.3 },
 ]
 
 const Chevron = (
@@ -45,18 +51,31 @@ export function Jurisdictions({ content }: { content: DigitalAssetsContent['juri
         <Image src={globe} alt="" fill sizes="100vw" className={styles.globeImage} />
       </div>
       <ul className={styles.markers}>
-        {MARKERS.map(({ id, x, y }) => (
-          <li key={id} className={styles.marker} style={{ left: `${x}%`, top: `${y}%` }}>
-            <button type="button" className={styles.markerButton} onClick={() => show(id)} aria-haspopup="dialog">
+        {MARKERS.map(({ id, x, y }) => {
+          const { name, href } = content.countries[id]
+          const label = (
+            <>
               <span className={styles.flag}>{FLAGS[id]}</span>
-              <span className={styles.name}>{content.countries[id].name}</span>
-              <span className={styles.more}>
-                {content.more}
+              <span className={styles.name}>
+                {name}
                 {Chevron}
               </span>
-            </button>
-          </li>
-        ))}
+            </>
+          )
+          return (
+            <li key={id} className={styles.marker} style={{ left: `${x}%`, top: `${y}%` }}>
+              {href ? (
+                <Link href={href} className={styles.markerButton}>
+                  {label}
+                </Link>
+              ) : (
+                <button type="button" className={styles.markerButton} onClick={() => show(id)} aria-haspopup="dialog">
+                  {label}
+                </button>
+              )}
+            </li>
+          )
+        })}
       </ul>
 
       <dialog
@@ -81,11 +100,24 @@ export function Jurisdictions({ content }: { content: DigitalAssetsContent['juri
                 </svg>
               </button>
             </div>
-            {country.paragraphs.map((paragraph) => (
+            {country.paragraphs?.map((paragraph) => (
               <p key={paragraph} className={styles.paragraph}>
                 {paragraph}
               </p>
             ))}
+            {country.rows && (
+              <>
+                <dl className={styles.rows}>
+                  {country.rows.map(([label, value]) => (
+                    <div key={label} className={styles.row}>
+                      <dt className={styles.rowLabel}>{label}</dt>
+                      <dd className={styles.paragraph}>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className={styles.note}>{content.note}</p>
+              </>
+            )}
           </div>
         )}
       </dialog>

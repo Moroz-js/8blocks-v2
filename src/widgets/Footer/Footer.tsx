@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { socialLinks, siteConfig } from '@/shared/config/site'
-import type { SiteNav } from '@/shared/content/siteNav'
+import type { SiteNav, SiteNavLink } from '@/shared/content/siteNav'
 import { NewsletterForm } from '@/features/newsletter'
 import { filterNav, type NavFlags } from '@/widgets/Header/navFilter'
 import { SocialIcon } from './SocialIcon'
@@ -46,10 +46,10 @@ export function Footer({ nav: fullNav, ...flags }: FooterProps) {
               <nav key={group.id} className={styles.column} aria-label={group.label}>
                 <p className={styles.heading}>{group.label}</p>
                 {group.columns
-                  .flatMap((column) => column.links)
+                  .flatMap((column): SiteNavLink[] => column.links)
                   .map((link) => (
                     <Link key={link.href} href={link.href} className={styles.link}>
-                      {link.label}
+                      {link.footerLabel ?? link.label}
                     </Link>
                   ))}
               </nav>

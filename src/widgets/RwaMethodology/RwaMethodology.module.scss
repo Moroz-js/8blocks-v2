@@ -1,0 +1,387 @@
+@use 'sass:map';
+@use '@/shared/ds/styles' as *;
+
+// RWA audit methodology: the reading layout comes from MethodologyPage; here — the hero scene,
+// the radars, the score and grade scales, the calculator and the mockup illustrations.
+
+// Gold bars: the 1280 × 800 scene centred under the hero text.
+.heroArt {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 640px);
+  z-index: -1;
+  width: 1280px;
+  height: 800px;
+
+  @include ds-mobile {
+    position: relative;
+    order: 1;
+    flex-shrink: 0;
+    align-self: center;
+    width: 640px;
+    height: 400px;
+    margin-block: -40px $ds-space-4;
+  }
+}
+
+// The designer's «audit-glow» from ServiceHero, kept under the hero text.
+.glow {
+  z-index: -1;
+}
+
+p.heroLead {
+  max-width: 560px;
+}
+
+// Reading column centred on the page, the table of contents in the left gutter.
+div.layout {
+  @media (min-width: #{$ds-bp-tablet + 1px}) {
+    grid-template-columns: minmax(180px, 1fr) 595px minmax(0, 1fr);
+  }
+}
+
+.lead {
+  font-weight: $ds-weight;
+}
+
+// Grade colours (owner-approved illustration palette).
+.scaleCard,
+.grade {
+  @each $grade, $color in $ds-art-grades {
+    &[data-grade='#{$grade}'] {
+      --grade: #{$color};
+      --grade-soft: #{rgba($color, 0.1)};
+      --grade-text: #{rgba($color, 0.75)};
+    }
+  }
+}
+
+// ── Illustrations: the dark panel the mockup SVGs sit on ───────────────
+.art,
+.radar,
+.calc {
+  margin-top: $ds-space-4;
+  overflow: hidden;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// ── Radars ─────────────────────────────────────────────────────────────
+.ring,
+.ringOuter,
+.spoke {
+  fill: none;
+  stroke-width: 1;
+}
+
+.ring { stroke: rgba($ds-white, 0.07); }
+.ringOuter { stroke: rgba($ds-white, 0.2); }
+
+.spoke {
+  stroke: rgba($ds-white, 0.12);
+  @include ds-transition(stroke);
+}
+
+.shape {
+  fill: $ds-accent;
+  fill-opacity: 0.24;
+  stroke: $ds-accent;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: $ds-accent;
+  transform-box: fill-box;
+  transform-origin: center;
+  @include ds-transition(transform);
+}
+
+.radar {
+  position: relative;
+  aspect-ratio: 595 / 462;
+
+  > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.radarLabel {
+  @include ds-text-sm;
+  @include ds-focus-visible;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: $ds-space-2;
+  padding: 0;
+  border: 0;
+  border-radius: $ds-radius-xs;
+  background: none;
+  color: $ds-text-muted;
+  white-space: nowrap;
+  cursor: default;
+  @include ds-transition(color);
+
+  svg { @include ds-transition(transform, color); }
+
+  &:hover,
+  &:focus-visible {
+    color: $ds-text;
+
+    svg {
+      color: $ds-accent;
+      transform: rotate(180deg);
+    }
+  }
+
+  @include ds-mobile { @include ds-text-xs; }
+}
+
+.start { transform: none; }
+.middle { transform: translateX(-50%); }
+.end { transform: translateX(-100%); }
+
+.radarTip {
+  @include ds-text-xs;
+  position: absolute;
+  width: calc(214 / 595 * 100%);
+  padding: $ds-space-2 $ds-space-3;
+  border: 1px solid $ds-border;
+  border-radius: $ds-radius-md;
+  background-color: $ds-surface-raised;
+  color: $ds-text;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  @include ds-transition(opacity, transform);
+
+  @include ds-mobile { width: 50%; }
+}
+
+@for $i from 0 through 7 {
+  .radar:has(.radarLabel[data-i='#{$i}']:is(:hover, :focus-visible)) {
+    .radarTip[data-i='#{$i}'] {
+      opacity: 1;
+      transform: none;
+    }
+
+    .spoke[data-i='#{$i}'] { stroke: $ds-accent; }
+    .dot[data-i='#{$i}'] { transform: scale(1.8); }
+  }
+}
+
+.scoreRadar {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+.scoreLabel {
+  font-size: 12px;
+  font-weight: $ds-weight;
+  fill: $ds-text-muted;
+}
+
+.scoreValue {
+  font-size: 11.5px;
+  font-weight: $ds-weight;
+  fill: $ds-text;
+  paint-order: stroke;
+  stroke: $ds-surface;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+// ── Score and grade scales ─────────────────────────────────────────────
+.scale,
+.grades {
+  display: flex;
+  gap: 3px;
+  margin-top: $ds-space-4;
+}
+
+.scaleCard,
+.grade {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: $ds-radius-card;
+  background-color: var(--grade-soft);
+  text-align: center;
+  transition:
+    background-color $ds-duration $ds-ease,
+    transform $ds-duration $ds-ease;
+
+  b {
+    color: var(--grade);
+    font-weight: $ds-weight-regular;
+    @include ds-transition(color);
+  }
+
+  span {
+    color: var(--grade-text);
+    @include ds-transition(color);
+  }
+
+  &:hover,
+  &[data-on] {
+    background-color: var(--grade);
+    transform: translateY(-3px);
+
+    b,
+    span { color: $ds-text-inverse; }
+  }
+}
+
+.scaleCard {
+  height: 150px;
+  padding: 18px 14px;
+
+  b { @include ds-h4; }
+  span { @include ds-text-sm; }
+
+  // Mobile: one row per score, the label beside the value.
+  @include ds-mobile {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: $ds-space-4;
+    height: auto;
+    padding: $ds-space-3 $ds-space-4;
+    text-align: left;
+
+    b {
+      @include ds-h5;
+      min-width: 40px;
+    }
+  }
+}
+
+.scale {
+  @include ds-mobile { flex-direction: column; }
+}
+
+.grade {
+  height: 84px;
+
+  b {
+    @include ds-text-lg;
+    font-weight: $ds-weight;
+  }
+
+  span {
+    @include ds-text-xs;
+    white-space: nowrap;
+  }
+
+  @include ds-mobile {
+    height: 70px;
+
+    b { @include ds-text-sm; }
+    span { font-size: 10px; }
+  }
+}
+
+.formula {
+  @include ds-text-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: $ds-space-3;
+  border-left: 2px solid $ds-accent;
+  color: $ds-text;
+
+  span { color: $ds-text-muted; }
+}
+
+// ── Calculator ─────────────────────────────────────────────────────────
+.calcRadar {
+  position: relative;
+  padding-top: $ds-space-1;
+}
+
+.calcScore {
+  position: absolute;
+  top: $ds-space-4;
+  left: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  span {
+    @include ds-text-sm;
+    color: $ds-text-muted;
+  }
+
+  output {
+    @include ds-text-lg;
+    color: $ds-text;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.calcFlags {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px $ds-space-4 18px;
+}
+
+.calcFlagsLabel {
+  @include ds-text-sm;
+  padding-left: $ds-space-1;
+  color: $ds-text-muted;
+}
+
+.calcFlagRow {
+  display: flex;
+  gap: 6px;
+  margin-inline: -$ds-space-4;
+  padding-inline: $ds-space-4;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent 0, $ds-black $ds-space-4, $ds-black calc(100% - #{$ds-space-7}), transparent 100%);
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.calcFlag {
+  @include ds-text-sm;
+  @include ds-focus-visible;
+  --grade: #{map.get($ds-art-grades, 'C')};
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: $ds-space-2;
+  height: 36px;
+  padding: 0 $ds-space-3;
+  border: 0;
+  border-radius: $ds-radius-md;
+  background-color: rgba(map.get($ds-art-grades, 'C'), 0.1);
+  color: var(--grade);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color $ds-duration $ds-ease,
+    color $ds-duration $ds-ease;
+
+  span { opacity: 0.7; }
+
+  &[aria-pressed='true'] {
+    background-color: var(--grade);
+    color: $ds-text-inverse;
+  }
+}

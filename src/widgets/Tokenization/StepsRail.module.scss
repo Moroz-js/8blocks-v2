@@ -1,0 +1,159 @@
+@use 'sass:list';
+@use '@/shared/ds/styles' as *;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+// Row inset: the 40px margin, growing with the 1200 column on wide screens.
+$inset: max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2));
+
+.pin {
+  @include ds-block-spacing;
+}
+
+.sticky {
+  position: sticky;
+  top: calc(50vh - 194px);
+  display: flex;
+  flex-direction: column;
+  gap: $ds-inner-gap;
+
+  @include ds-mobile {
+    position: static;
+    gap: $ds-inner-gap-mobile;
+  }
+}
+
+.travel {
+  height: var(--travel);
+
+  @include ds-mobile { display: none; }
+}
+
+.title {
+  @include ds-h4;
+  padding-inline: $inset;
+  color: $ds-text;
+  white-space: pre-line;
+
+  @include ds-tablet { padding-inline: $ds-margin-tablet; }
+  @include ds-mobile { padding-inline: $ds-margin-mobile; white-space: normal; }
+}
+
+.row {
+  display: flex;
+  gap: $ds-space-3;
+  margin: 0;
+  padding: 0 $inset;
+  overflow: hidden;
+  list-style: none;
+
+  @include ds-tablet { padding-inline: $ds-margin-tablet; }
+
+  @include ds-mobile {
+    overflow-x: auto;
+    padding-inline: $ds-margin-mobile;
+    scroll-padding-inline: $ds-margin-mobile;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 560px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+  cursor: pointer;
+  user-select: none;
+  scroll-snap-align: start;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--g);
+    opacity: 0.55;
+    transition: opacity 0.8s $ease-out;
+  }
+
+  &.on::before { opacity: 1; }
+
+  @include ds-mobile {
+    flex-basis: 300px;
+    height: 420px;
+  }
+}
+
+@each $from, $to in $ds-art-steps {
+  $i: list.index($ds-art-steps, ($from, $to));
+  .g#{$i} { --g: linear-gradient(160deg, #{$from} 0%, #{$to} 100%); }
+}
+
+.ill {
+  position: absolute;
+  top: 10px;
+  left: calc(100% - 282px);
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  transition: opacity 0.45s ease;
+
+  img { object-fit: contain; }
+
+  .on & { opacity: 1; transition: opacity 0.8s ease 0.25s; }
+
+  @include ds-mobile {
+    left: auto;
+    right: -20px;
+    width: 240px;
+    height: 240px;
+  }
+}
+
+.number {
+  @include ds-text-sm;
+  position: absolute;
+  top: 20px;
+  left: $ds-space-5;
+  color: rgba($ds-white, 0.6);
+}
+
+.text {
+  position: absolute;
+  left: $ds-space-5;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $ds-space-2;
+  width: 270px;
+
+  @include ds-mobile { right: $ds-space-5; width: auto; }
+}
+
+.cardTitle {
+  @include ds-h5;
+  color: $ds-text;
+}
+
+.description,
+.result {
+  @include ds-text-sm;
+  color: rgba($ds-white, 0.78);
+}
+
+.resultLabel { color: $ds-text; }
+
+.action { margin-top: $ds-space-2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .ill { transition: none; }
+}

@@ -47,6 +47,9 @@ import tagPng from './ill/ill-tag.webp'
 import twinPng from './ill/ill-twin.webp'
 import warn2Png from './ill/ill-warn2.webp'
 import compassPng from './ill/ill-compass.webp'
+import bankPng from './ill/ill-bank.webp'
+import revsharePng from './ill/ill-revshare.webp'
+import equityPng from './ill/ill-equity.webp'
 
 export interface Illustration {
   src: string
@@ -54,6 +57,9 @@ export interface Illustration {
 }
 
 export const ILLUSTRATIONS: Record<string, Illustration> = {
+  bank: { src: bankPng.src, sparkle: 0.1,reveal: 2.2,contrast: 3.4,tone: 0.52,edgeFeather: 0.6,punch: 0.8,detail: 1,weight: 0.34 },
+  revshare: { src: revsharePng.src, sparkle: 0.1,reveal: 2.2,contrast: 3.4,tone: 0.52,edgeFeather: 0.6,punch: 0.8,detail: 1,weight: 0.34 },
+  equity: { src: equityPng.src, sparkle: 0.1,reveal: 2.2,contrast: 3.4,tone: 0.52,edgeFeather: 0.6,punch: 0.8,detail: 1,weight: 0.34 },
   housecube: { src: house3dBrushPng.src, weight: 0.3,sparkle: 0.1,reveal: 2.2,contrast: 3.4,tone: 0.52,edgeFeather: 0.6,punch: 0.8,detail: 1 },
   coinfront: { src: coinFrontPng.src, weight: 0.288,sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
   coinstacks: { src: coinstacksPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },

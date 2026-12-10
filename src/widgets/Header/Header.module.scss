@@ -147,7 +147,7 @@ $glass-open: color-mix(in srgb, #{$ds-bg} 64%, transparent);
   right: 0;
   z-index: -1;
   display: grid;
-  grid-template-columns: $intro-width repeat(2, minmax(0, 1fr));
+  grid-template-columns: $intro-width repeat(var(--columns), minmax(0, 1fr));
   gap: $ds-space-1 $panel-gap;
   min-height: $sheet-height;
   padding: calc(#{$height} + #{$ds-space-6}) max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2)) $ds-space-6;

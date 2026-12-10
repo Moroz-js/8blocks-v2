@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { digitalAssets as content } from '@/shared/content/digitalAssets'
-import { readiness } from '@/shared/content/readiness'
 import { siteConfig } from '@/shared/config/site'
 import { lang } from '@/shared/i18n'
 import { withPayloadPageMetadata } from '@/shared/lib/site-seo'
@@ -32,7 +31,7 @@ export default function DigitalAssetsRoute() {
     path,
     name: title,
     description,
-    crumbs: [{ name: lang === 'ru' ? 'Стратегия цифровых активов' : 'Digital Asset Strategy', path }],
+    crumbs: [{ name: lang === 'ru' ? 'Консалтинг по токенизации' : 'Tokenization Consulting', path }],
     faq: content.faq.items,
     extra: [
       serviceNode(path, {
@@ -47,7 +46,7 @@ export default function DigitalAssetsRoute() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <DigitalAssetsPage content={content} paths={readiness.paths} />
+      <DigitalAssetsPage content={content} />
     </>
   )
 }

@@ -21,7 +21,7 @@ const FLAG_BY_HREF: Record<string, keyof NavFlags> = {
 
 export function filterNav(nav: SiteNav, flags: NavFlags): SiteNav {
   const visible = (href: string) => {
-    const flag = FLAG_BY_HREF[href]
+    const flag = FLAG_BY_HREF[href] ?? (href.startsWith('/product/tokenization/') ? 'digitalAssetsEnabled' : undefined)
     return !flag || flags[flag] !== false
   }
   return {

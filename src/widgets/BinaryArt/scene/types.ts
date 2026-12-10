@@ -22,6 +22,7 @@ export type BinarySceneId =
   | 'office'
   | 'unicorn'
   | 'globe'
+  | 'gold-bars'
 
 /** Buffer covers only visible columns; scale/offset retain the full scene's pixel grid. */
 export type SceneViewport = {

@@ -62,6 +62,34 @@ $ds-accent-stops: (
   #c66993 107.3%
 );
 
+// ── Illustration palette (owner-approved 2026-12-10) ──────────────────
+// Art and illustrated cards only (token structures, step rail, rating scale) — never UI chrome.
+$ds-art-paper: #d8d6cb; // light card under an inverted binary illustration
+$ds-art-blue: #007cff;
+
+// Step rail: one 160° gradient per step, [from, to].
+$ds-art-steps: (
+  (#780034, #d60060),
+  (#34168c, #7046e6),
+  (#002e96, #146ef0),
+  (#004e4c, #008c80),
+  (#963000, #ec680a),
+  (#620068, #ba14aa)
+);
+
+// Rating scale C → AAA (RWA methodology).
+$ds-art-grades: (
+  C: #ff383c,
+  CC: #ff5435,
+  CCC: #ff712f,
+  B: #ff8d28,
+  BB: #ffac14,
+  BBB: #ffcc00,
+  A: #bbca1e,
+  AA: #78c93b,
+  AAA: #34c759
+);
+
 // ── Typography (Figma text styles; Manrope Medium everywhere) ─────────
 $ds-font: var(--font-manrope), 'Manrope', system-ui, sans-serif;
 $ds-weight: 500;
