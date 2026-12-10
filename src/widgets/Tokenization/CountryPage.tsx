@@ -45,11 +45,11 @@ import logoTokencity from './assets/logos/logo-tokencity.svg'
 import logoUrsus3 from './assets/logos/logo-ursus3.webp'
 import styles from './CountryPage.module.scss'
 
-const HEROES: Record<TokenizationCountryId, StaticImageData> = {
-  germany: heroDe,
-  switzerland: heroCh,
-  spain: heroEs,
-  liechtenstein: heroLi,
+const HEROES: Record<TokenizationCountryId, { image: StaticImageData; className: string }> = {
+  germany: { image: heroDe, className: styles.heroDe },
+  switzerland: { image: heroCh, className: styles.heroCh },
+  spain: { image: heroEs, className: styles.heroEs },
+  liechtenstein: { image: heroLi, className: styles.heroLi },
 }
 
 export const COUNTRY_FLAGS: Record<TokenizationCountryId, FlagId> = {
@@ -193,7 +193,14 @@ export function CountryPage({ id, content }: { id: TokenizationCountryId; conten
 
   return (
     <>
-      <ServiceHero image={HEROES[id]} layout="spread" titleSize="md" title={hero.title} description={hero.description}>
+      <ServiceHero
+        image={HEROES[id].image}
+        className={HEROES[id].className}
+        layout="spread"
+        titleSize="md"
+        title={hero.title}
+        description={hero.description}
+      >
         <Button href={hero.primary.href} {...external(hero.primary.href)}>
           {hero.primary.label}
         </Button>

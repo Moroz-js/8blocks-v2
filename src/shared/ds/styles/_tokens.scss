@@ -90,6 +90,14 @@ $ds-art-grades: (
   AAA: #34c759
 );
 
+// Photo hero tints: the shade behind the text, picked from each photo's sky.
+$ds-art-shades: (
+  de: #141c28,
+  ch: #162036,
+  es: #361e0e,
+  li: #1e2c3c
+);
+
 // ── Typography (Figma text styles; Manrope Medium everywhere) ─────────
 $ds-font: var(--font-manrope), 'Manrope', system-ui, sans-serif;
 $ds-weight: 500;

@@ -72,7 +72,7 @@ export function DigitalAssetsPage({ content }: { content: DigitalAssetsContent }
 
   return (
     <>
-      <ServiceHero image={hero} layout="spread" title={heroContent.title}>
+      <ServiceHero image={hero} className={styles.hero} layout="spread" titleSize={heroContent.titleSize} title={heroContent.title}>
         <Button href={heroContent.action.href} {...external(heroContent.action.href)}>
           {heroContent.action.label}
         </Button>
@@ -101,12 +101,12 @@ export function DigitalAssetsPage({ content }: { content: DigitalAssetsContent }
 
       <Section title={jurisdictions.title} align="center" className={styles.jurisdictions}>
         <Jurisdictions content={jurisdictions} />
-        <p className={styles.summary}>
-          {jurisdictions.summary.lead} <span className={styles.muted}>{jurisdictions.summary.rest}</span>
-        </p>
       </Section>
 
       <Section>
+        <p className={styles.summary}>
+          {jurisdictions.summary.lead} <span className={styles.muted}>{jurisdictions.summary.rest}</span>
+        </p>
         <div className={styles.market}>
           <article className={styles.marketLead}>
             <Image src={dubai} alt="" fill sizes="(max-width: 640px) 100vw, 600px" className={styles.marketImage} />

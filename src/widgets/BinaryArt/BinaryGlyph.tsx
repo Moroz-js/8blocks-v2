@@ -79,7 +79,7 @@ function ProceduralGlyph({ shape, ox, oy, os, grid, className }: BinaryGlyphProp
       visible = entry.isIntersecting
       if (visible) build()
       sync()
-    }, { rootMargin: '100px' })
+    }, { rootMargin: '400px' })
     intersectionObserver.observe(canvas)
     motion.addEventListener('change', sync)
     return () => {

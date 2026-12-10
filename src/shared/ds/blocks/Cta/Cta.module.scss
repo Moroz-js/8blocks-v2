@@ -68,6 +68,11 @@
   max-width: 462px;
 }
 
+// Buttons stay in one row beside the text; the text wraps instead.
+.left .actions {
+  flex-shrink: 0;
+}
+
 // Service pages: smaller title, short card.
 .md .card,
 .sm .card {
@@ -169,6 +174,13 @@
 
 .center .actions {
   justify-content: center;
+
+  // Mobile: two short labels still fit one row; long ones wrap.
+  @include ds-mobile {
+    gap: 10px;
+
+    > * { padding-inline: $ds-space-4; }
+  }
 }
 
 // ── price ───────────────────────────────────────────────────────────

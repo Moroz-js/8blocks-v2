@@ -27,12 +27,12 @@ export class BinaryEngine extends DCLogic {
     this.raf = requestAnimationFrame(this.frame);
     this.loadSrc();
     // SITE ADAPTER (scroll reveal): nothing is drawn until the illustration scrolls into view;
-    // the reveal starts from zero when its block is 250px below the bottom of the screen (just before it scrolls in).
+    // the reveal starts from zero when its block is ¾ of a screen (at least 250px) below the bottom, so fast scrolling finds it drawn.
     // Checked every frame against the viewport, so it also works inside the editor's preview frame. Far off screen the drawing pauses.
     this.seen = false; this.onScreen = false;
   }
   checkView(c) {
-    const PRE = 250, r = c.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+    const vh = window.innerHeight || document.documentElement.clientHeight, PRE = Math.max(250, vh * 0.75), r = c.getBoundingClientRect();
     this.onScreen = r.top < vh + PRE && r.bottom > -PRE;
     if (this.onScreen && !this.seen) { this.seen = true; this.t0 = null; this.sparkles = []; }
   }

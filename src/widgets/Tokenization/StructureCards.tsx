@@ -29,12 +29,12 @@ function Cell({ cell }: { cell: StructureCell }) {
   )
 }
 
-function Grid({ titles, children }: { titles: readonly string[]; children: ReactNode[] }) {
+/** One table row; on mobile only the column of the card in the carousel centre is shown. */
+function Grid({ titles, active, children }: { titles: readonly string[]; active: number; children: ReactNode[] }) {
   return (
     <div className={styles.grid}>
       {children.map((child, i) => (
-        <div key={titles[i]} className={styles.column}>
-          <span className={styles.columnLabel}>{titles[i]}</span>
+        <div key={titles[i]} className={styles.column} data-active={i === active || undefined}>
           {child}
         </div>
       ))}
@@ -51,25 +51,59 @@ interface StructureCardsProps {
 
 /**
  * Three token structures: cards stick under the header and fold to their titles while the comparison table
- * scrolls under them; a card flips on click. Mobile: plain stacked cards.
+ * scrolls under them; a card flips on click. Mobile: a carousel with the active card in the centre,
+ * and the table below shows that card's column.
  */
 export function StructureCards({ content, flag, id }: StructureCardsProps) {
   const cmpRef = useRef<HTMLDivElement>(null)
+  const cardsRef = useRef<HTMLDivElement>(null)
   const [flipped, setFlipped] = useState<ReadonlySet<number>>(new Set())
   const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set([content.open]))
+  const [active, setActive] = useState(0)
   const titles = content.cards.map((card) => card.title)
+
+  useEffect(() => {
+    const track = cardsRef.current
+    if (!track) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const centre = track.scrollLeft + track.clientWidth / 2
+      let nearest = 0
+      let distance = Infinity
+      Array.from(track.children).forEach((card, i) => {
+        const { offsetLeft, offsetWidth } = card as HTMLElement
+        const d = Math.abs(offsetLeft + offsetWidth / 2 - centre)
+        if (d < distance) {
+          distance = d
+          nearest = i
+        }
+      })
+      setActive(nearest)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    track.addEventListener('scroll', schedule, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      track.removeEventListener('scroll', schedule)
+    }
+  }, [])
 
   useEffect(() => {
     const cmp = cmpRef.current
     if (!cmp) return
     const mobile = window.matchMedia(MOBILE)
+    const cards = cmp.firstElementChild as HTMLElement
     let last = -1
     let frame = 0
     const update = () => {
       frame = 0
       const full = Math.min(480, Math.max(264, (window.innerHeight - 301) * 0.8))
       const span = full - FOLDED
-      const x = mobile.matches ? 0 : Math.max(0, Math.min(span, STICK - (cmp.getBoundingClientRect().top + 28)))
+      const stick = parseFloat(getComputedStyle(cards).top) || STICK
+      const x = mobile.matches ? 0 : Math.max(0, Math.min(span, stick - (cmp.getBoundingClientRect().top + 28)))
       if (x === last) return
       last = x
       const progress = x / span
@@ -107,7 +141,17 @@ export function StructureCards({ content, flag, id }: StructureCardsProps) {
 
   const flip = (i: number) => {
     const progress = parseFloat(cmpRef.current?.style.getPropertyValue('--rsp') || '0')
-    if (progress === 0) toggle(setFlipped, i)
+    if (progress !== 0) return
+    // Mobile: a side card first comes to the centre.
+    if (i !== active && window.matchMedia(MOBILE).matches) {
+      const track = cardsRef.current
+      const card = track?.children[i] as HTMLElement | undefined
+      if (track && card) {
+        track.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2, behavior: 'smooth' })
+      }
+      return
+    }
+    toggle(setFlipped, i)
   }
 
   return (
@@ -118,7 +162,7 @@ export function StructureCards({ content, flag, id }: StructureCardsProps) {
       </div>
 
       <div ref={cmpRef} className={styles.cmp}>
-        <div className={styles.cards}>
+        <div ref={cardsRef} className={styles.cards}>
           {content.cards.map((card, i) => {
             const badge = content.badge?.card === i ? content.badge : undefined
             const isFlipped = flipped.has(i)
@@ -129,7 +173,7 @@ export function StructureCards({ content, flag, id }: StructureCardsProps) {
                 tabIndex={0}
                 aria-pressed={isFlipped}
                 aria-label={content.flip.replace('{title}', card.title)}
-                className={clsx(styles.card, CARDS[i]?.tone, isFlipped && styles.flipped)}
+                className={clsx(styles.card, CARDS[i]?.tone, isFlipped && styles.flipped, i === active && styles.active)}
                 onClick={() => flip(i)}
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' && event.key !== ' ') return
@@ -178,7 +222,7 @@ export function StructureCards({ content, flag, id }: StructureCardsProps) {
 
         {content.rows.map((row, r) => (
           <div key={r} className={styles.row}>
-            <Grid titles={titles}>
+            <Grid titles={titles} active={active}>
               {row.map((cell, i) => (
                 <Cell key={i} cell={cell} />
               ))}
@@ -197,7 +241,7 @@ export function StructureCards({ content, flag, id }: StructureCardsProps) {
               </button>
               <div id={panelId} className={styles.panel} inert={!isOpen}>
                 <div className={styles.panelClip}>
-                  <Grid titles={titles}>
+                  <Grid titles={titles} active={active}>
                     {(detail.lists ?? detail.cells ?? []).map((value, i) =>
                       Array.isArray(value) ? (
                         <ul key={i} className={styles.list}>

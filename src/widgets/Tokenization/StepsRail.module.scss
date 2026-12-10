@@ -83,9 +83,13 @@ $inset: max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2));
 
   &.on::before { opacity: 1; }
 
+  // Mobile: the illustration on top, centred, the text under it; cards share the tallest height.
   @include ds-mobile {
+    display: flex;
+    flex-direction: column;
     flex-basis: 300px;
-    height: 420px;
+    height: auto;
+    min-height: 420px;
   }
 }
 
@@ -110,10 +114,13 @@ $inset: max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2));
   .on & { opacity: 1; transition: opacity 0.8s ease 0.25s; }
 
   @include ds-mobile {
+    position: relative;
+    top: auto;
     left: auto;
-    right: -20px;
-    width: 240px;
-    height: 240px;
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    margin: 36px auto 0;
   }
 }
 
@@ -135,7 +142,12 @@ $inset: max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2));
   gap: $ds-space-2;
   width: 270px;
 
-  @include ds-mobile { right: $ds-space-5; width: auto; }
+  @include ds-mobile {
+    position: static;
+    width: auto;
+    margin-top: auto;
+    padding: $ds-space-4 $ds-space-5 22px;
+  }
 }
 
 .cardTitle {

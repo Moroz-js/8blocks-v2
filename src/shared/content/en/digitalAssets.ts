@@ -17,7 +17,8 @@ export interface Jurisdiction {
 
 export interface DigitalAssetsContent {
   meta: { title: string; description: string }
-  hero: { title: string; action: Action }
+  /** `md` — a smaller title for the longer Russian wording. */
+  hero: { title: string; action: Action; titleSize?: 'lg' | 'md' }
   compare: {
     title: string
     /** Muted second line of the title. */
@@ -67,7 +68,7 @@ export const digitalAssets: DigitalAssetsContent = {
       'For owners of established businesses and real assets. We check whether your property, receivables or fund interests can support fractional investment — and design the structure only if the numbers work.',
   },
   hero: {
-    title: 'Raise capital by tokenizing an asset.\nWithout selling it or losing control.',
+    title: 'Raise capital by tokenizing an asset. Without selling it or losing control.',
     action: { label: 'Book a call', href: CALL },
   },
   compare: {

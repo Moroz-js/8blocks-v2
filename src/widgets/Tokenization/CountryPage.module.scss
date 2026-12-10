@@ -1,3 +1,6 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
 @use '@/shared/ds/styles' as *;
 
 // Mockup: the structures, the nudge and the limits share a 918px column.
@@ -6,6 +9,105 @@ $column: 918px;
 @mixin column {
   @include ds-container;
   max-width: calc(#{$column} + 2 * #{$ds-margin});
+}
+
+// ── Hero photo: crop and the tint behind the text (mockup values) ───
+// Eased fade of the photo tint: alpha × (1 − t)^1.6, as in the mockup's ten stops.
+@function shade($color, $alpha, $angle) {
+  $stops: ();
+  @for $i from 0 through 10 {
+    $t: math.div($i, 10);
+    $stops: list.append($stops, rgba($color, $alpha * math.pow(1 - $t, 1.6)) math.percentage($t), comma);
+  }
+  @return linear-gradient($angle, $stops);
+}
+
+@mixin hero-shade($country, $alpha, $width) {
+  $color: map.get($ds-art-shades, $country);
+  --hero-shade: #{shade($color, $alpha, 90deg)};
+  --hero-shade-width: #{$width};
+  --hero-title-shadow: 0 2px 40px #{rgba($color, 0.6)}, 0 0 16px #{rgba($color, 0.25)};
+  --hero-text-shadow: 0 1px 26px #{rgba($color, 0.65)}, 0 0 10px #{rgba($color, 0.3)};
+
+  // Mobile: the text spans the screen, so the tint falls from the top instead.
+  @include ds-mobile {
+    --hero-shade: #{shade($color, $alpha, 180deg)};
+    --hero-shade-width: 100%;
+  }
+}
+
+// Mobile: a photo lowered under the text rises out of its own tint.
+@mixin lowered-photo($country, $top) {
+  background-color: map.get($ds-art-shades, $country);
+
+  [data-hero-photo] {
+    top: $top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, $ds-black 160px);
+    mask-image: linear-gradient(to bottom, transparent, $ds-black 160px);
+  }
+}
+
+.heroDe {
+  [data-hero-photo] img { object-position: 30% 100%; }
+
+  // The flag drops below the buttons.
+  @include ds-mobile {
+    @include hero-shade(de, 0.5, 0);
+    @include lowered-photo(de, 300px);
+
+    [data-hero-photo] { bottom: -90px; }
+    [data-hero-photo] img { object-position: 44% 100%; }
+  }
+}
+
+.heroCh {
+  @include hero-shade(ch, 0.55, 820px);
+
+  [data-hero-photo] img { object-position: 50% 50%; }
+
+  // The Swiss flag on the tower stays in frame, under the buttons.
+  @include ds-mobile {
+    @include hero-shade(ch, 0.8, 0);
+
+    [data-hero-photo] img { object-position: 70% 50%; }
+  }
+}
+
+.heroEs {
+  @include hero-shade(es, 0.78, 820px);
+
+  [data-hero-photo] {
+    right: -320px;
+    left: -10px;
+  }
+
+  [data-hero-photo] img { object-position: 0 35%; }
+
+  @include ds-mobile {
+    [data-hero-photo] { right: 0; left: 0; }
+    [data-hero-photo] img { object-position: 45% 35%; }
+  }
+}
+
+// Mirrored and slightly enlarged: the castle on the right, the sky under the text.
+.heroLi {
+  @include hero-shade(li, 0.42, 760px);
+
+  [data-hero-photo] { inset: -10px -180px -150px -10px; }
+
+  [data-hero-photo] img {
+    object-position: 50% 0;
+    transform: scaleX(-1);
+  }
+
+  // Zoomed out and lowered: the text on the sky, the castle in full under the buttons.
+  @include ds-mobile {
+    @include hero-shade(li, 0.6, 0);
+    @include lowered-photo(li, 220px);
+
+    [data-hero-photo] { inset: 220px 0 0; }
+    [data-hero-photo] img { object-position: 70% 0; }
+  }
 }
 
 // ── Facts under the hero ────────────────────────────────────────────
@@ -34,7 +136,7 @@ $column: 918px;
 }
 
 .factValue {
-  @include ds-h3;
+  @include ds-h4;
   color: $ds-text;
   white-space: nowrap;
 }
@@ -67,8 +169,9 @@ $column: 918px;
 
   @include ds-mobile {
     flex-direction: column;
-    align-items: flex-start;
-    padding: $ds-space-5 20px;
+    gap: $ds-space-5;
+    padding: $ds-space-6 20px;
+    text-align: center;
   }
 }
 
@@ -156,6 +259,8 @@ $column: 918px;
   margin-top: calc(16px - #{$ds-inner-gap});
   color: $ds-text-muted;
   text-align: center;
+
+  @include ds-mobile { margin-top: calc(16px - #{$ds-inner-gap-mobile}); }
 }
 
 // ── Infrastructure ──────────────────────────────────────────────────
@@ -291,7 +396,7 @@ $column: 918px;
   align-items: center;
   justify-content: space-between;
   gap: $ds-space-5;
-  margin-top: calc(5px - #{$ds-inner-gap});
+  margin-top: 5px;
   padding: 20px 20px 20px 30px;
   border-radius: $ds-radius-card;
   background-color: $ds-surface;
@@ -300,7 +405,6 @@ $column: 918px;
   @include ds-mobile {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: calc(5px - #{$ds-inner-gap-mobile});
     padding: $ds-space-5 20px;
   }
 }
@@ -321,6 +425,17 @@ $column: 918px;
     height: auto;
     min-height: 420px;
     padding: $ds-space-5 20px;
+
+    // Shade along the bottom edge under the address and the buttons.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 65%;
+      background: linear-gradient(to top, rgba($ds-black, 0.75), rgba($ds-black, 0));
+      pointer-events: none;
+    }
   }
 }
 

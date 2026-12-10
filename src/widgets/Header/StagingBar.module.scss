@@ -1,5 +1,10 @@
 @use '@/shared/ds/styles' as *;
 
+// Sticky blocks under the header (`top: calc(… + var(--chrome-offset, 0px))`) clear the bar.
+:global(html):has(.bar) {
+  --chrome-offset: 32px;
+}
+
 .bar {
   @include ds-theme-dark;
   position: sticky;

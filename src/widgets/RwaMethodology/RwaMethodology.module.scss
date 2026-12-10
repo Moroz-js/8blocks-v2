@@ -44,6 +44,13 @@ div.layout {
   font-weight: $ds-weight;
 }
 
+// The two buttons sit on the card's bottom edge, level with the description.
+.cta.cta > div {
+  @media (min-width: #{$ds-bp-tablet + 1px}) {
+    align-items: flex-end;
+  }
+}
+
 // Grade colours (owner-approved illustration palette).
 .scaleCard,
 .grade {

@@ -1,4 +1,25 @@
+@use 'sass:list';
 @use '@/shared/ds/styles' as *;
+
+// Mobile: the title one step smaller (Heading 4); the photo zoomed out to the right half,
+// the crane under the text and the building on the right, rising out of the dark.
+.hero {
+  @include ds-mobile {
+    h1 {
+      font-size: list.nth($ds-h4, 1);
+      line-height: list.nth($ds-h4, 2);
+    }
+
+    [data-hero-photo] {
+      top: auto;
+      height: 400px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, $ds-black 120px);
+      mask-image: linear-gradient(to bottom, transparent, $ds-black 120px);
+    }
+
+    [data-hero-photo] img { object-position: 100% 100%; }
+  }
+}
 
 .cardTitle {
   @include ds-text-lg;
@@ -159,15 +180,19 @@
   z-index: 1;
 }
 
+// Mockup: the summary leads the market cards (40px), a block gap away from the map.
 .summary {
   @include ds-h4;
-  max-width: 760px;
-  margin: $ds-space-7 auto 0;
+  max-width: 1000px;
+  margin: 0 auto $ds-inner-gap;
   color: $ds-text;
   text-align: center;
   text-wrap: balance;
 
-  @include ds-mobile { @include ds-h5; }
+  @include ds-mobile {
+    @include ds-h5;
+    margin-bottom: $ds-inner-gap-mobile;
+  }
 }
 
 // ── Depths ────────────────────────────────────────────────────────────
@@ -298,7 +323,7 @@
 
   @include ds-mobile {
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(260px, auto);
+    grid-auto-rows: auto;
   }
 }
 
@@ -320,7 +345,11 @@
   border-radius: $ds-radius-card;
   background-color: $ds-surface;
 
-  @include ds-mobile { padding: $ds-space-5 20px; }
+  // Mobile: the illustration keeps the top of the card, the text starts under it.
+  @include ds-mobile {
+    justify-content: flex-start;
+    padding: 170px 20px $ds-space-5;
+  }
 }
 
 .blockRow {
@@ -328,6 +357,12 @@
   align-items: flex-end;
   justify-content: center;
   min-height: 142px;
+
+  @include ds-mobile {
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+  }
 }
 
 .blockGlyph {
@@ -335,6 +370,11 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
+
+  @include ds-mobile {
+    bottom: auto;
+    height: 180px;
+  }
 }
 
 .blockText {
@@ -342,7 +382,11 @@
   flex-direction: column;
   gap: 5px;
 
-  .blockRow & { width: 60%; }
+  .blockRow & {
+    width: 60%;
+
+    @include ds-mobile { width: auto; }
+  }
 }
 
 .blockDescription {

@@ -140,7 +140,7 @@ export function RwaMethodologyPage({ content }: { content: RwaMethodologyContent
       </div>
 
       <div className={m.wide}>
-        <Cta variant="left" size="md" title={cta.title} description={cta.description} primary={cta.primary} secondary={cta.secondary} />
+        <Cta variant="left" size="md" className={styles.cta} title={cta.title} description={cta.description} primary={cta.primary} secondary={cta.secondary} />
       </div>
     </article>
   )

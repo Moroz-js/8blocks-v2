@@ -37,6 +37,12 @@ interface ServiceHeroProps {
   footnote?: ReactNode
   /** Pink glow under the scene. */
   glow?: boolean
+  /**
+   * Page-level tuning of a photo hero. The class may set `--hero-shade` / `--hero-shade-width`
+   * (tint behind the text), `--hero-title-shadow` / `--hero-text-shadow`, and crop the photo
+   * through `[data-hero-photo]` (the box the image fills) and `[data-hero-photo] img`.
+   */
+  className?: string
 }
 
 /** Full-bleed service hero with a binary scene, sliding under the site header. */
@@ -58,11 +64,12 @@ export function ServiceHero({
   corner,
   cornerAlign = 'right',
   glow = true,
+  className,
 }: ServiceHeroProps) {
   return (
     <section
       data-under-header
-      className={clsx(styles.hero, styles[layout], footnote && styles.withFootnote, image && styles.withImage)}
+      className={clsx(styles.hero, styles[layout], footnote && styles.withFootnote, image && styles.withImage, className)}
       style={
         {
           '--art-top': `${artTop}px`,
@@ -81,7 +88,14 @@ export function ServiceHero({
           <Image src={heroFade} alt="" className={styles.fadeImage} sizes="100vw" />
         </>
       )}
-      {image && <Image src={image} alt="" fill priority sizes="100vw" className={styles.photo} />}
+      {image && (
+        <>
+          <div className={styles.photoBox} data-hero-photo>
+            <Image src={image} alt="" fill priority sizes="100vw" className={styles.photo} />
+          </div>
+          <div className={styles.shade} aria-hidden="true" />
+        </>
+      )}
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.inner}>
         {eyebrow}
