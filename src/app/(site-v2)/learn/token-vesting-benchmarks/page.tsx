@@ -7,6 +7,7 @@ import { siteConfig } from '@/shared/config/site'
 import { withPayloadPageMetadata } from '@/shared/lib/site-seo'
 import { buildPageGraph, datasetNode } from '@/shared/lib/page-schema'
 import { getPublicAudits } from '@/widgets/AuditsArchive'
+import { vestingBenchmarksContent } from '@/shared/content/vestingBenchmarks'
 import { VestingBenchmarksPage, type BenchmarksContent } from '@/widgets/VestingBenchmarks/VestingBenchmarksPage'
 
 const content = lang === 'ru' ? ruContent : enContent
@@ -87,6 +88,8 @@ export default async function TokenVestingBenchmarksPage() {
     description: copy.description,
     crumbs: [{ name: copy.title, path }],
     faq: faq.map((item) => ({ question: item.q, answer: item.a })),
+    datePublished: vestingBenchmarksContent.publishedAt,
+    dateModified: vestingBenchmarksContent.updatedAt,
     extra: [
       datasetNode(path, {
         name: copy.title,
@@ -95,6 +98,8 @@ export default async function TokenVestingBenchmarksPage() {
         variableMeasured: buckets.map((b) => b.label),
         citations,
         keywords: ['token vesting', 'token allocation', 'tokenomics benchmarks'],
+        datePublished: vestingBenchmarksContent.publishedAt,
+        dateModified: vestingBenchmarksContent.updatedAt,
       }),
     ],
   })

@@ -19,6 +19,9 @@ const TIPS = {
 }
 
 export const vestingBenchmarksContent = {
+  /** JSON-LD dates of the page and its dataset; bump updatedAt when the benchmarks or the copy change. */
+  publishedAt: '2026-08-05',
+  updatedAt: '2026-11-17',
   approach: {
     title: 'A smart approach\nto using benchmarks',
     description:

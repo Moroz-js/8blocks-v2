@@ -153,6 +153,7 @@ export function datasetNode(
     temporalCoverage?: string
     citations?: Citation[]
     keywords?: string[]
+    datePublished?: string | null
     dateModified?: string | null
   },
 ): Node {
@@ -169,6 +170,7 @@ export function datasetNode(
     license: 'https://creativecommons.org/licenses/by/4.0/',
     inLanguage: lang,
     ...(opts.temporalCoverage ? { temporalCoverage: opts.temporalCoverage } : {}),
+    ...(opts.datePublished ? { datePublished: opts.datePublished } : {}),
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     ...(opts.keywords?.length ? { keywords: opts.keywords } : {}),
     ...(opts.variableMeasured?.length

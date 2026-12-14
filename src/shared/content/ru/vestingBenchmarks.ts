@@ -19,6 +19,9 @@ const TIPS = {
 }
 
 export const vestingBenchmarksContent = {
+  /** Даты страницы и датасета для JSON-LD; обновляйте updatedAt при изменении бенчмарков или текста. */
+  publishedAt: '2026-08-05',
+  updatedAt: '2026-11-24',
   approach: {
     title: 'Как правильно\nпользоваться бенчмарками',
     description:
