@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import styles from './HeroBadge.module.scss'
 
 interface HeroBadgeProps {
-  /** Pink pill on the left; a link when `href` is set. */
+  /** Pink pill on the left; a link when `href` is set: same-origin paths stay in the tab, absolute URLs open a new one. */
   accent: ReactNode
   href?: string
   title?: string
@@ -13,7 +14,11 @@ interface HeroBadgeProps {
 export function HeroBadge({ accent, href, title, children }: HeroBadgeProps) {
   return (
     <p className={styles.badge}>
-      {href ? (
+      {href?.startsWith('/') ? (
+        <Link href={href} title={title} className={styles.accent}>
+          <span className={styles.underline}>{accent}</span>
+        </Link>
+      ) : href ? (
         <a href={href} target="_blank" rel="noopener noreferrer" title={title} className={styles.accent}>
           <span className={styles.underline}>{accent}</span>
         </a>

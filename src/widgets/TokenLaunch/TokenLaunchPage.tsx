@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { AccentSurface, Button, Section } from '@/shared/ds'
 import { tokenLaunchContent as page } from '@/shared/content/tokenLaunch'
 import { servicePages } from '@/shared/content/servicePages'
@@ -102,9 +103,15 @@ export function TokenLaunchPage({ modules }: { modules: LaunchModuleView[] }) {
               body: (
                 <>
                   <p className={styles.rowData}>{item.data}</p>
-                  <a href={item.sourceHref} target="_blank" rel="noopener noreferrer" className={styles.source}>
-                    {item.sourceLabel}
-                  </a>
+                  {item.external ? (
+                    <a href={item.sourceHref} target="_blank" rel="noopener noreferrer" className={styles.source}>
+                      {item.sourceLabel}
+                    </a>
+                  ) : (
+                    <Link href={item.sourceHref} className={styles.source}>
+                      {item.sourceLabel}
+                    </Link>
+                  )}
                 </>
               ),
             }))}
