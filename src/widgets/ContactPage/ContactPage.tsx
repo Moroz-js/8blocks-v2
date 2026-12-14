@@ -4,14 +4,17 @@ import { siteConfig, socialLinks } from '@/shared/config/site'
 import { lang } from '@/shared/i18n'
 import { contactFormContent, contactPageContent } from '@/shared/content/contactPage'
 import { uiStrings } from '@/shared/content/uiStrings'
+import { withCalendlyUtm } from '@/shared/lib/calendly'
 import { ContactForm } from '@/features/contactForm/ContactForm'
 import { SocialIcon } from '@/widgets/Footer/SocialIcon'
 import oxana from './assets/oxana.webp'
 import styles from './ContactPage.module.scss'
 
-const CALENDLY_URL =
+const CALENDLY_URL = withCalendlyUtm(
   process.env.NEXT_PUBLIC_CALENDLY_URL ||
-  'https://calendly.com/care-8blocks/intro?hide_gdpr_banner=1&background_color=101113&text_color=ffffff&primary_color=ca005a'
+    'https://calendly.com/care-8blocks/intro?hide_gdpr_banner=1&background_color=101113&text_color=ffffff&primary_color=ca005a',
+  { utm_medium: 'contact', utm_content: 'inline_embed' },
+)
 
 const { hero, calendly, contacts } = contactPageContent
 
