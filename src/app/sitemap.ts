@@ -11,6 +11,7 @@ import { visiblePublicAuditWhere } from '@/shared/lib/public-audit-where'
 import { visibleCaseWhere } from '@/shared/lib/visible-case-where'
 import { methodologyContent } from '@/shared/content/methodology'
 import { TOKENIZATION_COUNTRIES } from '@/shared/content/tokenization'
+import { vestingBenchmarksContent } from '@/shared/content/vestingBenchmarks'
 import { getEventsEnabled } from '@/shared/lib/getEventsEnabled'
 import { visibleEventWhere } from '@/shared/lib/visible-event-where'
 import { getNonEmptyBlogCategories } from '@/shared/lib/blog-nav-categories'
@@ -86,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/product/tokenomics-ai`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/product/calculator`, lastModified: staticDate, priority: 0.8 },
     { url: `${BASE}/product/workshop`, lastModified: staticDate, priority: 0.7 },
-    { url: `${BASE}/learn/token-vesting-benchmarks`, lastModified: staticDate, priority: 0.7 },
+    { url: `${BASE}/learn/token-vesting-benchmarks`, lastModified: new Date(vestingBenchmarksContent.updatedAt), priority: 0.7 },
     { url: `${BASE}/${methodologyContent.slug}`, lastModified: new Date(methodologyContent.updatedAt), priority: 0.8 },
     { url: `${BASE}/methodology/rwa`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/about`,          lastModified: staticDate, priority: 0.6 },
