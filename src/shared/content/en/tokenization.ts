@@ -1,3 +1,5 @@
+import { withCalendlyUtm } from '@/shared/lib/calendly'
+
 export interface Action {
   label: string
   href: string
@@ -143,6 +145,7 @@ export interface TokenizationCountryContent {
 export type TokenizationContent = Record<TokenizationCountryId, TokenizationCountryContent>
 
 export const CALL = 'https://calendly.com/care-8blocks/intro'
+const call = (placement: string) => withCalendlyUtm(CALL, { utm_medium: 'tokenization', utm_content: placement })
 export const CONTACT = '/contact'
 export const CHECK = '/product/tokenization-readiness'
 
@@ -337,7 +340,7 @@ const request = {
 const hero = (inName: string, description: string) => ({
   title: `Capital for your business.\nTokenization ${inName}.`,
   description,
-  primary: { label: 'Book a free call', href: CALL },
+  primary: { label: 'Book a free call', href: call('hero') },
   secondary: { label: '3-minute check', href: CHECK },
 })
 
@@ -345,7 +348,7 @@ const cta = (inName: string) => ({
   title: `Find out whether tokenization ${inName} fits you.`,
   description:
     'Tell us about the asset and the goal on a free 45-minute call. We’ll tell you whether it fits and which structure to start with.',
-  primary: { label: 'Book a free call', href: CALL },
+  primary: { label: 'Book a free call', href: call('final_cta') },
   secondary: { label: '3-minute check', href: CHECK },
 })
 

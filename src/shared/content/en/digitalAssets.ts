@@ -1,3 +1,4 @@
+import { withCalendlyUtm } from '@/shared/lib/calendly'
 import { practice, structures, type PracticeContent, type StepsContent, type StructuresContent } from './tokenization'
 
 interface Action {
@@ -57,6 +58,7 @@ export interface DigitalAssetsContent {
 }
 
 const CALL = 'https://calendly.com/care-8blocks/intro'
+const call = (placement: string) => withCalendlyUtm(CALL, { utm_medium: 'digital_assets', utm_content: placement })
 const CHECK = '/product/tokenization-readiness'
 const DUBAI_SOURCE =
   'https://dubailand.gov.ae/en/news-media/dld-launches-the-mena-s-first-tokenized-real-estate-project-through-the-prypco-mint-platform'
@@ -69,7 +71,7 @@ export const digitalAssets: DigitalAssetsContent = {
   },
   hero: {
     title: 'Raise capital by tokenizing an asset. Without selling it or losing control.',
-    action: { label: 'Book a call', href: CALL },
+    action: { label: 'Book a call', href: call('hero') },
   },
   compare: {
     title: 'Raising €6M in Europe:',
@@ -266,7 +268,7 @@ export const digitalAssets: DigitalAssetsContent = {
     title: 'Three levels of involvement',
     badge: 'Most popular option',
     labels: { provide: 'You provide', executes: 'Who executes', ends: 'Result' },
-    action: { label: 'Book a call', href: CALL },
+    action: { label: 'Book a call', href: call('depths') },
     items: [
       {
         title: 'Architect',
@@ -299,7 +301,7 @@ export const digitalAssets: DigitalAssetsContent = {
         title: 'Free 45-minute call',
         text: 'You describe the asset and the goal. No deck, no preparation.',
         result: 'a fit or no-fit read, the likely path, and whether the Workshop is worth it.',
-        action: { label: 'Book a call', href: CALL },
+        action: { label: 'Book a call', href: call('steps') },
       },
       {
         title: 'Workshop',
