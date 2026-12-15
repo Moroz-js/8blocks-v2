@@ -165,7 +165,7 @@ function Office({ content }: { content: NonNullable<TokenizationCountryContent['
   return (
     <Section>
       <div className={styles.office}>
-        <Image src={OFFICES[content.city]} alt="" fill sizes="(max-width: 1280px) 100vw, 1200px" className={styles.officeImage} />
+        <Image src={OFFICES[content.city]} alt="" fill sizes="(max-width: 640px) 200vw, (max-width: 1280px) 100vw, 1200px" className={styles.officeImage} />
         <h2 className={styles.officeTitle}>{content.title}</h2>
         <p className={styles.officeAddress}>{content.address}</p>
         <div className={styles.officeActions}>

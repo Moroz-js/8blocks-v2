@@ -11,6 +11,20 @@ class DCLogic {
   }
 }
 
+// SITE ADAPTER (warm-up): the subject mask and the digit grid are built in idle time right after the image
+// loads, one illustration per slot, so the first visible frame only draws. Safari has no requestIdleCallback.
+const warmQueue = []
+const idle = (cb) => (typeof requestIdleCallback === "function" ? requestIdleCallback(cb, { timeout: 1000 }) : setTimeout(cb, 30))
+function pumpWarm() {
+  const job = warmQueue.shift()
+  if (job) job()
+  if (warmQueue.length) idle(pumpWarm)
+}
+function warmLater(job) {
+  warmQueue.push(job)
+  if (warmQueue.length === 1) idle(pumpWarm)
+}
+
 export class BinaryEngine extends DCLogic {
   canvasRef = React.createRef();
   // SITE ADAPTER: canvas size comes from props w/h, shown at 1/density of it (density 3 = 7px cells shown at ~2.3px); defaults = the kit's 1080x1350
@@ -36,7 +50,8 @@ export class BinaryEngine extends DCLogic {
     this.onScreen = r.top < vh + PRE && r.bottom > -PRE;
     if (this.onScreen && !this.seen) { this.seen = true; this.t0 = null; this.sparkles = []; }
   }
-  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.unmounted = true; }
+  warm() { if (this.unmounted || !this.src) return; if (!this.prepared) this.prepare(); this.ensureGrid(); this.ensureAtlas(); }
   componentDidUpdate(prev) {
     if (prev.src !== this.props.src) { this.loadSrc(); return; }
     const keys = ['depth', 'contrast', 'bgTol', 'charset', 'reveal', 'flicker', 'sparkle', 'accents', 'bodyDim', 'neutralDim', 'punch', 'detail', 'w', 'h', 'density', 'weight', 'tone'];
@@ -46,7 +61,7 @@ export class BinaryEngine extends DCLogic {
 
   loadBlob(blob) {
     const img = new Image(); img.src = URL.createObjectURL(blob);
-    img.onload = () => { this.src = img; this.prepared = false; this.t0 = null; };
+    img.onload = () => { this.src = img; this.prepared = false; this.t0 = null; warmLater(() => this.warm()); };
   }
 
   // Build subject mask at analysis resolution: colour-key against border colour + local texture (blurred backgrounds have none)

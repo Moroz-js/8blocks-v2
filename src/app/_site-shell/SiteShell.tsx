@@ -4,9 +4,11 @@ import { headers } from 'next/headers'
 import { Suspense, type ReactNode } from 'react'
 import { Header } from '@/widgets/Header'
 import { Footer } from '@/widgets/Footer'
+import { Breadcrumbs, breadcrumbLabels } from '@/widgets/Breadcrumbs'
 import { ScrollToTop } from '@/shared/ui/ScrollToTop'
 import { siteConfig } from '@/shared/config/site'
 import { siteNav } from '@/shared/content/siteNav'
+import { breadcrumbsContent } from '@/shared/content/breadcrumbs'
 import { htmlLang, locale, lang } from '@/shared/i18n'
 import { LenisProvider } from '@/shared/lib/LenisProvider'
 import { GTMScript } from '@/shared/lib/GTMScript'
@@ -91,6 +93,8 @@ export const siteMetadata: Metadata = {
     : undefined,
 }
 
+const crumbLabels = breadcrumbLabels(siteNav, breadcrumbsContent.pages)
+
 const siteEntityJsonLd = { '@context': 'https://schema.org', '@graph': [organizationNode(), websiteNode()] }
 
 interface SiteShellProps {
@@ -169,7 +173,10 @@ export async function SiteShell({ children, system, topBlur = false }: SiteShell
                 eventsEnabled={eventsEnabled}
                 digitalAssetsEnabled={siteConfig.digitalAssetsEnabled}
               />
-              <main>{children}</main>
+              <main>
+                <Breadcrumbs home={breadcrumbsContent.home} label={breadcrumbsContent.label} labels={crumbLabels} />
+                {children}
+              </main>
               <Footer
                 nav={siteNav}
                 mediaEnabled={mediaEnabled}

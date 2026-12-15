@@ -91,7 +91,8 @@ export function ServiceHero({
       {image && (
         <>
           <div className={styles.photoBox} data-hero-photo>
-            <Image src={image} alt="" fill priority sizes="100vw" className={styles.photo} />
+            {/* On portrait screens the cover crop is about twice the screen height wide. */}
+            <Image src={image} alt="" fill priority sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" className={styles.photo} />
           </div>
           <div className={styles.shade} aria-hidden="true" />
         </>

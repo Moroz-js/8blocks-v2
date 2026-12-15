@@ -1,10 +1,13 @@
 @use 'sass:list';
+@use 'sass:map';
 @use '@/shared/ds/styles' as *;
 
 // Mobile: the title one step smaller (Heading 4); the photo zoomed out to the right half,
-// the crane under the text and the building on the right, rising out of the dark.
+// the crane under the text and the building on the right, the sky above it continued in its colour.
 .hero {
   @include ds-mobile {
+    background-color: map.get($ds-art-shades, da);
+
     h1 {
       font-size: list.nth($ds-h4, 1);
       line-height: list.nth($ds-h4, 2);
@@ -12,9 +15,9 @@
 
     [data-hero-photo] {
       top: auto;
-      height: 400px;
-      -webkit-mask-image: linear-gradient(to bottom, transparent, $ds-black 120px);
-      mask-image: linear-gradient(to bottom, transparent, $ds-black 120px);
+      height: 480px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, $ds-black 200px);
+      mask-image: linear-gradient(to bottom, transparent, $ds-black 200px);
     }
 
     [data-hero-photo] img { object-position: 100% 100%; }

@@ -89,7 +89,6 @@ $inset: max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2));
     flex-direction: column;
     flex-basis: 300px;
     height: auto;
-    min-height: 420px;
   }
 }
 
@@ -118,9 +117,9 @@ $inset: max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2));
     top: auto;
     left: auto;
     flex-shrink: 0;
-    width: 200px;
-    height: 200px;
-    margin: 36px auto 0;
+    width: 180px;
+    height: 180px;
+    margin: $ds-space-6 auto 0;
   }
 }
 
@@ -146,7 +145,7 @@ $inset: max(#{$ds-margin}, calc((100vw - #{$ds-content}) / 2));
     position: static;
     width: auto;
     margin-top: auto;
-    padding: $ds-space-4 $ds-space-5 22px;
+    padding: $ds-space-4 $ds-space-5 $ds-space-5;
   }
 }
 

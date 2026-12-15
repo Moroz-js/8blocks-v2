@@ -16,6 +16,8 @@ export interface IllustrationPlacement {
 const DENSITY = 2
 const SIZE = 1.6
 const CAP = 0.45
+// The kit's reveal reads as a slow load on the site: digits settle twice as fast.
+const REVEAL = 0.5
 const DEEP = { contrast: 3.4, tone: 0.52, punch: 0.8, detail: 1, edgeFeather: 0.6 }
 const STILL = { reveal: 0.01, flicker: 0, sparkle: 0 }
 
@@ -46,6 +48,7 @@ export function mountIllustration(el: HTMLElement, ill: Illustration, placement:
   const ay = placement.oy ?? 0.5
   const os = placement.os || 0.85
   let started = false
+  let box = ''
 
   const size = () => {
     const W = el.clientWidth
@@ -53,6 +56,8 @@ export function mountIllustration(el: HTMLElement, ill: Illustration, placement:
     if (!W || !H) return false
     const cw = Math.max(40, Math.round(2 * Math.min(ax, 1 - ax) * W))
     const ch = Math.max(40, Math.round(2 * Math.min(ay, 1 - ay) * H))
+    if (`${cw}x${ch}` === box) return true
+    box = `${cw}x${ch}`
     canvas.style.left = `${Math.round(ax * W - cw / 2)}px`
     canvas.style.top = `${Math.round(ay * H - ch / 2)}px`
     canvas.style.width = `${cw}px`
@@ -63,6 +68,7 @@ export function mountIllustration(el: HTMLElement, ill: Illustration, placement:
     engine.props = {
       ...ill,
       ...(placement.deep ? DEEP : {}),
+      reveal: (typeof ill.reveal === 'number' ? ill.reveal : 4.5) * REVEAL,
       ...(motion.matches ? STILL : {}),
       w: cw * DENSITY,
       h: ch * DENSITY,
@@ -72,7 +78,6 @@ export function mountIllustration(el: HTMLElement, ill: Illustration, placement:
     canvas.width = cw * DENSITY
     canvas.height = ch * DENSITY
     engine.gridKey = ''
-    engine.prepared = false
     return true
   }
 

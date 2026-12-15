@@ -176,7 +176,7 @@ $header-mobile: 57px;
   padding-bottom: 66px;
 
   @include ds-mobile {
-    padding-top: $header-mobile + 48px;
+    padding-top: $header-mobile + 72px; // room for the breadcrumbs
     padding-bottom: 0;
   }
 }
