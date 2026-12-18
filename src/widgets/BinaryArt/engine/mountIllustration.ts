@@ -1,4 +1,6 @@
+import { subscribe } from '../ticker'
 import { BinaryEngine } from './binaryEngine'
+import { requestGrid, type EngineGrid } from './gridClient'
 import type { Illustration } from './illustrations'
 
 export interface IllustrationPlacement {
@@ -26,8 +28,9 @@ interface Engine {
   canvasRef: { current: HTMLCanvasElement | null }
   props: Record<string, unknown>
   gridKey: string
-  prepared: boolean
-  componentDidMount(): void
+  draw(elapsedMs: number): void
+  adopt(grid: EngineGrid): void
+  loadSrc(): void
   componentWillUnmount(): void
 }
 
@@ -47,8 +50,38 @@ export function mountIllustration(el: HTMLElement, ill: Illustration, placement:
   const ax = placement.ox ?? 0.5
   const ay = placement.oy ?? 0.5
   const os = placement.os || 0.85
-  let started = false
   let box = ''
+  let near = false, ready = false, mainThread = false, request = 0
+  let unsubscribe: (() => void) | null = null
+
+  // Frames come from the shared 30 fps ticker, only while the illustration is near the viewport;
+  // off screen the last frame stays.
+  const sync = () => {
+    const run = near && ready
+    if (run && !unsubscribe) unsubscribe = subscribe(engine.draw)
+    if (!run && unsubscribe) {
+      unsubscribe()
+      unsubscribe = null
+    }
+  }
+
+  // The mask and grid take hundreds of milliseconds per card: a worker builds them, so scrolling never stalls.
+  const load = () => {
+    if (mainThread) return
+    ready = false
+    sync()
+    const id = ++request
+    void requestGrid(engine.props).then(grid => {
+      if (id !== request) return
+      if (grid) engine.adopt(grid)
+      else {
+        mainThread = true
+        engine.loadSrc()
+      }
+      ready = true
+      sync()
+    })
+  }
 
   const size = () => {
     const W = el.clientWidth
@@ -56,7 +89,7 @@ export function mountIllustration(el: HTMLElement, ill: Illustration, placement:
     if (!W || !H) return false
     const cw = Math.max(40, Math.round(2 * Math.min(ax, 1 - ax) * W))
     const ch = Math.max(40, Math.round(2 * Math.min(ay, 1 - ay) * H))
-    if (`${cw}x${ch}` === box) return true
+    if (`${cw}x${ch}` === box) return false
     box = `${cw}x${ch}`
     canvas.style.left = `${Math.round(ax * W - cw / 2)}px`
     canvas.style.top = `${Math.round(ay * H - ch / 2)}px`
@@ -81,21 +114,25 @@ export function mountIllustration(el: HTMLElement, ill: Illustration, placement:
     return true
   }
 
-  const start = () => {
-    if (started) return
-    started = true
-    engine.componentDidMount()
-  }
-
-  if (size()) start()
-  const observer = new ResizeObserver(() => {
-    if (size()) start()
+  if (size()) load()
+  const resizeObserver = new ResizeObserver(() => {
+    if (size()) load()
   })
-  observer.observe(el)
+  resizeObserver.observe(el)
+  // The reveal starts ¾ of a screen before the block scrolls in, so fast scrolling finds it drawn.
+  const intersectionObserver = new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting
+    sync()
+  }, { rootMargin: '75% 0px' })
+  intersectionObserver.observe(el)
 
   return () => {
+    request++
+    near = false
+    sync()
     engine.componentWillUnmount()
-    observer.disconnect()
+    resizeObserver.disconnect()
+    intersectionObserver.disconnect()
     canvas.remove()
   }
 }

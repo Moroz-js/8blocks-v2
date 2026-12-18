@@ -16,7 +16,7 @@ const CALENDLY_URL = withCalendlyUtm(
   { utm_medium: 'contact', utm_content: 'inline_embed' },
 )
 
-const { hero, calendly, contacts } = contactPageContent
+const { hero, calendly, offices, contacts } = contactPageContent
 
 /** Contact page on design system v2 (project 2 «Contact»). Calendly is EN-only, as before. */
 export function ContactPage() {
@@ -69,16 +69,40 @@ export function ContactPage() {
         </div>
       </Section>
 
-      <Section aria-label={contacts.ariaLabel}>
-        <dl className={styles.details}>
-          <div className={styles.detail}>
-            <dt className={styles.muted}>{contacts.addressLabel}</dt>
-            <dd>
-              <a href={siteConfig.addressUrl} target="_blank" rel="noopener noreferrer" className={styles.detailValue}>
-                {siteConfig.address}
-              </a>
-            </dd>
-          </div>
+      <Section title={offices?.title} sheen aria-label={offices ? undefined : contacts.ariaLabel}>
+        {offices && (
+          <ul className={styles.offices}>
+            {offices.items.map((office) => (
+              <li key={office.label} className={styles.office}>
+                <div className={styles.officeMap} data-lenis-prevent>
+                  <iframe
+                    title={`${office.label} ${offices.mapLabel}`}
+                    src={office.mapSrc}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <div className={styles.detail}>
+                  <span className={styles.muted}>{office.label}</span>
+                  <a href={office.href} target="_blank" rel="noopener noreferrer" className={styles.detailValue}>
+                    {office.address}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        <dl className={offices ? styles.detailsRow : styles.details}>
+          {!offices && (
+            <div className={styles.detail}>
+              <dt className={styles.muted}>{contacts.addressLabel}</dt>
+              <dd>
+                <a href={siteConfig.addressUrl} target="_blank" rel="noopener noreferrer" className={styles.detailValue}>
+                  {siteConfig.address}
+                </a>
+              </dd>
+            </div>
+          )}
           <div className={styles.detail}>
             <dt className={styles.muted}>{contacts.phoneLabel}</dt>
             <dd>

@@ -13,6 +13,17 @@ interface FooterProps extends NavFlags {
 export function Footer({ nav: fullNav, ...flags }: FooterProps) {
   const nav = filterNav(fullNav, flags)
   const { footer } = nav
+  const offices = footer.offices.length > 0
+  const contacts = (
+    <>
+      <a href={`mailto:${siteConfig.email}`} className={styles.link}>
+        {siteConfig.email}
+      </a>
+      <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`} className={styles.link}>
+        {siteConfig.phone}
+      </a>
+    </>
+  )
 
   return (
     <footer data-chrome="footer" className={styles.footer}>
@@ -39,6 +50,7 @@ export function Footer({ nav: fullNav, ...flags }: FooterProps) {
                 </a>
               ))}
             </div>
+            {offices && <div className={styles.contacts}>{contacts}</div>}
           </div>
 
           <div className={styles.columns}>
@@ -66,15 +78,25 @@ export function Footer({ nav: fullNav, ...flags }: FooterProps) {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            <a href={siteConfig.addressUrl} className={styles.link} target="_blank" rel="noopener noreferrer">
-              {siteConfig.address}
-            </a>
-            <a href={`mailto:${siteConfig.email}`} className={styles.link}>
-              {siteConfig.email}
-            </a>
-            <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`} className={styles.link}>
-              {siteConfig.phone}
-            </a>
+            {offices ? (
+              <ul className={styles.offices}>
+                {footer.offices.map((office) => (
+                  <li key={office.label} className={styles.officeItem}>
+                    <span className={styles.officeLabel}>{office.label}</span>
+                    <a href={office.href} className={styles.link} target="_blank" rel="noopener noreferrer">
+                      {office.address}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <>
+                <a href={siteConfig.addressUrl} className={styles.link} target="_blank" rel="noopener noreferrer">
+                  {siteConfig.address}
+                </a>
+                {contacts}
+              </>
+            )}
           </div>
         </div>
 

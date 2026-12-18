@@ -91,6 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/${methodologyContent.slug}`, lastModified: new Date(methodologyContent.updatedAt), priority: 0.8 },
     { url: `${BASE}/methodology/rwa`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/about`,          lastModified: staticDate, priority: 0.6 },
+    { url: `${BASE}/for-ai-agents`,  lastModified: new Date('2026-12-18T00:00:00.000Z'), priority: 0.5 },
     { url: `${BASE}/contact`,        lastModified: staticDate, priority: 0.5 },
     { url: `${BASE}/privacy-policy`, lastModified: staticDate, priority: 0.3 },
     { url: `${BASE}/terms`,          lastModified: staticDate, priority: 0.3 },

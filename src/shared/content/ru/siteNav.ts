@@ -110,6 +110,7 @@ export const siteNav = {
             { label: 'Методология RWA', href: '/methodology/rwa' },
             { label: 'События', href: '/events' },
             { label: 'Пресса', href: '/press' },
+            { label: 'Для ИИ-агентов', href: '/for-ai-agents' },
           ],
         },
       ],
@@ -127,6 +128,7 @@ export const siteNav = {
     office: 'Офис',
     mapTitle: 'Офис на карте',
     mapEmbedSrc: 'https://yandex.ru/map-widget/v1/?ll=37.539021%2C55.747187&z=16&pt=37.539021%2C55.747187%2Cpm2rdm',
+    offices: [],
     rights: 'Все права защищены.',
     legal: [
       { label: 'Политика конфиденциальности', href: '/privacy-policy' },

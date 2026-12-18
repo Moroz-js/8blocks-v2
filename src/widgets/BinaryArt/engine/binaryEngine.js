@@ -25,6 +25,15 @@ function warmLater(job) {
   if (warmQueue.length === 1) idle(pumpWarm)
 }
 
+// SITE ADAPTER (worker): prepare() and ensureGrid() also run in a worker on an ImageBitmap, without a DOM.
+const makeCanvas = (w, h) => {
+  const c = typeof document !== 'undefined' ? document.createElement('canvas') : new OffscreenCanvas(w, h)
+  c.width = w; c.height = h
+  return c
+}
+const srcW = (s) => s.naturalWidth || s.width
+const srcH = (s) => s.naturalHeight || s.height
+
 export class BinaryEngine extends DCLogic {
   canvasRef = React.createRef();
   // SITE ADAPTER: canvas size comes from props w/h, shown at 1/density of it (density 3 = 7px cells shown at ~2.3px); defaults = the kit's 1080x1350
@@ -37,20 +46,9 @@ export class BinaryEngine extends DCLogic {
     return { cell: 7, depth: p.depth ?? 0, contrast: p.contrast ?? 1.6, bgTol: Math.max(0.1, p.bgTol ?? 0.22), reveal: p.reveal ?? 4.5, charset: p.charset ?? '01', sparkle: p.sparkle ?? 1, flicker: p.flicker ?? 4 };
   }
 
-  componentDidMount() {
-    this.raf = requestAnimationFrame(this.frame);
-    this.loadSrc();
-    // SITE ADAPTER (scroll reveal): nothing is drawn until the illustration scrolls into view;
-    // the reveal starts from zero when its block is ¾ of a screen (at least 250px) below the bottom, so fast scrolling finds it drawn.
-    // Checked every frame against the viewport, so it also works inside the editor's preview frame. Far off screen the drawing pauses.
-    this.seen = false; this.onScreen = false;
-  }
-  checkView(c) {
-    const vh = window.innerHeight || document.documentElement.clientHeight, PRE = Math.max(250, vh * 0.75), r = c.getBoundingClientRect();
-    this.onScreen = r.top < vh + PRE && r.bottom > -PRE;
-    if (this.onScreen && !this.seen) { this.seen = true; this.t0 = null; this.sparkles = []; }
-  }
-  componentWillUnmount() { cancelAnimationFrame(this.raf); this.unmounted = true; }
+  // SITE ADAPTER (frames): mountIllustration drives draw() from the shared 30 fps ticker while the
+  // illustration is near the viewport; the reveal restarts from zero when it first comes near.
+  componentWillUnmount() { this.unmounted = true; }
   warm() { if (this.unmounted || !this.src) return; if (!this.prepared) this.prepare(); this.ensureGrid(); this.ensureAtlas(); }
   componentDidUpdate(prev) {
     if (prev.src !== this.props.src) { this.loadSrc(); return; }
@@ -67,8 +65,8 @@ export class BinaryEngine extends DCLogic {
   // Build subject mask at analysis resolution: colour-key against border colour + local texture (blurred backgrounds have none)
   prepare() {
     const s = this.src, { bgTol } = this.p();
-    const sc = Math.min(1, 520 / Math.max(s.naturalWidth, s.naturalHeight)), aw = Math.round(s.naturalWidth * sc), ah = Math.round(s.naturalHeight * sc);
-    const A = document.createElement('canvas'); A.width = aw; A.height = ah;
+    const sc = Math.min(1, 520 / Math.max(srcW(s), srcH(s))), aw = Math.round(srcW(s) * sc), ah = Math.round(srcH(s) * sc);
+    const A = makeCanvas(aw, ah);
     const ax = A.getContext('2d', { willReadFrequently: true }); ax.fillStyle = '#fff'; ax.fillRect(0, 0, aw, ah); ax.drawImage(s, 0, 0, aw, ah);
     const d = ax.getImageData(0, 0, aw, ah).data, n = aw * ah, lum = new Float32Array(n);
     for (let i = 0, j = 0; j < n; i += 4, j++) lum[j] = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
@@ -141,7 +139,7 @@ export class BinaryEngine extends DCLogic {
     if (x1 <= x0 || y1 <= y0) { x0 = 0; y0 = 0; x1 = aw - 1; y1 = ah - 1; }
     const padX = (x1 - x0) * 0.08, padY = (y1 - y0) * 0.08;
     this.bbox = { x: Math.max(0, x0 - padX) / sc, y: Math.max(0, y0 - padY) / sc, w: Math.min(aw, x1 + padX) / sc - Math.max(0, x0 - padX) / sc, h: Math.min(ah, y1 + padY) / sc - Math.max(0, y0 - padY) / sc };
-    const M = document.createElement('canvas'); M.width = aw; M.height = ah;
+    const M = makeCanvas(aw, ah);
     const mx = M.getContext('2d'), md = mx.createImageData(aw, ah);
     for (let j = 0; j < n; j++) { const v = Math.round(mask[j] * 255); md.data[j * 4] = md.data[j * 4 + 1] = md.data[j * 4 + 2] = v; md.data[j * 4 + 3] = 255; }
     mx.putImageData(md, 0, 0); this.maskCanvas = M; this.maskScale = sc;
@@ -164,7 +162,7 @@ export class BinaryEngine extends DCLogic {
     const wantCover = this.props.weight != null ? Number(this.props.weight) : 0.2; // site default: 20% of the frame
     if (wantCover > 0 && this.subjFrac) { const have = this.subjFrac * b.w * b.h * fit * fit, want = wantCover * bw * bh; if (have > want) fit *= Math.sqrt(want / have); }
     const dw = b.w * fit, dh = b.h * fit, ox = (bw - dw) / 2, oy = (bh - dh) / 2;
-    const C = document.createElement('canvas'); C.width = bw; C.height = bh; const cx = C.getContext('2d', { willReadFrequently: true });
+    const C = makeCanvas(bw, bh); const cx = C.getContext('2d', { willReadFrequently: true });
     cx.fillStyle = this.lightBg ? '#fff' : '#000'; cx.fillRect(0, 0, bw, bh); cx.drawImage(this.src, b.x, b.y, b.w, b.h, ox, oy, dw, dh);
     const img = cx.getImageData(0, 0, bw, bh).data;
     const ms = this.maskScale; cx.fillStyle = '#000'; cx.fillRect(0, 0, bw, bh);
@@ -267,7 +265,7 @@ export class BinaryEngine extends DCLogic {
     // explicit accents (per illustration): listed shapes stay bright, everything else is pushed into grey
     const acc = this.props.accents;
     if (acc && acc.length) {
-      const iw = this.src.naturalWidth, ih = this.src.naturalHeight, dim = this.props.bodyDim ?? 0.55, neutralDim = this.props.neutralDim ?? 0.75;
+      const iw = srcW(this.src), ih = srcH(this.src), dim = this.props.bodyDim ?? 0.55, neutralDim = this.props.neutralDim ?? 0.75;
       this._pc = new Float32Array(n); this._pt = new Float32Array(n);
       const accLvl = new Float32Array(n), halo = new Uint8Array(n), onLine = new Uint8Array(n), photo = new Uint8Array(n), ov = new Float32Array(n).fill(-1), ovW = new Float32Array(n);
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -366,7 +364,7 @@ export class BinaryEngine extends DCLogic {
       const toneAt = (tt) => { for (const bd of bands) if (tt >= bd.from && tt <= bd.to) { const u = (tt - bd.from) / Math.max(1e-6, bd.to - bd.from); return bd.inner + (bd.outer - bd.inner) * Math.pow(1 - u, bd.pow ?? 2.5); } return bands[bands.length - 1].inner; };
       // boardCircle: force a perfect circle (front view) — radial distance replaces edge distance, silhouette re-cut to the circle
       const bc = this.props.boardCircle; let rad = null;
-      if (bc) { const iw = this.src.naturalWidth, ih = this.src.naturalHeight; rad = new Float32Array(n);
+      if (bc) { const iw = srcW(this.src), ih = srcH(this.src); rad = new Float32Array(n);
         for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c;
           const sx = b.x + ((c + 0.5) * SS - ox) / fit, sy = b.y + ((r + 0.5) * SS - oy) / fit, d = Math.hypot(sx - bc.x * iw, sy - bc.y * ih) / (bc.r * iw);
           rad[i] = d; if (keep[i]) continue; const ext = 1 + 1.6 / (bc.r * iw * fit / SS); this.lum[i] = d <= ext ? Math.max(this.lum[i], 0.31) : 0; }
@@ -459,16 +457,22 @@ export class BinaryEngine extends DCLogic {
     this.sparkAtlas = sa; this.sparkSize = S;
   }
 
-  frame = (t) => {
-    this.raf = requestAnimationFrame(this.frame);
+  // SITE ADAPTER (worker): the grid computed by prepare() + ensureGrid() elsewhere, adopted as is.
+  exportGrid() {
+    const { gridKey, cols, rows, chars, nextT, lum, appear, alpha, particles, minR, maxR } = this;
+    return { gridKey, cols, rows, chars, nextT, lum, appear, alpha, particles, minR, maxR };
+  }
+  adopt(grid) { Object.assign(this, grid); this.prepared = true; this.sparkles = []; this.t0 = null; this.boost = null; }
+
+  draw = (t) => {
     const c = this.canvasRef.current; if (!c) return;
-    this.checkView(c);
-    if (this.seen && !this.onScreen) return; // SITE ADAPTER: already revealed, now off screen: keep the last frame, skip work
     const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); // SITE ADAPTER: transparent, the card is the background
-    if (!this.seen) return; // SITE ADAPTER: not scrolled into view yet
-    if (!this.src) return;
-    if (!this.prepared) this.prepare();
-    this.ensureGrid(); this.ensureAtlas();
+    if (this.src) { if (!this.prepared) this.prepare(); this.ensureGrid(); } // SITE ADAPTER: otherwise the grid was adopted
+    if (!this.cols) return;
+    this.ensureAtlas();
+    // SITE ADAPTER: motion and spawn rates follow elapsed time (tuned at 60 fps), not the frame count
+    const dt = this.lastT == null ? 1000 / 60 : Math.min(100, t - this.lastT); this.lastT = t;
+    const steps = Math.max(1, Math.round(dt / (1000 / 60)));
     if (this.t0 === null) this.t0 = t;
     const { cell, reveal, sparkle, flicker } = this.p(), prog = Math.min(1.25, (t - this.t0) / 1000 / reveal);
     const cols = this.cols, rows = this.rows, setLen = this.set.length, chars = this.chars, nextT = this.nextT, lum = this.lum, appear = this.appear, atlas = this.atlas;
@@ -476,10 +480,10 @@ export class BinaryEngine extends DCLogic {
     // ambient particles: slow-rising digits, breathing in and out; they fade in with the reveal
     const pa = Math.min(1, prog / 0.6), ts = t / 1000;
     for (const p of this.particles) {
-      p.y -= p.vy / 60; if (p.y < -cell) { p.y = this.H + cell; p.x = Math.random() * this.W; p.ch = Math.random() * 256 | 0; }
+      p.y -= p.vy * dt / 1000; if (p.y < -cell) { p.y = this.H + cell; p.x = Math.random() * this.W; p.ch = Math.random() * 256 | 0; }
       const br = 0.5 + 0.5 * Math.sin(ts * p.sp + p.ph);
       const pj = ((p.y / cell) | 0) * cols + ((p.x / cell) | 0); if (pj >= 0 && pj < cols * rows && lum[pj] >= 0.3) continue; // not over the subject
-      if (Math.random() < 0.004) p.ch = Math.random() * 256 | 0;
+      if (Math.random() < 0.004 * steps) p.ch = Math.random() * 256 | 0;
       g.globalAlpha = p.a * (0.35 + 0.65 * br) * pa;
       g.drawImage(atlas, (p.ch % setLen) * cell, 30 * cell, cell, cell, p.x, p.y, cell, cell);
     }
@@ -487,7 +491,7 @@ export class BinaryEngine extends DCLogic {
     // glints: a few small soft highlight spots that swell and fade on lit areas
     if (!this.boost || this.boost.length !== cols * rows) { this.boost = new Float32Array(cols * rows); this.glints = []; this.touched = []; }
     const boost = this.boost; for (const j of this.touched) boost[j] = 0; this.touched.length = 0;
-    if (prog > 1 && this.glints.length < 3 && Math.random() < 0.025) {
+    if (prog > 1 && this.glints.length < 3 && Math.random() < 0.025 * steps) {
       for (let tries = 0; tries < 30; tries++) { const j = Math.random() * cols * rows | 0; if (lum[j] > 0.5) { this.glints.push({ r: (j / cols) | 0, c: j % cols, t0: t, dur: 1600 + Math.random() * 1400, rad: 2 + Math.random() * 2.5 }); break; } }
     }
     this.glints = this.glints.filter(gl => t - gl.t0 < gl.dur);
@@ -516,7 +520,7 @@ export class BinaryEngine extends DCLogic {
     // sparkles: bright oversized digits that briefly pop on lit cells
     if (sparkle > 0 && prog > 0.15) {
       const want = sparkle * 0.9 * Math.min(1, prog);
-      for (let k = 0; k < 6 && Math.random() < want; k++) {
+      for (let step = 0; step < steps; step++) for (let k = 0; k < 6 && Math.random() < want; k++) {
         const i = Math.random() * cols * rows | 0; const l = lum[i];
         if (l > 0.5 && Math.random() < l && appear[i] < prog - 0.4) this.sparkles.push({ i, t0: t, dur: 700 + Math.random() * 1200, ch: Math.random() * setLen | 0 });
       }
@@ -531,7 +535,7 @@ export class BinaryEngine extends DCLogic {
     g.globalAlpha = 1;
   };
 
-  restart = () => { this.t0 = null; this.sparkles = []; };
+  restart = () => { this.t0 = null; this.sparkles = []; this.lastT = null; };
 
   renderVals() {
     return {

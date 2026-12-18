@@ -70,7 +70,7 @@ export const digitalAssets: DigitalAssetsContent = {
       'For owners of established businesses and real assets. We check whether your property, receivables or fund interests can support fractional investment — and design the structure only if the numbers work.',
   },
   hero: {
-    title: 'Raise capital by tokenizing an asset. Without selling it or losing control.',
+    title: 'Raise capital by tokenizing\nan asset. Without selling it\nor losing control.',
     action: { label: 'Book a call', href: call('hero') },
   },
   compare: {

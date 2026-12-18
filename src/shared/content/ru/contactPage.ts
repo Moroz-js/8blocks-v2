@@ -1,4 +1,5 @@
 // Contact page — single source of truth
+import type { ContactOffices } from '../en/contactPage'
 
 export const contactMeta = {
   title: 'Контакты',
@@ -24,6 +25,7 @@ export const contactPageContent = {
     },
     preferEmailLabel: 'Предпочитаете почту?',
   },
+  offices: null as ContactOffices | null,
   contacts: {
     ariaLabel: 'Контактная информация',
     socialsLabel: 'Соцсети',

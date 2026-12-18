@@ -3,7 +3,6 @@
 // Texture tiles; the PNGs already carry the final (reduced) opacity.
 $grain: 160px;
 $specks: 240px;
-$specks-rise: 4 * $specks;
 $sway: 3px;
 
 .root {
@@ -48,12 +47,14 @@ $sway: 3px;
     animation: grain 120s linear infinite;
   }
 
+  // One tile of travel per loop: the tiles repeat, so the drift is seamless and the
+  // layer stays only one tile taller than the block (an animated layer costs GPU memory on iOS).
   &::after {
-    inset: 0 (-$sway) (-$specks-rise);
+    inset: 0 (-$sway) (-$specks);
     background-image: url('../../assets/accent-bubbles.png');
     background-size: $specks $specks;
     animation:
-      specks 120s linear infinite,
+      specks 30s linear infinite,
       sway 18s ease-in-out infinite;
   }
 
@@ -73,7 +74,7 @@ $sway: 3px;
 
 @keyframes specks {
   to {
-    transform: translateY(-$specks-rise);
+    transform: translateY(-$specks);
   }
 }
 

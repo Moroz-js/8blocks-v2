@@ -162,10 +162,55 @@
   @include ds-tablet { grid-template-columns: minmax(0, 1fr); gap: $ds-space-6; }
 }
 
+.detailsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $ds-space-6 $ds-space-8;
+  margin-top: $ds-space-8;
+}
+
 .detail {
   display: flex;
   flex-direction: column;
   gap: $ds-space-3;
+}
+
+// ── Offices ────────────────────────────────────────────────────────────
+.offices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $ds-space-5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); gap: $ds-space-7; }
+}
+
+.office {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-5;
+}
+
+.officeMap {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  border-radius: $ds-radius-card;
+  background: $ds-surface;
+
+  @include ds-mobile { height: 208px; }
+
+  // Same dark treatment as the footer map.
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(1) invert(0.92) contrast(0.85) brightness(0.85);
+  }
 }
 
 .detailValue {

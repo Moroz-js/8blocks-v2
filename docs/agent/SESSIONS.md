@@ -105,3 +105,4 @@
 - 2026-11-21 — Защита форм от спама: honeypot, Turnstile (EN/AE) / SmartCaptcha (RU), JSON-only, закрыт REST create у Leads/NewsletterSubscriptions. Ветка `feat/form-captcha`, PR в `staging`; ключи капчи — после создания владельцем.
 - 2026-12-10 — Правки дизайнера по Tokenization Consulting, странам и RWA: кадр и тени hero, карусель структур на мобильном, sticky-заголовки, отступы, лаг binary-иллюстраций.
 - 2026-12-15 — Хлебные крошки на всех страницах, правки дизайнера (качество hero, чёрное в hero DA, отступы шагов, лаг binary-иллюстраций), слиты PR #19, #18, #13. Выложено на staging.
+- 2026-12-18 — Страница /for-ai-agents (меню, футер, sitemap), правки дизайнера (крошки без плашки, переносы hero DA, мобильная тень стран под цвет неба), оптимизация анимаций: BinaryEngine в воркере + тикер 30 fps, AccentSurface, glow без blur. Офисы на /contact и в футере (только EN). Общая перепроверка: typecheck, тесты, lint, build EN, Playwright EN/RU. Не закоммичено.

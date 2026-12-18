@@ -28,7 +28,6 @@ $header-mobile: 64px;
   }
 }
 
-// Glass pill of the header: readable over photos, gradients and the plain page alike.
 // Declares the dark theme itself, like the header, so it also works on v1 pages.
 .list {
   @include ds-theme-dark;
@@ -36,11 +35,7 @@ $header-mobile: 64px;
   display: inline-flex;
   max-width: 100%;
   margin: 0;
-  padding: $ds-space-1 $ds-space-3;
-  border: 1px solid $ds-border;
-  border-radius: $ds-radius-pill;
-  background: color-mix(in srgb, #{$ds-bg} 55%, transparent);
-  backdrop-filter: blur(14px);
+  padding: 0;
   color: $ds-text;
   list-style: none;
   pointer-events: auto;

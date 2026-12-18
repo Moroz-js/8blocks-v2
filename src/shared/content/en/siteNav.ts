@@ -110,6 +110,7 @@ export const siteNav = {
             { label: 'RWA Methodology', href: '/methodology/rwa' },
             { label: 'Events', href: '/events' },
             { label: 'Press', href: '/press' },
+            { label: 'For AI agents', href: '/for-ai-agents' },
           ],
         },
       ],
@@ -127,6 +128,24 @@ export const siteNav = {
     office: 'Office',
     mapTitle: '8BLOCKS FZCO on the map',
     mapEmbedSrc: 'https://www.google.com/maps?q=8BLOCKS+FZCO&ll=25.0607775%2C55.1412167&hl=en&z=15&output=embed',
+    // Under the map; email and phone move to the brand column. Empty list: one address from siteConfig.
+    offices: [
+      {
+        label: 'United Arab Emirates',
+        address: 'UT-12-CO-372, DMCC Business Centre, Level No 12, Uptown Tower, Dubai, United Arab Emirates',
+        href: 'https://www.google.com/maps/search/?api=1&query=25.0606875%2C55.1415625',
+      },
+      {
+        label: 'Germany',
+        address: 'Neumannstrasse 135, 13189 Berlin',
+        href: 'https://www.google.com/maps/search/?api=1&query=Neumannstrasse+135%2C+13189+Berlin',
+      },
+      {
+        label: 'Switzerland',
+        address: 'Baarerstrasse 43, 6300 Zug, Switzerland',
+        href: 'https://www.google.com/maps/search/?api=1&query=Baarerstrasse+43%2C+6300+Zug',
+      },
+    ] as { label: string; address: string; href: string }[],
     rights: 'All rights reserved.',
     legal: [
       { label: 'Privacy policy', href: '/privacy-policy' },

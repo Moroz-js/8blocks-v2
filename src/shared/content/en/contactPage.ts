@@ -1,5 +1,12 @@
 // Contact page — single source of truth
 
+/** Office cards; `null` keeps the single address line under the form instead. */
+export interface ContactOffices {
+  title: string
+  mapLabel: string
+  items: { label: string; address: string; href: string; mapSrc: string }[]
+}
+
 export const contactMeta = {
   title: 'Contact',
   description:
@@ -24,6 +31,30 @@ export const contactPageContent = {
     },
     preferEmailLabel: 'Prefer email?',
   },
+  offices: {
+    title: 'Our offices',
+    mapLabel: 'on the map',
+    items: [
+      {
+        label: 'United Arab Emirates, Dubai',
+        address: 'UT-12-CO-372, DMCC Business Centre, Level No 12, Uptown Tower',
+        href: 'https://www.google.com/maps/search/?api=1&query=25.0606875%2C55.1415625',
+        mapSrc: 'https://www.google.com/maps?q=8BLOCKS+FZCO&ll=25.0607775%2C55.1412167&hl=en&z=15&output=embed',
+      },
+      {
+        label: 'Germany, Berlin',
+        address: 'Neumannstrasse 135, 13189',
+        href: 'https://www.google.com/maps/search/?api=1&query=Neumannstrasse+135%2C+13189+Berlin',
+        mapSrc: 'https://www.google.com/maps?q=Neumannstrasse+135%2C+13189+Berlin&hl=en&z=15&output=embed',
+      },
+      {
+        label: 'Switzerland, Zug',
+        address: 'Baarerstrasse 43, 6300',
+        href: 'https://www.google.com/maps/search/?api=1&query=Baarerstrasse+43%2C+6300+Zug',
+        mapSrc: 'https://www.google.com/maps?q=Baarerstrasse+43%2C+6300+Zug&hl=en&z=15&output=embed',
+      },
+    ],
+  } as ContactOffices | null,
   contacts: {
     ariaLabel: 'Contact details',
     socialsLabel: 'Socials',

@@ -1,0 +1,243 @@
+@use '@/shared/ds/styles' as *;
+
+.muted {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+}
+
+// Service cards: the title link covers the whole card.
+.cardLink {
+  @include ds-transition(color);
+  @include ds-focus-visible;
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1000px;
+  }
+
+  &:hover {
+    color: $ds-accent;
+  }
+}
+
+// ── Entry points ──────────────────────────────────────────────────────
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr) 96px;
+  column-gap: 30px;
+  align-items: center;
+  padding: 20px 25px;
+  background-color: $ds-surface;
+
+  &:first-child { border-radius: $ds-radius-card $ds-radius-card 0 0; }
+  &:last-child { border-radius: 0 0 $ds-radius-card $ds-radius-card; }
+
+  @include ds-tablet {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: $ds-space-2;
+    column-gap: $ds-space-3;
+  }
+
+  @include ds-mobile { padding: 20px; }
+}
+
+.entryName {
+  @include ds-text-md;
+  @include ds-transition(color);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: $ds-text;
+  opacity: 0.9;
+  text-decoration: none;
+
+  a#{&}:hover { color: $ds-accent; }
+}
+
+.entryText {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+
+  @include ds-tablet {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.status {
+  @include ds-text-xs;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding-inline: $ds-space-3;
+  border-radius: $ds-radius-pill;
+  background-color: $ds-surface-raised;
+  color: $ds-text-muted;
+  white-space: nowrap;
+
+  &[data-live] {
+    background-color: $ds-text;
+    color: $ds-text-inverse;
+  }
+}
+
+// ── Handover ──────────────────────────────────────────────────────────
+.handover {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+
+  @include ds-tablet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $ds-space-6;
+  }
+}
+
+.handoverText {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-inner-gap;
+  padding-right: 60px;
+
+  @include ds-tablet { padding-right: 0; }
+  @include ds-mobile { gap: $ds-inner-gap-mobile; }
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include ds-mobile { gap: $ds-space-3; }
+}
+
+.title {
+  @include ds-h3;
+  color: $ds-text;
+}
+
+.description {
+  @include ds-text-sm;
+  max-width: 476px;
+  color: $ds-text-faint;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  list-style: none;
+
+  @include ds-mobile { gap: $ds-space-5; }
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 3px;
+
+  @include ds-mobile { gap: $ds-space-2; }
+}
+
+.stepTitle {
+  @include ds-text-lg;
+  color: $ds-text;
+  opacity: 0.9;
+}
+
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-mobile {
+    gap: $ds-space-4;
+    padding: $ds-space-5;
+  }
+}
+
+.briefHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $ds-space-4;
+
+  @include ds-mobile { display: block; }
+}
+
+.briefTitle {
+  @include ds-text-lg;
+  color: $ds-text;
+  opacity: 0.9;
+}
+
+.briefNote {
+  @include ds-text-xs;
+  color: $ds-text-muted;
+  text-align: right;
+
+  @include ds-mobile { display: none; }
+}
+
+.briefRows {
+  display: flex;
+  flex-direction: column;
+}
+
+.briefRow {
+  @include ds-text-sm;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding-block: 14px;
+  border-top: 1px solid $ds-border;
+
+  dt { flex-shrink: 0; }
+
+  dd {
+    color: $ds-text;
+    opacity: 0.9;
+    text-align: right;
+  }
+
+  @include ds-mobile {
+    flex-direction: column;
+    gap: 2px;
+    padding-block: $ds-space-3;
+
+    dd { text-align: left; }
+  }
+}
+
+.briefAction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+
+  @include ds-mobile {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
