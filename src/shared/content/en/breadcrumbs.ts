@@ -9,5 +9,7 @@ export const breadcrumbsContent = {
     '/product/calculator/result': 'Calculation result',
     '/product/tokenization-readiness/result': 'Readiness result',
     '/product/digital-assets/owners-guide': 'Owner’s guide',
+    '/product/rwa-deal-compare': 'RWA Deal Compare',
+    '/product/buyback-coverage': 'Buyback Coverage',
   } as Record<string, string>,
 }

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { siteConfig } from '@/shared/config/site'
+import { lang } from '@/shared/i18n'
 import { getBlogEnabled } from '@/shared/lib/getBlogEnabled'
 import { getResearchEnabled } from '@/shared/lib/getResearchEnabled'
 import { getPublicAuditsEnabled } from '@/shared/lib/getPublicAuditsEnabled'
@@ -87,6 +88,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/product/tokenomics-ai`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/product/calculator`, lastModified: staticDate, priority: 0.8 },
     { url: `${BASE}/product/workshop`, lastModified: staticDate, priority: 0.7 },
+    ...(lang === 'en'
+      ? [
+          { url: `${BASE}/product/rwa-deal-compare`, lastModified: new Date('2026-12-18T00:00:00.000Z'), priority: 0.7 },
+          { url: `${BASE}/product/buyback-coverage`, lastModified: new Date('2026-12-18T00:00:00.000Z'), priority: 0.7 },
+        ]
+      : []),
     { url: `${BASE}/learn/token-vesting-benchmarks`, lastModified: new Date(vestingBenchmarksContent.updatedAt), priority: 0.7 },
     { url: `${BASE}/${methodologyContent.slug}`, lastModified: new Date(methodologyContent.updatedAt), priority: 0.8 },
     { url: `${BASE}/methodology/rwa`, lastModified: staticDate, priority: 0.7 },
