@@ -58,9 +58,9 @@ $header-mobile: 64px;
   }
 
   a {
-    color: $ds-text-muted;
+    color: $ds-text;
     @include ds-transition(color);
 
-    &:hover { color: $ds-text; }
+    &:hover { color: $ds-accent; }
   }
 }

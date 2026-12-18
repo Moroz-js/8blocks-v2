@@ -23,12 +23,12 @@ $column: 918px;
   @return linear-gradient($angle, $stops);
 }
 
-// Sky of each photo where the mobile crop starts (sampled from the image files).
+// Sky of each photo where the mobile crop starts (sampled from the rendered crop).
 $sky: (
-  de: #71b8e3,
+  de: #64abd6,
   ch: #83ccee,
   es: #f8d135,
-  li: #f0ede4
+  li: #dbd8d2
 );
 
 // Mobile tint: the photo's own sky, darkened just enough for white text.
@@ -56,9 +56,9 @@ $sky: (
   }
 }
 
-// Mobile: a photo lowered under the text rises out of its own tint.
+// Mobile: a photo lowered under the text continues its own sky upwards; the tint darkens both alike.
 @mixin lowered-photo($country, $top) {
-  background-color: sky-shade($country);
+  background-color: map.get($sky, $country);
 
   [data-hero-photo] {
     top: $top;
