@@ -6,13 +6,9 @@ $column: 770px;
 .page {
   @include ds-container;
   max-width: calc(#{$column} + 2 * #{$ds-margin});
-  padding-top: $ds-space-8;
-  padding-bottom: calc(#{$ds-block-gap} / 2);
+  @include ds-block-spacing;
 
-  @include ds-mobile {
-    max-width: none;
-    padding-top: $ds-space-6;
-  }
+  @include ds-mobile { max-width: none; }
 }
 
 .article {
