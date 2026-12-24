@@ -1,63 +1,35 @@
-// Service pages on design system v2 — texts from the designer's mockups
-// (project/Tokenomics, Tokenomics Audit, Strategic Consulting, Tokenomics Workshop).
+import type { CalcTabKind } from '@/widgets/ServicePages/blocks/MiniApp'
+
+// Service pages on design system v2 — updated per Google Doc & 8blocks-pages mockups (Dec 2026).
 
 const common = {
-  bookCall: { label: 'Book a consultation', href: '/contact' },
+  bookCall: { label: 'Book a call', href: '/contact' },
   stepsLabels: { prev: 'Previous steps', next: 'Next steps' },
   howWeWork: 'How we work',
   faq: {
     title: 'The questions owners ask us first.',
     footer: { text: 'Have other questions not mentioned?', link: 'Contact us', href: '/contact' },
   },
-  miniApp: {
-    title: 'Pressure-test your tokenomics',
-    description:
-      'In our mini app, you can quickly build a basic model, set up vesting, review unlock schedules, and spot the first risks in your tokenomics.',
-    tabsLabel: 'Mini app features',
-    shotAlt: 'Token Lab',
-    tabs: [
-      {
-        label: 'Base model',
-        text: 'Enter token supply, price, circulating supply, and allocations to get a quick read on the overall structure of your tokenomics',
-      },
-      {
-        label: 'Vesting and unlocks',
-        text: 'Set unlock schedules for each pool, review the unlock chart, spot possible spikes, and assess the model’s overall condition',
-      },
-      {
-        label: 'Final score',
-        text: 'Get a model snapshot with a short summary of tokenomics quality and key risk areas',
-      },
-      {
-        label: 'Daily practice',
-        text: 'Come back to the app every day, answer short questions, and build a stronger understanding of tokenomics step by step',
-      },
-    ],
-    baseApp: { label: 'Open in Base App', href: 'https://base.app/app/https:/app.8blocks.io' },
-    telegram: { label: 'Open in Telegram', href: 'https://t.me/eightblocks_tokenlab_bot/tokenlab' },
-  },
 }
 
 const tokenomics = {
   meta: {
-    title: 'Tokenomics',
+    title: 'Tokenomics Design',
     description:
-      'Token economy model: emission, distribution, and vesting — built to keep the system stable from day one.',
-    ogTitle: 'Tokenomics | 8Blocks',
+      'We build a token model that links your business logic, users and tech into one working economy.',
+    ogTitle: 'Tokenomics Design | 8Blocks',
     ogDescription:
-      'Token economy model: emission, distribution, and vesting — built to keep the system stable from day one.',
-    twitterTitle: 'Tokenomics | 8Blocks',
-    twitterDescription: 'Token economy model: emission, allocation, and vesting.',
+      'We build a token model that links your business logic, users and tech into one working economy.',
+    twitterTitle: 'Tokenomics Design | 8Blocks',
+    twitterDescription: 'Token economy model: utility, flows, emission, allocation, and vesting.',
   },
   hero: {
-    title: 'Tokenomics',
+    title: 'Tokenomics design',
     description:
-      'We design token models for projects that need to connect business logic, user behavior, and technical systems into one coherent framework',
+      'We build a token model that links your business logic, users and tech into one working economy.',
   },
   pains: {
-    title: 'Why most token models\nfail after launch',
-    description:
-      "Because a polished diagram in a white paper doesn't mean the token will create value, sustain demand, or support the project's economics",
+    title: 'Why most tokens fail',
     items: [
       { title: 'The token is disconnected from the product', description: 'It creates no real value inside the ecosystem' },
       { title: 'Demand has no mechanism behind it', description: 'People buy the product, then sell the token' },
@@ -66,25 +38,24 @@ const tokenomics = {
     ],
   },
   approach: {
-    title: 'What we review in the model',
-    description:
-      "We don't just look at the tokenomics itself. We look at the context it has to work in: the product, the business processes, the market, and the project's internal logic",
+    title: 'How we design the model',
+    description: 'Your product, users and tech set the rules. The token follows them.',
     items: [
       {
         title: 'We go deep into the product',
-        description: 'We look beyond the token itself to understand the project’s business logic, user roles, and usage scenarios',
+        description: 'Business logic, user roles and usage scenarios come first.',
       },
       {
         title: 'We design flows across the ecosystem',
-        description: 'We map how the token moves across products, users, pools, and treasury',
+        description: 'We map how the token moves between products, users, pools and treasury.',
       },
       {
-        title: 'We account for financial and technical systems',
-        description: 'We connect tokenomics to on-chain and off-chain logic, liquidity, and the internal rules the system runs on',
+        title: 'We connect it to your tech and finance',
+        description: 'On-chain and off-chain logic, liquidity and internal rules.',
       },
       {
         title: 'We build for change',
-        description: 'We design models that can evolve with new mechanics, product changes, and ecosystem growth',
+        description: 'The model adapts when you add mechanics or products.',
       },
     ],
   },
@@ -92,40 +63,45 @@ const tokenomics = {
     title: 'What goes into your tokenomics',
     description:
       'This is not just a document. It is a working economic model built to support token sales, fundraising, strategic partnerships, and the long-term growth of the project',
-    items: [
-      { lead: 'Optimal supply.', text: 'We define the total token supply and choose the right issuance model, whether fixed or uncapped' },
-      { lead: 'Allocation structure.', text: 'We map out how tokens are distributed across sales, rewards, incentives, and other parts of the ecosystem' },
-      { lead: 'White paper visuals.', text: 'We prepare diagrams, charts, and tables that help translate the tokenomics into clear project documentation' },
-      {
-        lead: 'Financial and utility mechanics.',
-        text: 'We develop credit pools, derivatives, deflationary mechanics, as well as NFTs, services, and subscriptions that shift value toward the ecosystem',
-      },
-      { lead: 'Closed-loop ecosystem.', text: 'We design how tokens are used, accumulated in internal funds, redistributed, and brought back into circulation' },
-      {
-        lead: 'Treasury, reserves, and hedging.',
-        text: 'We build in mechanisms to protect the model from manipulation, large sell-offs, and scenarios that can quickly crush the price',
-      },
-      { lead: 'Pools, lockups, and vesting.', text: 'We break tokens into pools, set lockup periods, and design vesting schedules for different participant groups' },
-      { lead: 'Issuance mechanics.', text: 'We determine how the token enters the system, whether through mining, purchase flows, or algorithmic distribution' },
+    workLabel: 'How the token works',
+    workItems: [
+      { title: 'Utility', description: 'Why users hold and spend the token inside the product.' },
+      { title: 'Closed loop', description: 'How tokens move, accumulate and return to circulation.' },
+      { title: 'Staking and buybacks', description: 'Demand and deflationary mechanics that back the price.' },
+      { title: 'Treasury and reserves', description: 'Protections against manipulation and heavy sell-offs.' },
     ],
+    distLabel: 'How the token is distributed',
+    distItems: [
+      { title: 'Supply and issuance', description: 'Total supply, cap and how new tokens enter the system.' },
+      { title: 'Allocation', description: 'How supply splits across sales, team, rewards and ecosystem.' },
+      { title: 'Vesting and lockups', description: 'Cliffs and unlock schedules for every pool.' },
+      { title: 'Sale rounds', description: 'Round count, format, timing and target check sizes.' },
+    ],
+    footnote: 'Delivered as a 3–16 page model with charts ready for your white paper.',
   },
   steps: [
-    { title: 'We dive into the project', description: 'We review the materials, goals, and context to understand the project’s challenges and product logic' },
-    { title: 'We benchmark the market', description: 'We analyze competing token models, compare approaches, and identify the strongest solutions' },
-    { title: 'We work closely with the team', description: 'We run working sessions to capture product nuance and build a stronger model together' },
-    { title: 'We define how the token is used', description: 'We shape the utility mechanics, holder rights, and vesting structure inside the ecosystem' },
-    { title: 'We design the ecosystem around it', description: 'We connect the token to the product, interfaces, and technical logic of the project' },
-    { title: 'We map token flows', description: 'We build token flow scenarios across every part of the ecosystem' },
-    { title: 'We plan the sale structure', description: 'We define the number of rounds, sale format, timing, and target ticket size' },
-    { title: 'We adapt the model as new mechanics appear', description: 'We test new functions and adjust the model as the project evolves' },
-    {
-      title: 'We finalize and defend the model',
-      description: 'We package the final tokenomics, prepare the presentation, and walk your team through the reasoning behind it',
-    },
+    { title: 'We dive into the project', description: 'Materials, goals and product logic.' },
+    { title: 'We benchmark the market', description: 'Competing token models and what works.' },
+    { title: 'We run working sessions with your team', description: 'Product nuances and roles.' },
+    { title: 'We design utility, flows and sale rounds', description: 'Mechanics, pools, vesting and round structure.' },
+    { title: 'We finalize and walk you through the model', description: 'Final document, charts and reasoning.' },
   ],
+  calculator: {
+    title: 'Build a base model or test yours',
+    description: 'Run your allocation and vesting through our free Tokenomics Calculator and see what to fix first.',
+    tabsLabel: 'Tokenomics Calculator features',
+    shotAlt: 'Tokenomics Calculator',
+    tabs: [
+      { kind: 'alloc' as CalcTabKind, label: 'Allocation', text: 'Split supply across up to 8 buckets.' },
+      { kind: 'vest' as CalcTabKind, label: 'Vesting', text: 'Set TGE unlock, cliff and vesting. See unlock spikes.' },
+      { kind: 'score' as CalcTabKind, label: 'Structure Score', text: 'One A–D grade, five checks, fixes ranked by impact.' },
+      { kind: 'pdf' as CalcTabKind, label: 'PDF export', text: 'Charts and grades, ready to share.' },
+    ],
+    cta: { label: 'Check my token design', href: '/product/calculator' },
+  },
   cta: {
-    title: 'Sometimes a token doesn’t need a bear market to die',
-    description: 'Bad tokenomics will do the job just fine',
+    title: 'Let’s design a token that holds up after launch',
+    description: 'Tell us about your product. We’ll show where to start.',
   },
   faq: [
     {
@@ -190,21 +166,18 @@ const audit = {
   meta: {
     title: 'Tokenomics Audit',
     description:
-      'Full assessment of an existing token economy: structural risks, broken incentive loops, and scaling bottlenecks.',
+      'We review your token model, find the weak spots and tell you what to fix first.',
     ogTitle: 'Tokenomics Audit | 8Blocks',
-    ogDescription: 'Comprehensive token economy assessment with structural risks and growth bottlenecks.',
+    ogDescription: 'We review your token model, find the weak spots and tell you what to fix first.',
     twitterTitle: 'Tokenomics Audit | 8Blocks',
-    twitterDescription: 'Comprehensive review of your existing token economy.',
+    twitterDescription: 'We review your token model, find the weak spots and tell you what to fix first.',
   },
   hero: {
     title: 'Tokenomics audit',
-    description:
-      'We run a deep review of the current token model, identify weak spots, and provide practical recommendations on how to improve it',
+    description: 'We review your token model, find the weak spots and tell you what to fix first.',
   },
   pains: {
     title: 'A finished token model\ncan still fall apart',
-    description:
-      "A polished document doesn't guarantee a model that can hold up, earn trust, or support the project as it grows",
     items: [
       {
         title: 'The model already has structural cracks',
@@ -234,8 +207,7 @@ const audit = {
   },
   review: {
     title: 'What we review in the model',
-    description:
-      "We don't just look at the tokenomics itself. We look at the context it has to work in: the product, the business processes, the market, and the project's internal logic",
+    description: 'We check the model against your product, your numbers and the market.',
     items: [
       {
         title: 'The current token structure',
@@ -260,35 +232,21 @@ const audit = {
     ],
   },
   outcomeCta: {
-    title: 'What becomes clear after the audit',
-    description:
-      'You see where the current tokenomics is losing strength, clarity, and investor trust, and what needs to be corrected for the model to support growth instead of constant manual intervention',
+    title: 'What you get',
+    description: 'A report with findings, weak spots ranked by priority and a clear order of fixes.',
   },
-  problems: {
-    title: 'An audit often reveals a different problem than the one everyone was looking for',
-    items: [
-      {
-        label: 'It looks like the model is already finished',
-        text: 'In practice, the audit shows which parts of the tokenomics no longer match the project in its current form',
-      },
-      { label: 'It looks like the allocation is fine', text: 'The review shows where it starts creating unnecessary pressure on the token' },
-      {
-        label: 'It looks like the issue is just in the numbers',
-        text: 'In reality, the weak spot is often in the token logic, its utility, or the way it connects to the product',
-      },
-      {
-        label: 'It looks like the product just needs better marketing',
-        text: 'In reality, the issue is often not external demand, but weak economics inside the model',
-      },
-      {
-        label: 'It looks like investors simply didn’t understand the model',
-        text: 'After the audit, it becomes clear where the tokenomics lost clarity and trust',
-      },
-      {
-        label: 'It looks like the utility works',
-        text: 'But once we test it, it turns out some of the mechanics create no real value and only make the structure more complicated',
-      },
+  calculator: {
+    title: 'Check your tokenomics in 5 minutes',
+    description: 'Run your allocation and vesting through our free Tokenomics Calculator and see where your model breaks.',
+    tabsLabel: 'Tokenomics Calculator checks',
+    shotAlt: 'Tokenomics Calculator',
+    tabs: [
+      { kind: 'score' as CalcTabKind, label: 'Structure Score', text: 'One A–D grade from five checks.' },
+      { kind: 'alloc' as CalcTabKind, label: 'Risk signals', text: 'Flags unlock spikes and supply overhang.' },
+      { kind: 'vest' as CalcTabKind, label: 'Vesting chart', text: 'See every unlock across the full horizon.' },
+      { kind: 'pdf' as CalcTabKind, label: 'Fixes', text: 'Ranked by impact, ready to act on.' },
     ],
+    cta: { label: 'Check my token design', href: '/product/calculator' },
   },
   cta: {
     title: 'Before launch, it’s better to hear\nthe hard truth from experts',
@@ -355,76 +313,44 @@ const consulting = {
   meta: {
     title: 'Strategic Consulting',
     description:
-      "We help Web3 and Web2 teams build a project's economy, prepare for investment, and navigate the path to token market launch.",
+      'Launch your token from idea to listing with one team. Tokenomics, docs and partners ready by listing day.',
     ogTitle: 'Strategic Consulting | 8Blocks',
     ogDescription:
-      "We help Web3 and Web2 teams build a project's economy, prepare for investment, and navigate the path to token market launch.",
+      'Launch your token from idea to listing with one team. Tokenomics, docs and partners ready by listing day.',
     twitterTitle: 'Strategic Consulting | 8Blocks',
-    twitterDescription: 'We help Web3 teams shape project economics and prepare for TGE.',
+    twitterDescription: 'Launch your token from idea to listing with one team.',
   },
   hero: {
-    title: 'Strategic Consulting:\nfrom idea to listing',
+    title: 'Launch your token from idea to listing with one team',
     description:
-      'We help Web3 and Web2 teams build the project’s economic model, prepare for investment, and move all the way to bringing the token to market',
+      'We run your roadmap, brief contractors and join the negotiations. Tokenomics, docs and partners are ready by listing day.',
   },
   pains: {
-    title: 'Launching a token takes\nmore than tokenomics',
-    description: 'Teams often underestimate how much has to be planned, aligned, and ready before launch',
+    title: 'Where token launches stall',
+    description: 'Four gaps we close before your TGE.',
     items: [
-      { title: 'No clear token strategy', description: 'The token is not properly tied to the product or the business' },
-      { title: 'The story doesn’t land with investors', description: 'The model may make sense internally, but it’s hard to explain clearly to the market' },
-      { title: 'The right partners aren’t in place', description: 'A launch needs more than a model. It needs the external players who help make it work' },
-      { title: 'TGE prep is all over the place', description: 'Your project gets one real shot at a successful TGE' },
+      { title: 'No clear token strategy', description: 'The token has no clear job in the product.' },
+      { title: 'The story doesn’t land with investors', description: 'Funds can’t follow the model in a pitch.' },
+      { title: 'The right partners aren’t in place', description: 'Market maker and exchange get picked too late.' },
+      { title: 'TGE prep is all over the place', description: 'Five contractors, no shared plan.' },
     ],
-  },
-  tgeCta: {
-    title: 'Your project gets one real shot at a successful TGE',
-    description: 'A launch needs more than a model. It needs the external players who help make it work',
   },
   strategy: {
     title: 'We turn token launch\ninto one unified strategy',
     description:
       'We connect the business model, tokenomics, investment logic, partner ecosystem, and TGE preparation into one working path',
-    stages: ['Business model', 'Tokenomics', 'Investor narrative', 'Partner ecosystem', 'TGE preparation', 'Launch'],
+    stages: ['Business model', 'Tokenomics', 'Investor narrative', 'Partner ecosystem', 'One TGE plan', 'Launch'],
   },
   deliver: {
-    title: 'What you’ll walk\naway with',
+    title: 'What you’ll have by listing day',
     items: [
-      {
-        label: 'Project tokenomics',
-        text: 'We build a full token model covering utility, allocation, cliffs, vesting, and issuance',
-        points: ['Token economic model', 'Allocation and vesting structure', 'Utility mechanics', 'Issuance projections'],
-      },
-      {
-        label: 'White Paper',
-        text: 'We define the project concept, token logic, and the principles behind the ecosystem',
-        points: ['Technical documentation', 'Project roadmap', 'Economic model overview', 'Legal considerations'],
-      },
-      {
-        label: 'Pitch Deck',
-        text: 'We prepare the investor presentation and supporting materials',
-        points: ['Investor presentation', 'Data visualization', 'Financial projections', 'Meeting materials'],
-      },
-      {
-        label: 'Partner strategy',
-        text: 'We identify the right partners across key areas and help organize the process around them',
-        points: ['Market making', 'Smart contract development', 'Marketing and PR', 'Legal support'],
-      },
-      {
-        label: 'Listing and go-to-market',
-        text: 'We help prepare the token for exchange listing and market entry',
-        points: ['TGE preparation', 'Launch strategy', 'Exchange introductions', 'Post-launch support'],
-      },
-      {
-        label: 'Ongoing advisory support',
-        text: 'Up to 10 calls per month, 90 minutes each, with our experts throughout the project',
-        points: ['Strategic questions', 'Investor meeting preparation', 'Partner coordination'],
-      },
+      { label: 'Tokenomics', text: 'Utility, allocation, cliffs, vesting and issuance.' },
+      { label: 'White Paper', text: 'Product logic, token model and roadmap.' },
+      { label: 'Pitch Deck', text: 'Investor presentation and financial numbers.' },
+      { label: 'Partners', text: 'Market maker, smart contracts, marketing and legal briefs.' },
+      { label: 'Listing plan', text: 'TGE timeline, exchange intros and launch support.' },
+      { label: 'Advisory', text: 'Up to 10 calls a month with our team, 90 minutes each.' },
     ],
-  },
-  utilityCta: {
-    title: 'A token utility is only limited by\nthe way you think about it',
-    description: 'If you haven’t found the right use case yet, we’ll gladly do that part for you',
   },
   steps: [
     {
@@ -456,7 +382,7 @@ const consulting = {
               'As the token price rises, using it can become less attractive and create a mismatch between the value of the product and the cost to the user.',
           },
           {
-            title: "The token doesn't strengthen the core product",
+            title: 'The token doesn’t strengthen the core product',
             description: 'If its role comes down to yield or fee payments alone, the model becomes fragile very quickly.',
           },
           {
@@ -470,29 +396,6 @@ const consulting = {
         ],
       },
       {
-        label: 'RWA',
-        cards: [
-          {
-            title: "Tokenization on its own doesn't solve the business problem",
-            description: "Wrapping an asset in a token doesn't automatically create demand or make the product stronger.",
-          },
-          {
-            title: "It's not clear why the project needs a token",
-            description:
-              'Before launch, the team needs to define the purpose of tokenization and understand the role the token plays in the broader business strategy.',
-          },
-          {
-            title: 'The RWA token sits outside the ecosystem',
-            description: 'Without utility mechanics, partner logic, or a broader product model around it, it remains an isolated instrument.',
-          },
-          {
-            title: "The business doesn't gain new demand",
-            description:
-              "In many cases, growth doesn't come from the RWA token itself, but from the system built around it, including the utility layer.",
-          },
-        ],
-      },
-      {
         label: 'DeFi',
         cards: [
           {
@@ -500,17 +403,17 @@ const consulting = {
             description: 'A bad choice here affects gas costs, scalability, security, and the size of the user base you can realistically reach.',
           },
           {
-            title: "The token doesn't strengthen the financial model",
-            description: "In DeFi, adding a token on top isn't enough. It needs to reinforce the product and support real demand.",
+            title: 'The token doesn’t strengthen the financial model',
+            description: 'In DeFi, adding a token on top isn’t enough. It needs to reinforce the product and support real demand.',
           },
           {
             title: 'The user journey is underdesigned',
-            description: "You need a clear view of who the user is, what problem they're solving, and why they'd choose your product over anything else.",
+            description: 'You need a clear view of who the user is, what problem they’re solving, and why they’d choose your product over anything else.',
           },
           {
-            title: "The market can't clearly see the model's value",
+            title: 'The market can’t clearly see the model’s value',
             description:
-              "Even a strong product gets harder to trust if its financial logic and token utility don't come together in a system people can clearly understand.",
+              'Even a strong product gets harder to trust if its financial logic and token utility don’t come together in a system people can clearly understand.',
           },
         ],
       },
@@ -526,12 +429,12 @@ const consulting = {
             description: 'When selling the token feels more rewarding than using it inside the game, the in-game economy starts working against the project.',
           },
           {
-            title: "The token doesn't support the gameplay loop",
+            title: 'The token doesn’t support the gameplay loop',
             description: 'The economy should reinforce progression, engagement, and retention, not turn the product into a short-term farm.',
           },
           {
-            title: "The mechanics don't scale with the audience",
-            description: "Even a working model can break under growth if the balance between issuance, utility, and burning isn't thought through.",
+            title: 'The mechanics don’t scale with the audience',
+            description: 'Even a working model can break under growth if the balance between issuance, utility, and burning isn’t thought through.',
           },
         ],
       },
@@ -576,7 +479,7 @@ const consulting = {
     {
       question: 'How long does the work take, and can it be accelerated?',
       answer:
-        'Strategic consulting usually takes between 2 and 4 months. The exact timing depends on the stage of the project, the quality of the source materials, how quickly the team communicates internally, and how long coordination takes with outside partners. If needed, the process can be accelerated. The engagement is broken into key workstreams that are defined in the contract, and we can move faster through each of them. In that case, payment is tied to completed work blocks rather than billed monthly.',
+        'Strategic consulting usually takes from 3 months. The exact timing depends on the stage of the project, the quality of the source materials, how quickly the team communicates internally, and how long coordination takes with outside partners. If needed, the process can be accelerated. The engagement is broken into key workstreams that are defined in the contract, and we can move faster through each of them. In that case, payment is tied to completed work blocks rather than billed monthly.',
     },
     {
       question: 'What is not included in strategic consulting?',
@@ -593,23 +496,26 @@ const consulting = {
       answer: 'No. Modeling is a separate service available as Monte Carlo simulation in Python or visual simulation in Machinations.',
     },
   ],
+  finalCta: {
+    title: 'Scope your launch in one call',
+  },
 }
 
 const workshop = {
   meta: {
     title: 'Tokenomics Workshop',
     description:
-      "A 1–3 hour structured session that surfaces your token's core assumptions and delivers 2–3 working concepts. $2,500. First call free.",
+      'A 3-hour session with your team on a scenario built for your product. Leave with token concepts and a written conclusion.',
     ogTitle: 'Tokenomics Workshop — 8Blocks',
     ogDescription:
-      'Find out who needs your token and why. Interactive workshop with an individual scenario. $2,500 · 1–3 hours · full team.',
+      'Find out who needs your token and why. Interactive 3-hour workshop with an individual scenario for your team.',
     twitterTitle: 'Tokenomics Workshop — 8Blocks',
-    twitterDescription: '85% of tokens trade below their TGE price. Find out why — and fix it before launch. Workshop from $2,500.',
+    twitterDescription: '85% of tokens trade below their TGE price. Find out why — and fix it before launch.',
   },
   hero: {
     title: 'Who needs your token?\nAnd why should anyone buy it?',
     description:
-      'An interactive workshop with an individual scenario. Leave with concrete tokenomics concepts — not theory, but a foundation for real design.',
+      'A 3-hour session with your team on a scenario built for your product. You leave with token concepts and a written conclusion.',
     stat: {
       source: 'Memento Research',
       sourceHref: 'https://mementoresearch.com/state-of-2025-token-launches-year-in-review',
@@ -618,18 +524,16 @@ const workshop = {
     },
     book: { label: 'Book a workshop', href: '/contact' },
     failure: { label: 'See what failure looks like', href: '#ws-pain' },
-    facts: ['$2,500', '1–3 hours', 'full team'],
   },
   people: {
-    title: 'Two people. One mistake.',
-    description:
-      "Tokenomics gets skipped — not because teams don't know about it — but because everyone assumes someone else already handled it.",
+    title: 'Two common assumptions before TGE',
+    description: 'Each one sounds reasonable. Both end in a dump after TGE.',
     items: [
       {
         label: 'CEO / Co-founder',
-        title: '“Once we launch the token, investors will come on their own.”',
+        title: '“We’ll launch the token and investors will come.”',
         description:
-          'The round is closed, the listing is agreed. But the question — why would anyone hold the token for more than two weeks — has no answer. Within a month of TGE, the dump begins. Investors lose confidence. The team blames the market.',
+          'The round is closed and the listing is agreed. Nobody has answered why anyone would hold the token past week two. Within a month of TGE, the dump starts. Investors lose confidence and the team blames the market.',
       },
       {
         label: 'CPO / Product Lead',
@@ -651,12 +555,12 @@ const workshop = {
   what: {
     title: 'What is a tokenomics workshop',
     description:
-      'A structured session with your project team: in 1–3 hours you surface the key assumptions in your token design and shape 2–3 working concepts to build on.',
+      'A structured session with your project team: in 3 hours you surface the key assumptions in your token design and shape 2–3 working concepts to build on.',
     items: [
       {
         title: 'Where we focus',
         description:
-          'Not on building the full model end-to-end, but on the strategic foundation: why the token matters to the product, who creates demand, and how the token fits into product logic.',
+          'Not the full model, just the strategic foundation: why the token matters, who creates demand, and how it fits your product.',
       },
       {
         title: 'Who it is for',
@@ -665,29 +569,28 @@ const workshop = {
       },
       {
         title: 'Why it matters',
-        description:
-          'In our experience, 95% of teams that skip this step come back to it within 2–4 months after TGE — when the cost of mistakes is higher: time is gone and community trust is damaged.',
+        description: 'Fixing tokenomics after TGE costs months and community trust.',
       },
     ],
   },
   audience: {
     eyebrow: 'Who is this for?',
     title: 'Teams before a token launch —\nor facing retokenomics',
-    facts: ['60–180 minutes · brainstorm format', '1–3 days from first call to workshop', 'Individual scenario tailored to your product'],
+    facts: ['3 hours · brainstorm format', '1–3 days from first call to workshop', 'Individual scenario tailored to your product'],
   },
   results: {
     title: 'Three concrete results',
     description: 'Everything you need to move to full tokenomics design — or to make an informed decision not to.',
     items: [
       { title: 'Session recording', description: 'Rewatch and share with your team and investors at any time.' },
-      { title: 'Insights document', description: 'What works for your model, what doesn’t, and exactly why.' },
-      { title: '2–3 tokenomics concepts', description: 'Described concepts ready to serve as the foundation for full design.' },
+      { title: 'Written conclusion', description: 'What works for your model, what doesn’t, and exactly why.' },
+      { title: 'Tokenomics concepts', description: 'Described concepts ready to serve as the foundation for full design.' },
     ],
   },
   credit: {
-    title: '$2,500 is credited toward the full project',
+    title: 'Your workshop fee counts toward full design',
     description:
-      'If you continue with full tokenomics design at 8Blocks, the workshop fee is deducted from the project cost. This is not an expense — it’s a deposit.',
+      'Continue with full tokenomics design at 8Blocks, and the workshop fee is deducted from the project cost.',
     action: { label: 'Learn about full tokenomics design', href: '/services/tokenomics' },
   },
   steps: {
@@ -703,9 +606,9 @@ const workshop = {
         description: 'We study your product, market, and competitors. We build a custom scenario for your case — no templates.',
       },
       {
-        title: 'Workshop · 60–180 min',
+        title: 'Workshop · 3 hours',
         description:
-          'Your team + our experts. We work through the scenario, surface assumptions, and form concepts. Afterwards: recording, insights, tokenomics concepts.',
+          'Your team + our experts. We work through the scenario, surface assumptions, and form concepts. Written conclusion within 3 days.',
       },
     ],
   },
@@ -731,27 +634,13 @@ const workshop = {
       'Why should anyone buy your token?',
     ],
   },
-  comparison: {
-    title: 'Workshop vs alternatives',
-    caption: 'Workshop compared with other ways to design tokenomics',
-    columns: ['Workshop 8blocks', 'Full consulting', 'Template solutions', 'Self-managed'],
-    rows: [
-      { label: 'Timeline', values: ['1–3 hours', '4–12 weeks', 'Instant', '1–6 months'] },
-      { label: 'Price', values: ['$2,500', '$30,000–$150,000', '$0–$5,000', 'Team time'] },
-      { label: 'Customization', values: ['Full', 'Full', 'Zero', 'Full'] },
-      { label: 'Depth', values: ['Concepts', 'Full model', 'Basic', 'Varies'] },
-      { label: 'Risk of failure', values: ['Low', 'Minimal', 'High', 'Very high'] },
-      { label: 'Best for', values: ['Pre-TGE, retokenomics', 'Pre-TGE with budget', 'Hackathons, MVP', 'In-house expert'] },
-    ],
-  },
   proof: {
     quote: '“Their suggestions were practical and actionable, not just theoretical observations.”',
     author: 'Vera Yurkova',
     role: 'Apr 28, 2026. Brand & Communications Lead, EarnPark',
-    /** The availability note after the prefix comes from the SEO global (admin). */
     slots: {
       title: 'Maximum 6 workshops per month.',
-      descriptionPrefix: 'Each one requires a custom scenario, and that takes real time.',
+      description: 'Each one requires a custom scenario, and that takes real time.',
     },
     stats: [
       { value: '$180M+', label: 'raised by clients before TGE' },
@@ -765,17 +654,12 @@ const workshop = {
     {
       question: 'What is a tokenomics workshop and how is it different from consulting?',
       answer:
-        'A workshop is a 1–3 hour structured session focused on strategic foundations: who needs your token and why. Unlike full consulting — which produces a complete economic model over 4–12 weeks — the workshop surfaces core assumptions and delivers 2–3 ready concepts. It is ideal when you need direction quickly rather than a finished document.',
-    },
-    {
-      question: 'How much does the workshop cost?',
-      answer:
-        'The workshop costs $2,500. This fee is fully credited toward full tokenomics design if you continue with 8Blocks. The first discovery call is free and takes about 30 minutes — no commitment required.',
+        'A workshop is a 3-hour structured session focused on strategic foundations: who needs your token and why. Unlike full consulting — which takes from 3 months — the workshop surfaces core assumptions and delivers ready concepts. It is ideal when you need direction quickly rather than a finished document.',
     },
     {
       question: 'How long does the process take from first contact to results?',
       answer:
-        'Typically 3–5 days: one day to confirm fit on a free call, 1–2 days for us to prepare your custom scenario, and 1–3 hours for the workshop. You receive the recording, insights document, and concept descriptions within 24 hours after the session.',
+        'Typically 3–5 days: one day to confirm fit on a free call, 1–2 days for us to prepare your custom scenario, and 3 hours for the workshop. You receive the recording, written conclusion, and concept descriptions within 3 days after the session.',
     },
     {
       question: 'Who should attend from our team?',
@@ -788,8 +672,412 @@ const workshop = {
         'Yes. Retokenomics is one of the main use cases. If your token is trading significantly below TGE price or community demand is stalling, the workshop identifies the structural gaps and gives you viable paths forward — without months of additional consulting.',
     },
   ],
-  bookCta: { title: 'Book a workshop', action: { label: 'Apply', href: '/contact' } },
+  bookCta: { title: 'Book a workshop', action: { label: 'Book a workshop', href: '/contact' } },
 }
 
-export const servicePages = { common, tokenomics, audit, consulting, workshop }
+const simulation = {
+  meta: {
+    title: 'Tokenomics Simulation',
+    description:
+      'Simulate and stress-test your tokenomics with Monte Carlo, discrete-event modeling, cadCAD and Machinations.',
+    ogTitle: 'Tokenomics Simulation | 8Blocks',
+    ogDescription:
+      'See how likely the bad outcomes are for your unlocks, demand and sell pressure across thousands of simulated runs.',
+    twitterTitle: 'Tokenomics Simulation | 8Blocks',
+    twitterDescription: 'Simulate and stress-test your tokenomics across thousands of scenarios.',
+  },
+  hero: {
+    title: 'Simulate and stress-test your tokenomics',
+    description: 'See how likely the bad outcomes are for your unlocks, demand and sell pressure.',
+    artLabel: 'Stress test in pink binary digits: unlocks and market events move along a timeline and hit the token supply',
+    cta: { label: 'Book a free call', href: '/contact' },
+  },
+  methods: {
+    title: 'Pick the method\nthat fits your question',
+    machLabels: {
+      emission: 'Emission',
+      treasury: 'Treasury',
+      users: 'Users',
+      staking: 'Staking',
+      market: 'Market',
+      rate: 'Emission rate',
+    },
+    items: [
+      {
+        title: 'Monte Carlo',
+        question: 'What are the odds the treasury runs dry or supply overshoots the plan?',
+        description: 'Hundreds of events stress-tested at once. Answers how likely each outcome is.',
+        chartLabel: 'Animated Monte Carlo band showing P5 to P95 token outcomes over 36 months',
+      },
+      {
+        title: 'Discrete-event',
+        question: 'What happens if the cliff unlock and a market dip land in the same week?',
+        description:
+          'Unlocks, emission, buybacks and sales as a timed chain of events. Answers what happens when they hit in sequence.',
+        chartLabel: 'Animated chart: a timeline of unlocks, emission and buybacks steps up token supply',
+      },
+      {
+        title: 'cadCAD',
+        question: 'How do staking rewards change circulating supply over 36 months?',
+        description:
+          'Open-source Python framework. Your token economy updates step by step for 12–48 months. With Monte Carlo, one run becomes thousands of paths.',
+        chartLabel: 'Animated cadCAD step runs over 48 months',
+      },
+      {
+        title: 'Machinations',
+        question: 'Where do tokens pile up in your economy, and where do they leak out?',
+        description: 'A visual model of token flows your team can read and adjust without code.',
+        chartLabel: 'Animated diagram: tokens flow from emission to treasury, users, staking and market sells',
+      },
+    ],
+    calculatorNote: {
+      prefix: 'Need a quick score? Try our free',
+      link: 'Tokenomics Calculator',
+      href: '/product/calculator',
+      suffix: '.',
+    },
+  },
+  stress: {
+    title: 'What we put under stress',
+    items: [
+      {
+        label: 'Supply side',
+        text: 'How many tokens reach the market, when, and who sells them.',
+        points: ['Unlocks and vesting', 'Sell pressure by holder group', 'Treasury spend', 'Buyback volume'],
+      },
+      {
+        label: 'Demand side',
+        text: 'Who buys, holds and stakes, and in what kind of market.',
+        points: ['Demand and user growth', 'Market regime', 'Staking participation', 'Your own risk'],
+      },
+    ],
+  },
+  deliverables: {
+    title: 'What you get from the simulation',
+    labels: { prev: 'Previous deliverable', next: 'Next deliverable' },
+    items: [
+      { title: 'Model and code', description: 'Code to run the model on your own computer.' },
+      { title: '30 days of access', description: 'Remote access to the model to test your own scenarios.' },
+      { title: 'Results as tables', description: 'Every run exported, ready for your team and investors.' },
+      { title: 'Findings call', description: 'We walk you through the weak spots and what to change.' },
+    ],
+    note: {
+      prefix: 'No model yet? Start with',
+      link: 'tokenomics design',
+      href: '/services/tokenomics',
+      suffix: '.',
+    },
+  },
+  howItWorks: {
+    title: 'How it works',
+    steps: [
+      { title: 'Intake', description: 'You share your model or spreadsheet.' },
+      { title: 'Assumptions', description: 'We agree ranges with your team.' },
+      { title: 'Runs', description: 'We simulate thousands of scenarios per method.' },
+      { title: 'Review', description: 'We walk you through results on a call.' },
+      { title: 'Handover', description: 'You get the code, tables and access.' },
+    ],
+  },
+  trust: {
+    title: 'Tell us about your token',
+    description: 'We’ll suggest the method that fits.',
+    stats: [
+      { value: '$180M+', label: 'raised by clients before TGE' },
+      { value: '9 years', label: 'building token economies' },
+      { value: '100+', label: 'exchange, market-making and security partners' },
+    ],
+  },
+  faq: [
+    {
+      question: 'What is a Monte Carlo simulation in tokenomics?',
+      answer:
+        'It runs your token model thousands of times with randomized inputs, such as demand, unlock selling and market regime. You get a range of outcomes with their probabilities.',
+    },
+    {
+      question: 'Which method should we choose?',
+      answer: 'It depends on your question. We’ll recommend one or a combination on the call.',
+    },
+    {
+      question: 'What data do you need from us?',
+      answer: 'Your token model or spreadsheet, vesting schedule and treasury budget.',
+    },
+    {
+      question: 'Can you simulate a token that’s already live?',
+      answer: 'Yes. We use your live supply and unlock data as the starting point.',
+    },
+    {
+      question: 'How much does it cost?',
+      answer: 'We quote after a 30-minute call. Price depends on the methods and scope.',
+    },
+    {
+      question: 'Is this a price forecast?',
+      answer: 'No. Simulations show scenarios and their odds, not price predictions or investment advice.',
+    },
+    {
+      question: 'How is it different from an audit?',
+      answer: 'An audit is an expert review of your design. A simulation tests it with numbers across thousands of scenarios.',
+    },
+  ],
+}
+
+const whitepaper = {
+  meta: {
+    title: 'Whitepaper Writing',
+    description:
+      'We turn your roadmap, tokenomics and product docs into a clear whitepaper for investors and exchanges.',
+    ogTitle: 'Whitepaper Writing | 8Blocks',
+    ogDescription:
+      'Get a whitepaper investors trust. Complete GitBook document, designed charts and tables, plus an editable Word copy.',
+    twitterTitle: 'Whitepaper Writing | 8Blocks',
+    twitterDescription: 'We turn your roadmap, tokenomics and product docs into a clear whitepaper.',
+  },
+  hero: {
+    title: 'Get a whitepaper investors trust',
+    description:
+      'We turn your roadmap, tokenomics and product docs into a clear whitepaper for investors and exchanges.',
+    cta: { label: 'Book a free call', href: '/contact' },
+  },
+  whatGoesIn: {
+    title: 'A whitepaper is the reference\ndocument for your project',
+    description:
+      'Investors, exchanges and your community read it before they buy, list or build on your token. Your deck gets the meeting. Your whitepaper answers the follow-up questions.',
+    items: [
+      { title: 'Problem and market', description: 'How big is the problem, and who pays to solve it?' },
+      { title: 'Product and services', description: 'What do you build, and how does it work today?' },
+      { title: 'Technology', description: 'What’s the architecture, and why this chain?' },
+      { title: 'Competitors', description: 'Who else solves this, and where are you different?' },
+      { title: 'Tokenomics', description: 'Supply, distribution and vesting, drawn as charts.' },
+      { title: 'Token utility', description: 'Why does the product need a token?' },
+      { title: 'Business model', description: 'Where does revenue come from?' },
+      { title: 'Roadmap', description: 'What ships when, and what the raise pays for.' },
+      { title: 'Risks and disclaimers', description: 'What could go wrong, stated up front.' },
+    ],
+  },
+  need: {
+    title: 'The more complete your materials are, the stronger the whitepaper',
+    lead: 'What we need from you:',
+    items: ['Roadmap', 'Competitor analysis', 'Business model', 'Tokenomics', 'Technical description', 'Product description'],
+    note: {
+      prefix: 'No tokenomics yet? Start with',
+      link: 'tokenomics design',
+      href: '/services/tokenomics',
+      suffix: '.',
+    },
+  },
+  deliverables: {
+    title: 'What you get',
+    items: [
+      { title: 'Whitepaper on GitBook', description: 'A complete project document for investors and exchanges.' },
+      { title: 'Designed charts and tables', description: 'Distribution, vesting, roadmap and market data, drawn for readers.' },
+      { title: 'Word copy', description: 'An editable file for your lawyers, translators and team.' },
+    ],
+  },
+  howItWorks: {
+    title: 'How it works',
+    steps: [
+      { title: 'Intake', description: 'You send materials. We flag gaps.' },
+      { title: 'Outline', description: 'We agree the structure with you.' },
+      { title: 'Draft', description: 'We write every section.' },
+      { title: 'Design', description: 'Charts, tables and GitBook layout.' },
+      { title: 'Review and handover', description: 'You comment, we revise. You get GitBook and Word.' },
+    ],
+  },
+  comparison: {
+    title: 'Which document does your project need?',
+    caption: 'Comparison of one-pager, pitch deck and whitepaper',
+    columns: ['One-pager', 'Pitch deck', 'Whitepaper'],
+    rows: [
+      {
+        label: 'Target audience',
+        values: ['Investors on first contact', 'Funds in a first meeting', 'Investors in due diligence, exchanges, community'],
+      },
+      { label: 'Volume', values: ['1 page', '12–15 slides', 'Full project document'] },
+      {
+        label: 'Sales stage',
+        values: ['Cold outreach', 'Before or during the call', 'After interest, before listing and TGE'],
+      },
+      {
+        label: 'What it answers',
+        values: ['Should I take a call?', 'Should I invest?', 'Does the project hold up in detail?'],
+      },
+    ],
+    note: {
+      prefix: 'Need a deck too? See',
+      link: 'pitch deck and one-pager',
+      href: '/services/pitch-deck',
+      suffix: '.',
+    },
+  },
+  proof: {
+    title: 'Why teams work with us',
+    stats: [
+      { value: '$180M+', label: 'raised by clients before TGE' },
+      { value: '9 years', label: 'building token economies' },
+      { value: '100+', label: 'partners across exchanges, market making, security and media' },
+    ],
+  },
+  cta: { title: 'Let’s build your whitepaper together.' },
+  faqTitle: 'Frequently asked questions',
+  faq: [
+    {
+      question: 'How much does a crypto whitepaper cost?',
+      answer: 'We quote after a 30-minute call. The price depends on the scope and how complete your materials are.',
+    },
+    {
+      question: 'How long does it take?',
+      answer: '14–21 days from the moment we have your full materials.',
+    },
+    {
+      question: 'Do we need finished tokenomics first?',
+      answer: 'Yes. Tokenomics is one of the inputs. If you don’t have it yet, start with our tokenomics design.',
+    },
+    {
+      question: 'Can you rewrite an existing whitepaper?',
+      answer: 'Yes. We use your current document as one of the inputs and rebuild it section by section.',
+    },
+    {
+      question: 'What format do we get?',
+      answer: 'The whitepaper on GitBook, with designed charts and tables, plus an editable Word copy.',
+    },
+    {
+      question: 'Is the whitepaper MiCA-compliant?',
+      answer: 'We structure it so your legal counsel can adapt it to MiCA. The compliance review itself is done by lawyers.',
+    },
+  ],
+}
+
+const pitchDeck = {
+  meta: {
+    title: 'Pitch Deck & One-Pager',
+    description:
+      'Investor deck and one-pager for your next round, written and designed to the standard funds expect in 7 days.',
+    ogTitle: 'Pitch Deck & One-Pager | 8Blocks',
+    ogDescription:
+      'Pitch deck investors take seriously. Storyline, copy and design for your pitch deck and one-pager in 7 days.',
+    twitterTitle: 'Pitch Deck & One-Pager | 8Blocks',
+    twitterDescription: 'Investor deck and one-pager for your next round, ready in 7 days.',
+  },
+  hero: {
+    title: 'Pitch deck investors take seriously',
+    description: 'Investor deck and one-pager for your next round, written and designed to the standard funds expect.',
+    cta: { label: 'Book a free call', href: '/contact' },
+  },
+  slides: {
+    title: 'What investors look for\nin a token project deck',
+    description: 'A deck has a few minutes to earn the meeting.',
+    items: [
+      { title: 'Problem', description: 'What breaks today, and who pays to fix it?' },
+      { title: 'Thesis', description: 'What do you see that the market has missed?' },
+      { title: 'Market', description: 'How big can it get, and why now?' },
+      { title: 'Team', description: 'Why can this team deliver?' },
+      { title: 'Traction', description: 'What proof do you already have?' },
+      { title: 'The raise', description: 'How much, on what terms, and for what?' },
+    ],
+  },
+  narrative: {
+    title: 'From your materials to one story for investors',
+    description: 'We read everything you have, keep what answers an investor’s questions and cut the rest.',
+    labels: { prev: 'Previous step', next: 'Next step' },
+    items: [
+      { eyebrow: 'Tokenomics to:', title: 'A token case a fund can check against the model' },
+      { eyebrow: 'Business plan to:', title: 'The raise and a clear use of funds' },
+      { eyebrow: 'Product docs to:', title: 'What you build, said in investor terms' },
+      { eyebrow: 'Metrics to:', title: 'Traction that reads as proof' },
+      { eyebrow: 'Team and history to:', title: 'The reason this team wins' },
+    ],
+  },
+  deliverables: {
+    title: 'What you get',
+    items: [
+      {
+        title: 'Pitch deck',
+        description: 'Problem, market, product, tokenomics, team and the raise. Built to hold up in a partner meeting.',
+      },
+      {
+        title: 'One-pager',
+        description: 'The investment case on one page: what you build, why now, how much you raise and what for.',
+      },
+    ],
+  },
+  howItWorks: {
+    title: 'How we work in 7 days',
+    steps: [
+      { title: 'Brief', description: 'You send materials. We flag gaps.' },
+      { title: 'Storyline', description: 'We agree the slide order with you.' },
+      { title: 'Copy', description: 'We write every slide and the one-pager.' },
+      { title: 'Design', description: 'Both documents, in your brand.' },
+      { title: 'Handover', description: 'You comment, we revise, you get the files.' },
+    ],
+  },
+  comparison: {
+    title: 'Which document does your project need?',
+    caption: 'Comparison of pitch deck, one-pager and whitepaper',
+    columns: ['Pitch deck', 'One-pager', 'Whitepaper'],
+    rows: [
+      {
+        label: 'Who reads it',
+        values: ['Funds in a first meeting', 'Investors on first contact', 'Investors in due diligence, exchanges, community'],
+      },
+      { label: 'Length', values: ['Short slide deck', '1 page', 'Full project document'] },
+      {
+        label: 'When you send it',
+        values: ['Before or during the call', 'Cold outreach', 'After interest, before listing and TGE'],
+      },
+      {
+        label: 'What it answers',
+        values: ['Should I invest?', 'Should I take a call?', 'Does the project hold up in detail?'],
+      },
+      {
+        label: 'Timeline',
+        values: ['7 days, together with the one-pager', '7 days, together with the deck', '14–21 days'],
+      },
+    ],
+    note: {
+      prefix: 'Need the full document too? See',
+      link: 'whitepaper writing',
+      href: '/services/whitepaper-writing',
+      suffix: '.',
+    },
+  },
+  proof: {
+    title: 'Why teams work with us',
+    stats: [
+      { value: '$180M+', label: 'raised by clients before TGE' },
+      { value: 'Since 2017', label: 'building token economies' },
+      { value: '100+', label: 'partners across exchanges, market making, security and media' },
+    ],
+  },
+  cta: { title: 'Let’s build your pitch deck and one-pager.' },
+  faqTitle: 'Frequently asked questions',
+  faq: [
+    {
+      question: 'How much does a crypto pitch deck cost?',
+      answer:
+        'We quote after a short brief call. The pitch deck and one-pager come as one package. Tokenomics design and a financial model are separate services.',
+    },
+    {
+      question: 'Can you deliver in 7 days?',
+      answer: 'Yes. Seven days from the moment we have your materials: day 1 is the brief, day 7 is revisions and handover.',
+    },
+    {
+      question: 'Do you write the deck or only design it?',
+      answer: 'Both. We build the storyline, write the copy for every slide and design the deck and the one-pager.',
+    },
+    {
+      question: 'Do we need finished tokenomics first?',
+      answer:
+        'It helps. We turn your existing model into slides. If you don’t have one yet, start with our tokenomics design and we build the deck from it.',
+    },
+    {
+      question: 'What format do we get?',
+      answer: 'PDF ready for investor outreach plus editable source files (Figma or PowerPoint).',
+    },
+    {
+      question: 'Do you send the deck to investors?',
+      answer: 'No. The deck and one-pager are for your outreach and meetings. For intros to partners, see our token launch roadmap.',
+    },
+  ],
+}
+
+export const servicePages = { common, tokenomics, audit, consulting, workshop, simulation, whitepaper, pitchDeck }
 export type ServicePagesContent = typeof servicePages

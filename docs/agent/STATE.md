@@ -1,9 +1,15 @@
 # Состояние
 
-Обновлено: 2026-12-18.
+Обновлено: 2026-12-24.
 
 ## Проверено
 
+- 2026-12-24, staging (локально, без коммита и деплоя):
+  - **Обновление 4 страниц услуг и 3 новых страницы (EN и RU)** по Google Doc и макетам дизайнера (`8blocks-pages`):
+    - Обновлены: `/services/strategic-consulting` (новый hero/pains, шевронный баннер `StrategyDiagram` на `AccentSurface`, сетка 3×2 `IconCardGrid`, убраны средние CTA / MiniApp / RWA-таб, финальный CTA после FAQ, срок «from 3 months»), `/services/tokenomics` (новый hero/approach, сетка 2×4 `IconCardGrid`, 5-колоночный `Roadmap`, новый `MiniApp` калькулятора со скриншотами `tk-calc-1..4.webp`, обновлённый CTA 2), `/services/audit` (убрана секция проблем, тёмный CTA под карточками обзора, новый `MiniApp` калькулятора), `/product/workshop` (убраны все цены `$2,500`, таблица сравнения цен и зависимость от слотов CMS; обновлены тайминги `3 hours` / `within 3 days` / `from 3 months`).
+    - Созданы 3 новые страницы: `/services/tokenomics-simulation` (`SimHeroCanvas`, 4 графика `SimChartCanvas` с локализацией Machinations, `ArtStepsCarousel`, `Roadmap` 5 колонок, `ProofMetrics`, FAQ), `/services/whitepaper-writing` (новая сцена BinaryArt `investor`, 3×3 секции с градиентными иконками, 2 колонки материалов, 3 новых `BinaryGlyph` `scroll`/`piechart`/`docsheet`, `ComparisonTable` с акцентом на Whitepaper, `ProofMetrics`, FAQ), `/services/pitch-deck` (`briefcase` hero, 6 карточек слайдов с `AccentSurface` на Thesis, `ArtStepsCarousel` с 3D-иллюстрациями, 2 новых `BinaryGlyph` `pdeck`/`ponepager`, `ComparisonTable` с `outline` на 2 колонки, `ProofMetrics`, FAQ).
+    - Навигация и sitemap: все 3 новых маршрута добавлены в `siteNav.ts` (EN + RU, мегаменю Tokenomics и футер) и `src/app/sitemap.ts`.
+  - **Проверки.** `npm run typecheck`, `npm run test:platform` (12 файлов, 89 тестов), ESLint по всем 28 затронутым/новым файлам (0 ошибок), `npm run build` для EN и RU. Playwright MCP: проверены все 7 страниц на EN (1280 и 390 px) и RU (1280 px) — 0 ошибок консоли, без горизонтального переполнения, рендер канвасов (`SimHeroCanvas`, 4 `SimChartCanvas`, `investor`, новые `BinaryGlyph`), реальных скриншотов калькулятора и иконок подтверждён скриншотами.
 - 2026-12-18, staging:
   - **Инструменты `/product/rwa-deal-compare` и `/product/buyback-coverage` (только EN).** В RU-сборке отдают 404 и не попадают в sitemap. Чистые расчёты и утилиты ввода чисел — `shared/lib/platform/tools/{rwaDealCompare,buybackCoverage,numberInput}.ts` (+ 10 тестов Vitest), тексты — `shared/content/en/dealTools.ts`, общий виджет — `widgets/DealTools/`. В обоих: hero с BinaryScene (`skyline` / `hand-coin`), статичная схема-пример, калькулятор со связанными ползунками и полями (только цифры, пробелы между разрядами при вводе, верхние пределы, `0` на blur), карточка статуса, CTA на тёмной карточке, FAQ. События: `tool_start` при первом изменении поля, `cta_click` на кнопках CTA (через `SiteEventTracker`). Меню и футер не менялись (по TASK.md — до решения Сергея).
   - **Проверки.** Typecheck, `test:platform` (12 файлов, 89 тестов), ESLint, `npm run build` (EN), Playwright 1280/390 + все контрольные примеры ввода из TASK.md.

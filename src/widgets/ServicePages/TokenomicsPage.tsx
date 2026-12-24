@@ -1,11 +1,18 @@
-import { Button, Cta, Section } from '@/shared/ds'
+import { Button, Cta, Roadmap, Section } from '@/shared/ds'
 import { servicePages } from '@/shared/content/servicePages'
 import { ServiceHero } from './blocks/ServiceHero'
 import { GlyphCards } from './blocks/GlyphCards'
-import { IndexedRows, SplitList } from './blocks/SplitList'
-import { StepsCarousel } from './blocks/StepsCarousel'
+import { IconCardGrid } from './blocks/IconCardGrid'
 import { MiniApp } from './blocks/MiniApp'
 import { ServiceFaq } from './blocks/ServiceFaq'
+import gi1 from './assets/tk-gi-1.svg'
+import gi2 from './assets/tk-gi-2.svg'
+import gi3 from './assets/tk-gi-3.svg'
+import gi4 from './assets/tk-gi-4.svg'
+import gi5 from './assets/tk-gi-5.svg'
+import gi6 from './assets/tk-gi-6.svg'
+import gi7 from './assets/tk-gi-7.svg'
+import gi8 from './assets/tk-gi-8.svg'
 
 const { common, tokenomics: page } = servicePages
 
@@ -23,6 +30,9 @@ const APPROACH_GLYPHS = [
   { shape: 'crane', oy: 0.5, os: 0.43 },
 ]
 
+const WORK_ICONS = [gi1, gi2, gi3, gi4]
+const DIST_ICONS = [gi5, gi6, gi7, gi8]
+
 export function TokenomicsPage() {
   return (
     <>
@@ -30,7 +40,7 @@ export function TokenomicsPage() {
         <Button href={common.bookCall.href}>{common.bookCall.label}</Button>
       </ServiceHero>
 
-      <Section title={page.pains.title} description={page.pains.description}>
+      <Section title={page.pains.title}>
         <GlyphCards
           columns={2}
           height={300}
@@ -51,13 +61,37 @@ export function TokenomicsPage() {
         />
       </Section>
 
-      <SplitList title={page.parts.title} description={page.parts.description}>
-        <IndexedRows items={page.parts.items} />
-      </SplitList>
+      <IconCardGrid
+        title={page.parts.title}
+        description={page.parts.description}
+        centered
+        columns={4}
+        groups={[
+          {
+            label: page.parts.workLabel,
+            items: page.parts.workItems.map((item, i) => ({
+              title: item.title,
+              description: item.description,
+              icon: WORK_ICONS[i],
+            })),
+          },
+          {
+            label: page.parts.distLabel,
+            items: page.parts.distItems.map((item, i) => ({
+              title: item.title,
+              description: item.description,
+              icon: DIST_ICONS[i],
+            })),
+          },
+        ]}
+        footnote={page.parts.footnote}
+      />
 
-      <StepsCarousel title={common.howWeWork} steps={page.steps} labels={common.stepsLabels} />
+      <Section title={common.howWeWork}>
+        <Roadmap steps={page.steps} columns={5} numbering="padded" />
+      </Section>
 
-      <MiniApp copy={common.miniApp} />
+      <MiniApp copy={page.calculator} />
 
       <Section>
         <Cta size="md" title={page.cta.title} description={page.cta.description} primary={common.bookCall} />

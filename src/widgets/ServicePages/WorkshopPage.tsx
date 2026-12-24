@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import clsx from 'clsx'
-import { AccentSurface, Button, Carousel, ComparisonTable, Cta, Roadmap, Section } from '@/shared/ds'
+import { AccentSurface, Button, Carousel, Cta, Roadmap, Section } from '@/shared/ds'
 import { servicePages } from '@/shared/content/servicePages'
 import { ServiceHero } from './blocks/ServiceHero'
 import { GlyphCards } from './blocks/GlyphCards'
@@ -39,7 +39,7 @@ function questionColumns(items: readonly string[]) {
   return columns
 }
 
-export function WorkshopPage({ slotsNote }: { slotsNote: string }) {
+export function WorkshopPage() {
   const { hero } = page
   const lastQuestion = page.questions.items.length - 1
   return (
@@ -66,11 +66,6 @@ export function WorkshopPage({ slotsNote }: { slotsNote: string }) {
         <Button variant="tertiary" href={hero.failure.href}>
           {hero.failure.label}
         </Button>
-        <ul className={styles.heroFacts}>
-          {hero.facts.map((fact) => (
-            <li key={fact}>{fact}</li>
-          ))}
-        </ul>
       </ServiceHero>
 
       <Section id="ws-pain" title={page.people.title} description={page.people.description}>
@@ -151,10 +146,6 @@ export function WorkshopPage({ slotsNote }: { slotsNote: string }) {
         ))}
       </Carousel>
 
-      <Section title={page.comparison.title}>
-        <ComparisonTable caption={page.comparison.caption} columns={page.comparison.columns} rows={page.comparison.rows} highlight={0} />
-      </Section>
-
       <Section>
         <div className={styles.proof}>
           <figure className={styles.quote}>
@@ -172,7 +163,7 @@ export function WorkshopPage({ slotsNote }: { slotsNote: string }) {
             <div className={styles.trustTop}>
               <div className={styles.slots}>
                 <h3 className={styles.slotsTitle}>{page.proof.slots.title}</h3>
-                <p className={styles.slotsText}>{`${page.proof.slots.descriptionPrefix} ${slotsNote}`.trim()}</p>
+                <p className={styles.slotsText}>{page.proof.slots.description}</p>
               </div>
               <dl className={styles.stats}>
                 {page.proof.stats.map((stat) => (

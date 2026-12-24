@@ -1,0 +1,102 @@
+@use 'sass:list';
+@use '@/shared/ds/styles' as *;
+
+.card {
+  position: relative;
+  isolation: isolate;
+  width: 560px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: $ds-radius-card;
+  background: var(--g);
+
+  @include ds-mobile {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: auto;
+    min-height: 340px;
+  }
+}
+
+@each $from, $to in $ds-art-steps {
+  $i: list.index($ds-art-steps, ($from, $to));
+  .g#{$i} { --g: linear-gradient(160deg, #{$from} 0%, #{$to} 100%); }
+}
+
+.ill {
+  position: absolute;
+  top: 10px;
+  left: calc(100% - 282px);
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+
+  img { object-fit: contain; }
+
+  @include ds-mobile {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    margin: $ds-space-6 auto 0;
+  }
+}
+
+.number {
+  @include ds-text-sm;
+  position: absolute;
+  top: 20px;
+  left: $ds-space-5;
+  color: rgba($ds-white, 0.6);
+}
+
+.text {
+  position: absolute;
+  left: $ds-space-5;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 300px;
+
+  @include ds-mobile {
+    position: static;
+    width: auto;
+    margin-top: auto;
+    padding: $ds-space-4 $ds-space-5 $ds-space-5;
+  }
+}
+
+.eyebrow {
+  @include ds-text-sm;
+  color: rgba($ds-white, 0.78);
+}
+
+.cardTitle {
+  @include ds-h5;
+  color: $ds-text;
+  text-wrap: balance;
+}
+
+.description {
+  @include ds-text-sm;
+  color: rgba($ds-white, 0.78);
+}
+
+.footnote {
+  @include ds-text-sm;
+  margin-top: $ds-space-6;
+  padding-inline: $ds-margin;
+  text-align: center;
+  color: rgba($ds-white, 0.6);
+
+  a {
+    color: $ds-text;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

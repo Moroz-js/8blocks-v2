@@ -1,0 +1,154 @@
+@use '@/shared/ds/styles' as *;
+
+.slidesSection {
+  margin-top: $ds-space-8;
+
+  @include ds-mobile { margin-top: $ds-space-7; }
+}
+
+.slidesHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: $ds-space-7;
+  margin-bottom: $ds-space-7;
+
+  @include ds-mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $ds-space-5;
+    margin-bottom: $ds-space-5;
+  }
+}
+
+.slidesHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionTitle {
+  @include ds-h3;
+  color: $ds-text;
+  white-space: pre-line;
+}
+
+.sectionDesc {
+  @include ds-text-sm;
+  max-width: 520px;
+  color: $ds-text-faint;
+}
+
+.headCta {
+  flex-shrink: 0;
+}
+
+.slidesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+
+  @include ds-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.slideCard {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  border-radius: $ds-radius-md;
+  overflow: hidden;
+  background-color: $ds-surface;
+  box-shadow: inset 0 0 0 1px rgba($ds-white, 0.08);
+  padding: 28px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include ds-mobile {
+    aspect-ratio: auto;
+    min-height: 196px;
+    padding: 22px;
+    gap: 20px;
+  }
+}
+
+.slideFeatured {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.slideText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 310px;
+}
+
+.slideTitle {
+  @include ds-h5;
+  color: $ds-text;
+  opacity: 0.92;
+}
+
+.slideDesc {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+
+  .slideFeatured & {
+    color: rgba($ds-white, 0.65);
+  }
+}
+
+.wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wfBar {
+  display: block;
+  height: 14px;
+  border-radius: $ds-radius-sm;
+  background: rgba($ds-white, 0.12);
+
+  .slideFeatured & {
+    background: rgba($ds-white, 0.22);
+  }
+}
+
+.wfLine {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba($ds-white, 0.07);
+
+  .slideFeatured & {
+    background: rgba($ds-white, 0.14);
+  }
+}
+
+.slideIcon {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+
+  @include ds-mobile {
+    right: 20px;
+    bottom: 18px;
+  }
+}
+
+.tableNote {
+  @include ds-text-sm;
+  margin-top: $ds-space-6;
+  text-align: center;
+  color: rgba($ds-white, 0.6);
+
+  a {
+    color: $ds-text;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

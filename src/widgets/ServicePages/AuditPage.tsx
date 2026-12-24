@@ -3,7 +3,6 @@ import { servicePages } from '@/shared/content/servicePages'
 import { ServiceHero } from './blocks/ServiceHero'
 import { GlyphCards } from './blocks/GlyphCards'
 import { ExpandingCards } from './blocks/ExpandingCards'
-import { LabeledRows, SplitList } from './blocks/SplitList'
 import { MiniApp } from './blocks/MiniApp'
 import { ServiceFaq } from './blocks/ServiceFaq'
 import styles from './pages.module.scss'
@@ -33,7 +32,7 @@ export function AuditPage() {
         <Button href={common.bookCall.href}>{common.bookCall.label}</Button>
       </ServiceHero>
 
-      <Section title={page.pains.title} description={page.pains.description}>
+      <Section title={page.pains.title}>
         <GlyphCards
           columns={2}
           height={300}
@@ -49,17 +48,17 @@ export function AuditPage() {
           <GlyphCards columns={3} height={360} glyph={{ height: 245 }} text="under" accent accentGroup={false} items={review.slice(0, 3)} />
           <GlyphCards columns={2} height={360} glyph={{ height: 245 }} accent accentGroup={false} items={review.slice(3)} />
         </div>
+        <Cta
+          size="sm"
+          image={null}
+          title={page.outcomeCta.title}
+          description={page.outcomeCta.description}
+          primary={common.bookCall}
+          className={styles.outcomeCta}
+        />
       </Section>
 
-      <Section>
-        <Cta size="md" title={page.outcomeCta.title} description={page.outcomeCta.description} primary={common.bookCall} />
-      </Section>
-
-      <SplitList title={page.problems.title} titleSize="sm">
-        <LabeledRows items={page.problems.items} numbered />
-      </SplitList>
-
-      <MiniApp copy={common.miniApp} />
+      <MiniApp copy={page.calculator} />
 
       <Section>
         <Cta size="md" title={page.cta.title} description={page.cta.description} primary={common.bookCall} />

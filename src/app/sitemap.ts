@@ -52,10 +52,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const servicePages: MetadataRoute.Sitemap = siteConfig.servicesEnabled
     ? [
-        { url: `${BASE}/services`,                      lastModified: staticDate, priority: 0.9 },
-        { url: `${BASE}/services/strategic-consulting`, lastModified: staticDate, priority: 0.9 },
-        { url: `${BASE}/services/tokenomics`,           lastModified: staticDate, priority: 0.9 },
-        { url: `${BASE}/services/audit`,                lastModified: staticDate, priority: 0.9 },
+        { url: `${BASE}/services`,                       lastModified: staticDate, priority: 0.9 },
+        { url: `${BASE}/services/strategic-consulting`,  lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/tokenomics`,            lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/audit`,                 lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/tokenomics-simulation`, lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/whitepaper-writing`,    lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/pitch-deck`,            lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
       ]
     : []
 

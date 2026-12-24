@@ -50,6 +50,11 @@ import compassPng from './ill/ill-compass.webp'
 import bankPng from './ill/ill-bank.webp'
 import revsharePng from './ill/ill-revshare.webp'
 import equityPng from './ill/ill-equity.webp'
+import scrollPng from './ill/ill-scroll.webp'
+import piechartPng from './ill/ill-piechart.webp'
+import docsheetPng from './ill/ill-docsheet2.webp'
+import pdeckPng from './ill/ill-pdeck.webp'
+import ponepagerPng from './ill/ill-ponepager.webp'
 
 export interface Illustration {
   src: string
@@ -107,6 +112,11 @@ export const ILLUSTRATIONS: Record<string, Illustration> = {
   twin: { src: twinPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
   warn: { src: warn2Png.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
   compass: { src: compassPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
+  scroll: { src: scrollPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
+  piechart: { src: piechartPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
+  docsheet: { src: docsheetPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
+  pdeck: { src: pdeckPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
+  ponepager: { src: ponepagerPng.src, sparkle: 0.1,reveal: 2.2,contrast: 2.8,tone: 0.46,edgeFeather: 0.8,punch: 0.5,detail: 0.7 },
 }
 
 export const ILLUSTRATION_ALIASES: Record<string, string> = {"puzzlegap":"puzzle"}

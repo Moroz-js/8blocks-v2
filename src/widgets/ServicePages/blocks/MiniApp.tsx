@@ -4,76 +4,94 @@ import { useId, useState } from 'react'
 import Image from 'next/image'
 import clsx from 'clsx'
 import { AccentSurface, Button, Section, Tabs } from '@/shared/ds'
-import shot1 from '../assets/app-1.webp'
-import shot2 from '../assets/app-2.webp'
-import shot3 from '../assets/app-3.webp'
-import shot4 from '../assets/app-4.webp'
-import iconHouse from '../assets/ic-house.svg'
-import iconBook from '../assets/ic-book.svg'
-import iconMoneybag from '../assets/ic-moneybag.svg'
-import iconGridSearch from '../assets/ic-grid-search.svg'
+import shotAlloc from '../assets/tk-calc-1.webp'
+import shotVest from '../assets/tk-calc-2.webp'
+import shotScore from '../assets/tk-calc-3.webp'
+import shotPdf from '../assets/tk-calc-4.webp'
+import iconAlloc from '../assets/ic-calc-alloc.svg'
+import iconVest from '../assets/ic-calc-vest.svg'
+import iconScore from '../assets/ic-calc-score.svg'
+import iconPdf from '../assets/ic-calc-pdf.svg'
 import styles from './MiniApp.module.scss'
 
-const SHOTS = [shot1, shot2, shot3, shot4]
-const ICONS = [iconHouse, iconBook, iconMoneybag, iconGridSearch]
+export type CalcTabKind = 'alloc' | 'vest' | 'score' | 'pdf'
+
+const SHOTS: Record<CalcTabKind, typeof shotAlloc> = {
+  alloc: shotAlloc,
+  vest: shotVest,
+  score: shotScore,
+  pdf: shotPdf,
+}
+
+const ICONS: Record<CalcTabKind, typeof iconAlloc> = {
+  alloc: iconAlloc,
+  vest: iconVest,
+  score: iconScore,
+  pdf: iconPdf,
+}
 
 export interface MiniAppCopy {
   title: string
   description: string
   tabsLabel: string
   shotAlt: string
-  tabs: readonly { label: string; text: string }[]
-  baseApp: { label: string; href: string }
-  telegram: { label: string; href: string }
+  tabs: readonly { kind: CalcTabKind; label: string; text: string }[]
+  cta: { label: string; href: string }
 }
 
-/** TokenLab mini app promo: tabs switch the phone screenshot. */
+/** Tokenomics Calculator promo: tabs switch real calculator screenshots. */
 export function MiniApp({ copy }: { copy: MiniAppCopy }) {
   const panelId = useId()
   const [tab, setTab] = useState('0')
-  const items = copy.tabs.map((item, i) => ({ value: String(i), label: item.label, icon: ICONS[i] }))
+  const items = copy.tabs.map((item, i) => ({ value: String(i), label: item.label, icon: ICONS[item.kind] }))
   const active = Number(tab)
   return (
     <Section>
       <div className={styles.card}>
         <AccentSurface />
-        {SHOTS.map((shot, i) => (
-          <Image
-            key={i}
-            src={shot}
-            alt={i === active ? `${copy.shotAlt}: ${copy.tabs[i].label}` : ''}
-            sizes="476px"
-            className={clsx(styles.shot, i === active && styles.shotActive)}
-          />
-        ))}
-        <div className={styles.text}>
-          <h2 className={styles.title}>{copy.title}</h2>
-          <p className={styles.description}>{copy.description}</p>
-        </div>
-        <div className={styles.controls}>
-          <Tabs items={items} value={tab} onChange={setTab} label={copy.tabsLabel} panelIdPrefix={panelId} variant="glass" />
-          <div className={styles.tabTexts}>
-            {copy.tabs.map((item, i) =>
-              i === active ? (
-                <p key={i} id={`${panelId}-${tab}`} role="tabpanel" className={styles.tabText}>
-                  {item.text}
-                </p>
-              ) : (
-                <p key={i} className={clsx(styles.tabText, styles.tabTextHidden)} aria-hidden="true">
-                  {item.text}
-                </p>
-              ),
-            )}
+        <div className={styles.left}>
+          <div className={styles.text}>
+            <h2 className={styles.title}>{copy.title}</h2>
+            <p className={styles.description}>{copy.description}</p>
           </div>
+          <div className={styles.controls}>
+            <Tabs
+              items={items}
+              value={tab}
+              onChange={setTab}
+              label={copy.tabsLabel}
+              panelIdPrefix={panelId}
+              variant="glass"
+            />
+            <div className={styles.tabTexts}>
+              {copy.tabs.map((item, i) =>
+                i === active ? (
+                  <p key={i} id={`${panelId}-${tab}`} role="tabpanel" className={styles.tabText}>
+                    {item.text}
+                  </p>
+                ) : (
+                  <p key={i} className={clsx(styles.tabText, styles.tabTextHidden)} aria-hidden="true">
+                    {item.text}
+                  </p>
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+        <div className={styles.stage}>
+          {copy.tabs.map((item, i) => (
+            <Image
+              key={i}
+              src={SHOTS[item.kind]}
+              alt={i === active ? `${copy.shotAlt}: ${item.label}` : ''}
+              sizes="(max-width: 1024px) 100vw, 510px"
+              className={clsx(styles.shot, i === active && styles.shotActive)}
+            />
+          ))}
         </div>
       </div>
       <div className={styles.links}>
-        <Button href={copy.baseApp.href} target="_blank" rel="noopener noreferrer">
-          {copy.baseApp.label}
-        </Button>
-        <Button variant="secondary" href={copy.telegram.href} target="_blank" rel="noopener noreferrer">
-          {copy.telegram.label}
-        </Button>
+        <Button href={copy.cta.href}>{copy.cta.label}</Button>
       </div>
     </Section>
   )
