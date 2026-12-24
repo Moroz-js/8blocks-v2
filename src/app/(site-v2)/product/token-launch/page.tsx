@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { tokenLaunchContent, tokenLaunchMeta } from '@/shared/content/tokenLaunch'
@@ -10,6 +11,7 @@ import { withPayloadPageMetadata } from '@/shared/lib/site-seo'
 import { buildPageGraph } from '@/shared/lib/page-schema'
 
 export async function generateMetadata(): Promise<Metadata> {
+  if (!siteConfig.tokenLaunchEnabled) return {}
   return withPayloadPageMetadata('/product/token-launch', {
     title: tokenLaunchMeta.title,
     description: tokenLaunchMeta.description,
@@ -85,6 +87,7 @@ async function fetchLaunchModules(): Promise<LaunchModuleView[]> {
 }
 
 export default async function TokenLaunchPage() {
+  if (!siteConfig.tokenLaunchEnabled) notFound()
   const modules = await fetchLaunchModules()
   const siteUrl = siteConfig.url.replace(/\/$/, '')
 

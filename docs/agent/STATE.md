@@ -4,7 +4,8 @@
 
 ## Проверено
 
-- 2026-12-24, staging (локально, без коммита и деплоя):
+- 2026-12-24, staging (выложено на EN и RU staging по SSH):
+  - **Скрыта страница `/product/token-launch`** (по запросу Вани): добавлен флаг `siteConfig.tokenLaunchEnabled: false` — страница отдаёт `404`, убрана из мегаменю и футера (`siteNav.ts`, EN + RU) и из `sitemap.ts` (код и коллекция Payload сохранены).
   - **Обновление 4 страниц услуг и 3 новых страницы (EN и RU)** по Google Doc и макетам дизайнера (`8blocks-pages`):
     - Обновлены: `/services/strategic-consulting` (новый hero/pains, шевронный баннер `StrategyDiagram` на `AccentSurface`, сетка 3×2 `IconCardGrid`, убраны средние CTA / MiniApp / RWA-таб, финальный CTA после FAQ, срок «from 3 months»), `/services/tokenomics` (новый hero/approach, сетка 2×4 `IconCardGrid`, 5-колоночный `Roadmap`, новый `MiniApp` калькулятора со скриншотами `tk-calc-1..4.webp`, обновлённый CTA 2), `/services/audit` (убрана секция проблем, тёмный CTA под карточками обзора, новый `MiniApp` калькулятора), `/product/workshop` (убраны все цены `$2,500`, таблица сравнения цен и зависимость от слотов CMS; обновлены тайминги `3 hours` / `within 3 days` / `from 3 months`).
     - Созданы 3 новые страницы: `/services/tokenomics-simulation` (`SimHeroCanvas`, 4 графика `SimChartCanvas` с локализацией Machinations, `ArtStepsCarousel`, `Roadmap` 5 колонок, `ProofMetrics`, FAQ), `/services/whitepaper-writing` (новая сцена BinaryArt `investor`, 3×3 секции с градиентными иконками, 2 колонки материалов, 3 новых `BinaryGlyph` `scroll`/`piechart`/`docsheet`, `ComparisonTable` с акцентом на Whitepaper, `ProofMetrics`, FAQ), `/services/pitch-deck` (`briefcase` hero, 6 карточек слайдов с `AccentSurface` на Thesis, `ArtStepsCarousel` с 3D-иллюстрациями, 2 новых `BinaryGlyph` `pdeck`/`ponepager`, `ComparisonTable` с `outline` на 2 колонки, `ProofMetrics`, FAQ).

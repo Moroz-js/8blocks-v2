@@ -110,7 +110,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Ветка catch (Payload недоступен): те же URL, но с датой релиза вместо даты контента.
   const fallbackContentPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: staticDate, priority: 1.0 },
-    { url: `${BASE}/product/token-launch`, lastModified: staticDate, priority: 0.8 },
+    ...(siteConfig.tokenLaunchEnabled
+      ? [{ url: `${BASE}/product/token-launch`, lastModified: staticDate, priority: 0.8 }]
+      : []),
     { url: `${BASE}/press`, lastModified: staticDate, priority: 0.5 },
     { url: `${BASE}/cases`, lastModified: staticDate, priority: 0.7 },
     ...(hasVisibleBlog ? [{ url: `${BASE}/blog`, lastModified: staticDate, priority: 0.8 }] : []),
@@ -235,20 +237,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const pressDocs = (
       await payload.find({ collection: 'media-mentions', limit: 1000, depth: 0 })
     ).docs
-    const launchModuleDocs = (
-      await payload.find({ collection: 'launch-modules', limit: 100, depth: 0 })
-    ).docs
+    const launchModuleDocs = siteConfig.tokenLaunchEnabled
+      ? (await payload.find({ collection: 'launch-modules', limit: 100, depth: 0 })).docs
+      : []
 
     // Страницы, чей контент живёт в CMS: дата — свежайший элемент того, что на них показано.
     // Главная выводит анонсы последних статей, /press — упоминания в СМИ,
-    // /product/token-launch — состав и цены модулей запуска.
+    // /product/token-launch — состав и цены модулей запуска (если включён).
     const contentPages: MetadataRoute.Sitemap = [
       { url: BASE, lastModified: newestUpdatedAt(articleDocs), priority: 1.0 },
-      {
-        url: `${BASE}/product/token-launch`,
-        lastModified: newestUpdatedAt(launchModuleDocs),
-        priority: 0.8,
-      },
+      ...(siteConfig.tokenLaunchEnabled
+        ? [
+            {
+              url: `${BASE}/product/token-launch`,
+              lastModified: newestUpdatedAt(launchModuleDocs),
+              priority: 0.8,
+            },
+          ]
+        : []),
       { url: `${BASE}/press`, lastModified: newestUpdatedAt(pressDocs), priority: 0.5 },
       { url: `${BASE}/cases`, lastModified: newestUpdatedAt(caseDocs), priority: 0.7 },
       ...(hasVisibleBlog

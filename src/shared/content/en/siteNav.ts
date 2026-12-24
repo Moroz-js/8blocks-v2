@@ -24,7 +24,6 @@ export const siteNav = {
             { label: 'Whitepaper Writing', href: '/services/whitepaper-writing' },
             { label: 'Pitch Deck', href: '/services/pitch-deck' },
             { label: 'Workshop', href: '/product/workshop' },
-            { label: 'Token Launch', href: '/product/token-launch' },
           ],
         },
         {
