@@ -1,0 +1,62 @@
+@use '@/shared/ds/styles' as *;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $ds-space-7;
+
+  @include ds-mobile { gap: $ds-space-5; }
+}
+
+.grid {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+
+  @include ds-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.card,
+.cardTall {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+  padding: $ds-space-6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.card {
+  min-height: 192px;
+}
+
+.cardTall {
+  min-height: 240px;
+
+  @include ds-mobile { min-height: 170px; }
+}
+
+.value {
+  @include ds-h2;
+  color: $ds-text;
+}
+
+.label {
+  @include ds-text-sm;
+  max-width: 320px;
+  color: $ds-text-faint;
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+}

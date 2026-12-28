@@ -20,8 +20,10 @@ export const siteNav = {
             { label: 'Strategic Consulting', href: '/services/strategic-consulting' },
             { label: 'Tokenomics Design', href: '/services/tokenomics' },
             { label: 'Tokenomics Audit', href: '/services/audit' },
+            { label: 'Tokenomics Simulation', href: '/services/tokenomics-simulation' },
+            { label: 'Whitepaper Writing', href: '/services/whitepaper-writing' },
+            { label: 'Pitch Deck', href: '/services/pitch-deck' },
             { label: 'Workshop', href: '/product/workshop' },
-            { label: 'Token Launch', href: '/product/token-launch' },
           ],
         },
         {
@@ -39,20 +41,29 @@ export const siteNav = {
       label: 'Asset Tokenization',
       intro: {
         href: '/product/digital-assets',
-        title: 'Start with the business case',
-        text: 'From strategy to implementation: turn real-world assets and financial instruments into digital products.',
-        more: 'Explore Asset Tokenization',
+        title: 'Tokenize a real asset',
+        text: 'Raise capital against an asset you already own.',
+        more: 'See how it works',
       },
       columns: [
         {
           heading: 'Services',
-          links: [{ label: 'Digital Assets Strategy', href: '/product/digital-assets' }],
+          links: [{ label: 'Tokenization Consulting', href: '/product/digital-assets' }],
         },
         {
           heading: 'Explore & Assess',
           links: [
             { label: 'Tokenization Readiness', href: '/product/tokenization-readiness' },
             { label: 'Tokenization Use Cases', href: '/product/tokenization-cases' },
+          ],
+        },
+        {
+          heading: 'By country',
+          links: [
+            { label: 'Germany', footerLabel: 'Tokenization in Germany', href: '/product/tokenization/germany' },
+            { label: 'Switzerland', footerLabel: 'Tokenization in Switzerland', href: '/product/tokenization/switzerland' },
+            { label: 'Spain', footerLabel: 'Tokenization in Spain', href: '/product/tokenization/spain' },
+            { label: 'Liechtenstein', footerLabel: 'Tokenization in Liechtenstein', href: '/product/tokenization/liechtenstein' },
           ],
         },
       ],
@@ -98,8 +109,10 @@ export const siteNav = {
           links: [
             { label: 'About Us', href: '/about' },
             { label: 'Our Methodology', href: '/methodology' },
+            { label: 'RWA Methodology', href: '/methodology/rwa' },
             { label: 'Events', href: '/events' },
             { label: 'Press', href: '/press' },
+            { label: 'For AI agents', href: '/for-ai-agents' },
           ],
         },
       ],
@@ -117,6 +130,24 @@ export const siteNav = {
     office: 'Office',
     mapTitle: '8BLOCKS FZCO on the map',
     mapEmbedSrc: 'https://www.google.com/maps?q=8BLOCKS+FZCO&ll=25.0607775%2C55.1412167&hl=en&z=15&output=embed',
+    // Under the map; email and phone move to the brand column. Empty list: one address from siteConfig.
+    offices: [
+      {
+        label: 'United Arab Emirates',
+        address: 'UT-12-CO-372, DMCC Business Centre, Level No 12, Uptown Tower, Dubai, United Arab Emirates',
+        href: 'https://www.google.com/maps/search/?api=1&query=25.0606875%2C55.1415625',
+      },
+      {
+        label: 'Germany',
+        address: 'Neumannstrasse 135, 13189 Berlin',
+        href: 'https://www.google.com/maps/search/?api=1&query=Neumannstrasse+135%2C+13189+Berlin',
+      },
+      {
+        label: 'Switzerland',
+        address: 'Baarerstrasse 43, 6300 Zug, Switzerland',
+        href: 'https://www.google.com/maps/search/?api=1&query=Baarerstrasse+43%2C+6300+Zug',
+      },
+    ] as { label: string; address: string; href: string }[],
     rights: 'All rights reserved.',
     legal: [
       { label: 'Privacy policy', href: '/privacy-policy' },

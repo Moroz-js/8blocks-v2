@@ -1,0 +1,172 @@
+@use '@/shared/ds/styles' as *;
+
+.whatSection {
+  margin-top: $ds-space-8;
+
+  @include ds-mobile { margin-top: $ds-space-7; }
+}
+
+.whatHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: $ds-space-7;
+  margin-bottom: $ds-space-7;
+
+  @include ds-mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $ds-space-5;
+    margin-bottom: $ds-space-5;
+  }
+}
+
+.whatHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionTitle {
+  @include ds-h3;
+  color: $ds-text;
+  white-space: pre-line;
+}
+
+.sectionDesc {
+  @include ds-text-sm;
+  max-width: 480px;
+  color: $ds-text-faint;
+}
+
+.headCta {
+  flex-shrink: 0;
+}
+
+.whatGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  border-radius: $ds-radius-card;
+  overflow: hidden;
+  list-style: none;
+
+  @include ds-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.whatCard {
+  min-height: 164px;
+  padding: 20px 16px;
+  background-color: $ds-surface;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.whatCardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.whatCardTitle {
+  @include ds-text-md;
+  color: $ds-text;
+  opacity: 0.9;
+}
+
+.whatCardText {
+  @include ds-text-xs;
+  color: $ds-text-muted;
+}
+
+.need {
+  display: flex;
+  align-items: flex-start;
+  gap: $ds-space-7;
+
+  @include ds-tablet {
+    flex-direction: column;
+    gap: $ds-space-6;
+  }
+}
+
+.needTitle {
+  @include ds-h3;
+  flex: 0 0 540px;
+  color: $ds-text;
+  text-wrap: balance;
+
+  @include ds-tablet { flex: none; max-width: 560px; }
+}
+
+.needRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.needLead {
+  @include ds-text-lg;
+  color: $ds-text;
+  opacity: 0.9;
+}
+
+.needCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.needList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+}
+
+.needItem {
+  @include ds-text-sm;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $ds-text;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.checkBg {
+  fill: rgba($ds-pink, 0.28);
+}
+
+.checkStroke {
+  stroke: $ds-pink;
+}
+
+.needNote,
+.tableNote {
+  @include ds-text-sm;
+  color: rgba($ds-white, 0.6);
+
+  a {
+    color: $ds-text;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.tableNote {
+  margin-top: $ds-space-6;
+  text-align: center;
+}

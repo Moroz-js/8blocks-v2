@@ -1,0 +1,630 @@
+@use '@/shared/ds/styles' as *;
+
+// Shared layout and calculator styles for /product/rwa-deal-compare and /product/buyback-coverage.
+$card-pad: 30px;
+
+// ── Hero tuning ──────────────────────────────────────────────────────────
+.hero {
+  // Compact single-tool hero (no CTA buttons inside hero).
+  height: 560px;
+
+  @include ds-mobile { height: auto; }
+}
+
+.heroAudience {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+}
+
+// ── Scheme (illustrative example) ────────────────────────────────────────
+.schemeLead {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-4;
+  max-width: 800px;
+}
+
+.schemeTitle {
+  @include ds-h4;
+  color: $ds-text;
+}
+
+.schemeIntro {
+  @include ds-text-md;
+  color: $ds-text-muted;
+}
+
+.legend {
+  @include ds-text-sm;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $ds-space-2 $ds-space-5;
+  color: $ds-text-muted;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: $ds-space-2;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.swatchPayment { background-color: $ds-white; }
+.swatchKeep { background-color: rgba($ds-green, 0.35); }
+.swatchShort { background-color: $ds-red; }
+
+.schemeTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $ds-gutter;
+
+  @include ds-tablet { grid-template-columns: 1fr; }
+}
+
+.schemeStack {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-gutter;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: $card-pad;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-mobile { padding: $ds-space-5; }
+}
+
+.cardTitle {
+  @include ds-text-lg;
+  color: $ds-text;
+}
+
+.cardSub {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+}
+
+.schemeCardHead {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-1;
+  padding-bottom: $ds-space-4;
+}
+
+.schemeBand {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-3;
+  padding-block: $ds-space-4;
+  border-top: 1px solid $ds-border;
+
+  &:last-child { padding-bottom: 0; }
+}
+
+.bandHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $ds-space-3;
+}
+
+.bandLabel {
+  @include ds-text-sm;
+  color: $ds-text;
+}
+
+.bandValue {
+  @include ds-text-md;
+  color: $ds-text;
+  white-space: nowrap;
+}
+
+.barTrack {
+  display: flex;
+  gap: 2px;
+  height: 24px;
+}
+
+.barSeg {
+  min-width: 0;
+  border-radius: 2px;
+}
+
+.segPayment { background-color: $ds-white; }
+.segKeep { background-color: rgba($ds-green, 0.35); }
+.segShort { background-color: $ds-red; }
+
+.segGap {
+  @include ds-text-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-inline: $ds-space-2;
+  background-color: rgba($ds-red, 0.16);
+  color: $ds-danger;
+  white-space: nowrap;
+}
+
+.monthGrid {
+  display: flex;
+  gap: 2px;
+  height: 24px;
+}
+
+.monthBlock {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 2px;
+}
+
+.monthSolid { background-color: $ds-white; }
+.monthFaint { background-color: rgba($ds-white, 0.45); }
+.monthEmpty { background-color: transparent; }
+
+.schemeTakeaway {
+  @include ds-text-md;
+  max-width: 800px;
+  color: $ds-text-muted;
+}
+
+// ── Buyback scheme formula cards ─────────────────────────────────────────
+.formulaCard {
+  gap: $ds-space-5;
+}
+
+.formulaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: $ds-space-3 $ds-space-2;
+
+  @include ds-mobile { display: none; }
+}
+
+.formulaItem {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-1;
+}
+
+.formulaNum {
+  @include ds-h5;
+  color: $ds-text;
+  white-space: nowrap;
+}
+
+.formulaOp {
+  @include ds-h5;
+  color: $ds-text-muted;
+}
+
+.formulaCap {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+  white-space: nowrap;
+}
+
+// Mobile formula: stacked rows (label left, value right).
+.formulaList {
+  display: none;
+
+  @include ds-mobile {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.formulaListRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $ds-space-3;
+  padding-block: $ds-space-2;
+
+  &:last-child {
+    margin-top: $ds-space-1;
+    padding-top: $ds-space-3;
+    border-top: 1px solid $ds-border;
+  }
+}
+
+.formulaListLabel {
+  @include ds-text-sm;
+  display: flex;
+  align-items: baseline;
+  gap: $ds-space-2;
+  color: $ds-text-muted;
+}
+
+.formulaListOp {
+  width: 14px;
+  color: $ds-text-faint;
+  text-align: center;
+}
+
+.formulaListVal {
+  @include ds-text-md;
+  color: $ds-text;
+  white-space: nowrap;
+}
+
+.formulaListTotal {
+  @include ds-h5;
+  white-space: nowrap;
+}
+
+.coverageCard {
+  gap: $ds-space-5;
+}
+
+.coverageSplit {
+  display: flex;
+  align-items: flex-start;
+  gap: $ds-space-8;
+
+  @include ds-tablet {
+    flex-direction: column;
+    gap: $ds-space-5;
+  }
+}
+
+.coverageBars {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: $ds-space-4;
+  min-width: 0;
+  width: 100%;
+}
+
+.coverageBarGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-2;
+}
+
+.coverageSummary {
+  display: flex;
+  flex: 0 0 300px;
+  flex-direction: column;
+  gap: $ds-space-3;
+
+  @include ds-tablet { flex: 1 1 auto; }
+}
+
+.coveragePct {
+  @include ds-h3;
+  color: $ds-warning;
+}
+
+.coverageSub {
+  @include ds-text-sm;
+  color: $ds-text-faint;
+}
+
+.coverageNeed {
+  @include ds-text-sm;
+  padding-top: $ds-space-3;
+  border-top: 1px solid $ds-border;
+  color: $ds-text-muted;
+
+  strong {
+    color: $ds-text;
+    font-weight: $ds-weight;
+  }
+}
+
+// ── Calculator layout ────────────────────────────────────────────────────
+.calcWrap {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-gutter;
+  scroll-margin-top: 112px;
+}
+
+.calcGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: $ds-gutter;
+
+  @include ds-tablet { grid-template-columns: 1fr; }
+}
+
+.inputsCard {
+  gap: $ds-space-5;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-3;
+}
+
+.groupHead {
+  @include ds-text-md;
+  padding-top: $ds-space-4;
+  border-top: 1px solid $ds-border;
+  color: $ds-text;
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.groupNote {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 130px;
+  align-items: center;
+  gap: $ds-space-5;
+
+  @include ds-mobile {
+    grid-template-columns: 1fr;
+    gap: $ds-space-2;
+  }
+}
+
+.fieldLabelWrap {
+  display: flex;
+  align-items: center;
+  gap: $ds-space-2;
+  min-width: 0;
+}
+
+.fieldLabel {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+}
+
+.range {
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  accent-color: $ds-accent;
+
+  @include ds-mobile { order: 3; }
+
+  &::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 2px;
+    background: rgba($ds-white, 0.22);
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: $ds-white;
+    box-shadow: 0 0 0 1px rgba($ds-black, 0.4);
+  }
+
+  &::-moz-range-track {
+    height: 2px;
+    border-radius: 2px;
+    background: rgba($ds-white, 0.22);
+  }
+
+  &::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 50%;
+    background: $ds-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ds-focus;
+    outline-offset: 4px;
+    border-radius: $ds-radius-xs;
+  }
+}
+
+.numInput {
+  @include ds-text-md;
+  @include ds-transition(background-color, box-shadow);
+  width: 100%;
+  height: 44px;
+  padding: 0 $ds-space-4;
+  border: 0;
+  border-radius: $ds-radius-field;
+  outline: none;
+  background-color: $ds-surface;
+  box-shadow: inset 0 0 0 1px rgba($ds-white, 0.14);
+  color: $ds-text;
+  font-variant-numeric: tabular-nums;
+
+  @include ds-mobile { order: 2; }
+
+  &:hover {
+    background-color: $ds-surface-raised;
+    box-shadow: inset 0 0 0 1px $ds-border-strong;
+  }
+
+  &:focus {
+    background-color: $ds-surface;
+    box-shadow:
+      inset 0 0 0 1.5px $ds-focus,
+      0 0 0 3px $ds-focus-ring;
+  }
+}
+
+// ── Result column & cards ────────────────────────────────────────────────
+.resultsCol {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-gutter;
+}
+
+.resultCard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $ds-space-5;
+  overflow: hidden;
+  padding: $card-pad;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+
+  @include ds-mobile { padding: $ds-space-5; }
+}
+
+.resultCardAccent {
+  background-color: transparent;
+}
+
+.resultHead {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-3;
+}
+
+.resultBig {
+  @include ds-h3;
+  color: $ds-text;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultSub {
+  @include ds-text-sm;
+  color: $ds-text-faint;
+}
+
+.progressTrack {
+  height: 8px;
+  overflow: hidden;
+  border-radius: $ds-radius-xs;
+  background-color: rgba($ds-white, 0.11);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: $ds-radius-xs;
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+.progressGood { background-color: $ds-success; }
+.progressWarn { background-color: $ds-warning; }
+
+.resultRows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.resultRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $ds-space-3;
+  padding-block: $ds-space-3;
+  border-top: 1px solid $ds-border;
+
+  &:last-child { padding-bottom: 0; }
+}
+
+.rowLabel {
+  @include ds-text-sm;
+  display: flex;
+  align-items: center;
+  gap: $ds-space-2;
+  color: $ds-text;
+}
+
+.rowValueWrap {
+  display: flex;
+  align-items: center;
+  gap: $ds-space-2;
+  margin: 0;
+}
+
+.reserveTag {
+  @include ds-text-sm;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding-inline: $ds-space-3;
+  border-radius: $ds-radius-pill;
+  background-color: rgba($ds-red, 0.1);
+  color: $ds-danger;
+  white-space: nowrap;
+}
+
+.rowValue {
+  @include ds-text-sm;
+  color: $ds-text;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// ── Status banner & disclaimer ───────────────────────────────────────────
+.statusBanner {
+  display: flex;
+  flex-direction: column;
+  gap: $ds-space-2;
+  padding: $ds-space-5;
+  border-radius: $ds-radius-card;
+  transition: background-color 300ms ease;
+}
+
+.statusGood {
+  background-color: rgba($ds-green, 0.1);
+
+  .statusHead { color: $ds-success; }
+}
+
+.statusWarn {
+  background-color: rgba($ds-orange, 0.1);
+
+  .statusHead { color: $ds-warning; }
+}
+
+.statusHead {
+  @include ds-text-md;
+  display: flex;
+  align-items: center;
+  gap: $ds-space-2;
+}
+
+.statusIcon { flex-shrink: 0; }
+
+.statusDesc {
+  @include ds-text-sm;
+  color: $ds-text-muted;
+}
+
+.disclaimer {
+  @include ds-text-sm;
+  margin-top: $ds-space-2;
+  color: $ds-text-muted;
+}
+
+// Semantic text tones kept last so they override .resultBig / .rowValue / .bandValue.
+.toneGood { color: $ds-success; }
+.toneWarn { color: $ds-warning; }
+.toneBad { color: $ds-danger; }

@@ -15,6 +15,8 @@ interface ComparisonTableProps {
   highlight?: number
   /** The highlighted column sits on the accent surface instead of the tint. */
   accent?: boolean
+  /** Translucent frame around a contiguous span of columns (e.g. Pitch deck + One-pager). */
+  outline?: { start: number; span: number }
   /** Accessible table caption (visually hidden). */
   caption?: string
   className?: string
@@ -24,7 +26,7 @@ interface ComparisonTableProps {
  * Figma: «Таблица» (42:1286) / «Таблица - с выделением сегмента» (43:1391).
  * Row labels on the left, equal value columns. Scrolls horizontally on mobile.
  */
-export function ComparisonTable({ columns, rows, highlight, accent = false, caption, className }: ComparisonTableProps) {
+export function ComparisonTable({ columns, rows, highlight, accent = false, outline, caption, className }: ComparisonTableProps) {
   const accentColumn = accent && highlight != null
   const cell = (index: number) => clsx(styles.cell, index === highlight && (accentColumn ? styles.onAccent : styles.highlight))
   return (
@@ -38,6 +40,19 @@ export function ComparisonTable({ columns, rows, highlight, accent = false, capt
           >
             <AccentSurface />
           </div>
+        )}
+        {outline && (
+          <div
+            className={styles.outlineFrame}
+            style={
+              {
+                '--column': outline.start,
+                '--span': outline.span,
+                '--columns': columns.length,
+              } as CSSProperties
+            }
+            aria-hidden="true"
+          />
         )}
         <table className={styles.table}>
           {caption && <caption className={styles.caption}>{caption}</caption>}

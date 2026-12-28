@@ -103,11 +103,11 @@ describe('sitemap', () => {
     expect(lastmodOf(entries, '/press')).toBe('2026-11-02T10:00:00.000Z')
   })
 
-  it('датирует главную и /product/token-launch их контентом из CMS', async () => {
+  it('датирует главную контентом из CMS и скрывает отключённый /product/token-launch', async () => {
     const entries = await sitemap()
 
     expect(lastmodOf(entries, '8blocks.io')).toBe('2026-10-28T10:00:00.000Z')
-    expect(lastmodOf(entries, '/product/token-launch')).toBe('2026-04-09T10:00:00.000Z')
+    expect(entries.some((entry) => entry.url.endsWith('/product/token-launch'))).toBe(false)
   })
 
   it('датирует /cases и mini-кейсом, но страницу заводит только для full', async () => {

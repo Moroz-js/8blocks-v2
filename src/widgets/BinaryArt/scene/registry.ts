@@ -24,6 +24,8 @@ export const SCENE_IMAGES: Record<BinarySceneId, string | null> = {
   office: '/img/binary/office.webp',
   unicorn: '/img/binary/unicorn.webp',
   globe: '/img/binary/globe.webp',
+  'gold-bars': '/img/binary/goldBars.webp',
+  investor: '/img/binary/investor.webp',
 }
 
 const builders: Record<Exclude<BinarySceneId, 'hand-coin'>, () => Promise<{ buildScene: SceneBuilder }>> = {
@@ -47,6 +49,8 @@ const builders: Record<Exclude<BinarySceneId, 'hand-coin'>, () => Promise<{ buil
   office: () => import('./scenes/office.js'),
   unicorn: () => import('./scenes/unicorn.js'),
   globe: () => import('./scenes/globe.js'),
+  'gold-bars': () => import('./scenes/goldBars.js'),
+  investor: () => import('./scenes/investor.js'),
 }
 
 /** Prefers WebGL where a scene has a GPU renderer, otherwise Canvas 2D. */

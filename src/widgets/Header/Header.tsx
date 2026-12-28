@@ -122,7 +122,11 @@ export function Header({ nav: fullNav, className, ...flags }: HeaderProps) {
                   >
                     {group.label}
                   </button>
-                  <div id={`nav-panel-${group.id}`} className={styles.panel}>
+                  <div
+                    id={`nav-panel-${group.id}`}
+                    className={styles.panel}
+                    style={{ '--columns': Math.max(2, group.columns.length) } as CSSProperties}
+                  >
                     <Link href={group.intro.href} className={styles.intro} onClick={() => setOpenId(null)}>
                       <AccentSurface />
                       {art && <Image src={art.src} alt="" className={clsx(styles.introArt, art.className)} />}

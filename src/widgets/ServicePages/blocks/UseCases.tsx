@@ -5,17 +5,15 @@ import clsx from 'clsx'
 import { Section, Tabs } from '@/shared/ds'
 import { HeroDigits } from '@/widgets/BinaryArt/heroDigits/HeroDigits'
 import invest from '../assets/sc-usecase-invest2.webp'
-import rwa from '../assets/sc-usecase-rwa.webp'
 import defi from '../assets/sc-usecase-defi.webp'
 import gamefi from '../assets/sc-usecase-gamefi.webp'
 import iconHouse from '../assets/ic-house.svg'
-import iconBook from '../assets/ic-book.svg'
 import iconMoneybag from '../assets/ic-moneybag.svg'
 import iconGridSearch from '../assets/ic-grid-search.svg'
 import styles from './UseCases.module.scss'
 
-const IMAGES = [invest, rwa, defi, gamefi]
-const ICONS = [iconHouse, iconBook, iconMoneybag, iconGridSearch]
+const IMAGES = [invest, defi, gamefi]
+const ICONS = [iconHouse, iconMoneybag, iconGridSearch]
 
 interface UseCasesProps {
   title: string

@@ -1,0 +1,210 @@
+@use '@/shared/ds/styles' as *;
+
+.hero {
+  @include ds-bleed;
+  position: relative;
+  min-height: 700px;
+  overflow: hidden;
+
+  @include ds-mobile { min-height: 580px; }
+}
+
+.heroArt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  top: 391px;
+  left: -1781px;
+  width: 2912px;
+  height: 1841px;
+  border-radius: 0 0 28px 28px;
+  background: radial-gradient(ellipse at 70% 10%, rgba($ds-pink, 0.45), transparent 65%);
+  opacity: 0.22;
+}
+
+.artFrame {
+  position: relative;
+  max-width: $ds-content;
+  height: 100%;
+  margin-inline: auto;
+}
+
+.heroCanvas {
+  position: absolute;
+  top: 105px;
+  right: 40px;
+  width: 680px;
+  height: 520px;
+  display: block;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 30%, #000 86%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 12%, #000 72%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 30%, #000 86%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 12%, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+
+  @include ds-tablet {
+    right: -80px;
+    opacity: 0.6;
+  }
+
+  @include ds-mobile {
+    top: 120px;
+    right: -120px;
+    width: 500px;
+    height: 380px;
+    opacity: 0.45;
+  }
+}
+
+.fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba($ds-black, 0) 0%, rgba($ds-black, 0.75) 55%, $ds-bg 100%);
+}
+
+.heroContent {
+  @include ds-container;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 700px;
+  padding-top: 160px;
+  padding-bottom: 100px;
+
+  @include ds-mobile {
+    min-height: 580px;
+    padding-top: 120px;
+    padding-bottom: $ds-space-7;
+  }
+}
+
+.heroBody {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 520px;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heroTitle {
+  @include ds-h2;
+  color: $ds-text;
+  opacity: 0.9;
+}
+
+.heroDescription {
+  @include ds-text-sm;
+  max-width: 440px;
+  color: $ds-text-faint;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.methodsSection {
+  margin-top: $ds-space-7;
+}
+
+.methodsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  list-style: none;
+
+  @include ds-tablet { grid-template-columns: minmax(0, 1fr); }
+}
+
+.methodCard {
+  position: relative;
+  height: 460px;
+  border-radius: $ds-radius-card;
+  background-color: $ds-surface;
+  overflow: hidden;
+
+  @include ds-mobile {
+    height: auto;
+    min-height: 420px;
+  }
+}
+
+.methodCanvas {
+  position: absolute;
+  left: 32px;
+  top: 140px;
+  width: calc(100% - 64px);
+  height: 228px;
+  display: block;
+  pointer-events: none;
+
+  @include ds-mobile {
+    left: 20px;
+    top: 150px;
+    width: calc(100% - 40px);
+    height: 185px;
+  }
+}
+
+.methodInner {
+  position: relative;
+  height: 100%;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 240px;
+
+  @include ds-mobile {
+    padding: 20px;
+    gap: 215px;
+  }
+}
+
+.methodHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.methodTitle {
+  @include ds-h5;
+  color: $ds-text;
+}
+
+.methodQuestion {
+  @include ds-text-lg;
+  color: $ds-text-faint;
+}
+
+.methodDesc {
+  @include ds-text-sm;
+  color: $ds-text-faint;
+}
+
+.methodsNote {
+  @include ds-text-sm;
+  margin-top: $ds-space-7;
+  color: rgba($ds-white, 0.6);
+
+  a {
+    color: $ds-text;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

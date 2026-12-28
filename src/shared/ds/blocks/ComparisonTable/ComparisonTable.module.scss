@@ -40,6 +40,20 @@ $corner-mobile: 160px;
   @include ds-mobile { --corner: #{$corner-mobile}; }
 }
 
+.outlineFrame {
+  --corner: #{$corner};
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--corner) + (100% - var(--corner)) * var(--column) / var(--columns));
+  width: calc((100% - var(--corner)) * var(--span) / var(--columns));
+  border: 1px solid rgba($ds-white, 0.3);
+  border-radius: $ds-radius-card;
+  pointer-events: none;
+
+  @include ds-mobile { --corner: #{$corner-mobile}; }
+}
+
 .onAccent {
   border-right-color: transparent;
 }
@@ -86,13 +100,10 @@ $corner-mobile: 160px;
 
 .cell {
   @include ds-text-sm;
-  padding: 11px 10px;
+  padding: 12px 16px;
   border-right: 1px solid $ds-border;
   color: $ds-text;
   text-align: center;
-  white-space: nowrap;
-
-  @include ds-mobile { white-space: normal; }
 
   &:last-child {
     border-right: none;

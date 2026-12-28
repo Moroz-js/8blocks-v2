@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { siteConfig } from '@/shared/config/site'
+import { lang } from '@/shared/i18n'
 import { getBlogEnabled } from '@/shared/lib/getBlogEnabled'
 import { getResearchEnabled } from '@/shared/lib/getResearchEnabled'
 import { getPublicAuditsEnabled } from '@/shared/lib/getPublicAuditsEnabled'
@@ -10,6 +11,8 @@ import { visiblePublishedResearchWhere } from '@/shared/lib/visible-research-whe
 import { visiblePublicAuditWhere } from '@/shared/lib/public-audit-where'
 import { visibleCaseWhere } from '@/shared/lib/visible-case-where'
 import { methodologyContent } from '@/shared/content/methodology'
+import { TOKENIZATION_COUNTRIES } from '@/shared/content/tokenization'
+import { vestingBenchmarksContent } from '@/shared/content/vestingBenchmarks'
 import { getEventsEnabled } from '@/shared/lib/getEventsEnabled'
 import { visibleEventWhere } from '@/shared/lib/visible-event-where'
 import { getNonEmptyBlogCategories } from '@/shared/lib/blog-nav-categories'
@@ -49,10 +52,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const servicePages: MetadataRoute.Sitemap = siteConfig.servicesEnabled
     ? [
-        { url: `${BASE}/services`,                      lastModified: staticDate, priority: 0.9 },
-        { url: `${BASE}/services/strategic-consulting`, lastModified: staticDate, priority: 0.9 },
-        { url: `${BASE}/services/tokenomics`,           lastModified: staticDate, priority: 0.9 },
-        { url: `${BASE}/services/audit`,                lastModified: staticDate, priority: 0.9 },
+        { url: `${BASE}/services`,                       lastModified: staticDate, priority: 0.9 },
+        { url: `${BASE}/services/strategic-consulting`,  lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/tokenomics`,            lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/audit`,                 lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/tokenomics-simulation`, lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/whitepaper-writing`,    lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
+        { url: `${BASE}/services/pitch-deck`,            lastModified: new Date('2026-12-24T00:00:00.000Z'), priority: 0.9 },
       ]
     : []
 
@@ -73,6 +79,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [
           { url: `${BASE}/product/digital-assets`, lastModified: staticDate, priority: 0.8 },
           { url: `${BASE}/product/digital-assets/owners-guide`, lastModified: staticDate, priority: 0.5 },
+          ...TOKENIZATION_COUNTRIES.map((country) => ({
+            url: `${BASE}/product/tokenization/${country}`,
+            lastModified: staticDate,
+            priority: 0.7,
+          })),
         ]
       : []),
     { url: `${BASE}/product/tokenization-readiness`, lastModified: staticDate, priority: 0.8 },
@@ -80,9 +91,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/product/tokenomics-ai`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/product/calculator`, lastModified: staticDate, priority: 0.8 },
     { url: `${BASE}/product/workshop`, lastModified: staticDate, priority: 0.7 },
-    { url: `${BASE}/learn/token-vesting-benchmarks`, lastModified: staticDate, priority: 0.7 },
+    ...(lang === 'en'
+      ? [
+          { url: `${BASE}/product/rwa-deal-compare`, lastModified: new Date('2026-12-18T00:00:00.000Z'), priority: 0.7 },
+          { url: `${BASE}/product/buyback-coverage`, lastModified: new Date('2026-12-18T00:00:00.000Z'), priority: 0.7 },
+        ]
+      : []),
+    { url: `${BASE}/learn/token-vesting-benchmarks`, lastModified: new Date(vestingBenchmarksContent.updatedAt), priority: 0.7 },
     { url: `${BASE}/${methodologyContent.slug}`, lastModified: new Date(methodologyContent.updatedAt), priority: 0.8 },
+    { url: `${BASE}/methodology/rwa`, lastModified: staticDate, priority: 0.7 },
     { url: `${BASE}/about`,          lastModified: staticDate, priority: 0.6 },
+    { url: `${BASE}/for-ai-agents`,  lastModified: new Date('2026-12-18T00:00:00.000Z'), priority: 0.5 },
     { url: `${BASE}/contact`,        lastModified: staticDate, priority: 0.5 },
     { url: `${BASE}/privacy-policy`, lastModified: staticDate, priority: 0.3 },
     { url: `${BASE}/terms`,          lastModified: staticDate, priority: 0.3 },
@@ -91,7 +110,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Ветка catch (Payload недоступен): те же URL, но с датой релиза вместо даты контента.
   const fallbackContentPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: staticDate, priority: 1.0 },
-    { url: `${BASE}/product/token-launch`, lastModified: staticDate, priority: 0.8 },
+    ...(siteConfig.tokenLaunchEnabled
+      ? [{ url: `${BASE}/product/token-launch`, lastModified: staticDate, priority: 0.8 }]
+      : []),
     { url: `${BASE}/press`, lastModified: staticDate, priority: 0.5 },
     { url: `${BASE}/cases`, lastModified: staticDate, priority: 0.7 },
     ...(hasVisibleBlog ? [{ url: `${BASE}/blog`, lastModified: staticDate, priority: 0.8 }] : []),
@@ -216,20 +237,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const pressDocs = (
       await payload.find({ collection: 'media-mentions', limit: 1000, depth: 0 })
     ).docs
-    const launchModuleDocs = (
-      await payload.find({ collection: 'launch-modules', limit: 100, depth: 0 })
-    ).docs
+    const launchModuleDocs = siteConfig.tokenLaunchEnabled
+      ? (await payload.find({ collection: 'launch-modules', limit: 100, depth: 0 })).docs
+      : []
 
     // Страницы, чей контент живёт в CMS: дата — свежайший элемент того, что на них показано.
     // Главная выводит анонсы последних статей, /press — упоминания в СМИ,
-    // /product/token-launch — состав и цены модулей запуска.
+    // /product/token-launch — состав и цены модулей запуска (если включён).
     const contentPages: MetadataRoute.Sitemap = [
       { url: BASE, lastModified: newestUpdatedAt(articleDocs), priority: 1.0 },
-      {
-        url: `${BASE}/product/token-launch`,
-        lastModified: newestUpdatedAt(launchModuleDocs),
-        priority: 0.8,
-      },
+      ...(siteConfig.tokenLaunchEnabled
+        ? [
+            {
+              url: `${BASE}/product/token-launch`,
+              lastModified: newestUpdatedAt(launchModuleDocs),
+              priority: 0.8,
+            },
+          ]
+        : []),
       { url: `${BASE}/press`, lastModified: newestUpdatedAt(pressDocs), priority: 0.5 },
       { url: `${BASE}/cases`, lastModified: newestUpdatedAt(caseDocs), priority: 0.7 },
       ...(hasVisibleBlog

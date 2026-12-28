@@ -1,4 +1,5 @@
 import type { OptionId, PathId, PillarId, QuestionId, StatusId } from '@/shared/lib/platform/readiness/scoring'
+import { withCalendlyUtm } from '@/shared/lib/calendly'
 
 interface OptionCopy {
   label: string
@@ -98,6 +99,7 @@ export interface ReadinessContent {
 }
 
 const CALL = 'https://calendly.com/care-8blocks/intro'
+const call = (placement: string) => withCalendlyUtm(CALL, { utm_medium: 'readiness', utm_content: placement })
 const FAQ_FOOTER = { text: 'Have other questions not mentioned?', link: 'Contact us', href: '/contact' }
 
 export const readiness: ReadinessContent = {
@@ -496,7 +498,7 @@ export const readiness: ReadinessContent = {
   team: {
     title: 'We are trying\nto determine whether\na real business case exists',
     description: 'before you spend money on legal or technical implementation.',
-    primary: { label: 'Book the free 45-min call', href: CALL },
+    primary: { label: 'Book the free 45-min call', href: call('check_team') },
     secondary: { label: 'Or check your readiness first', href: '#quiz' },
   },
   faq: {
@@ -556,7 +558,7 @@ export const readiness: ReadinessContent = {
     feasibility: {
       title: '45-minute feasibility call',
       description: 'Not a sales call — the next diagnostic step. Your case → structure → blockers → next step.',
-      primary: { label: 'Discuss my asset structure', href: CALL },
+      primary: { label: 'Discuss my asset structure', href: call('result_feasibility') },
       restart: 'Start over',
     },
     route: {
@@ -610,7 +612,7 @@ export const readiness: ReadinessContent = {
           description: 'The realistic path with ranges — or the reasons to wait.',
         },
       ],
-      action: { label: 'Book the call', href: CALL },
+      action: { label: 'Book the call', href: call('result_call') },
     },
     guide: {
       title: 'The owner’s guide,\non one page.',

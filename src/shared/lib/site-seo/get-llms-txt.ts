@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { siteConfig } from '@/shared/config/site'
+import { TOKENIZATION_COUNTRIES, tokenization } from '@/shared/content/tokenization'
 import { lang, t } from '@/shared/i18n'
 import { getBlogEnabled } from '@/shared/lib/getBlogEnabled'
 import { getResearchEnabled } from '@/shared/lib/getResearchEnabled'
@@ -83,14 +84,18 @@ export const getLlmsTxt = cache(async (): Promise<string> => {
   if (siteConfig.digitalAssetsEnabled) {
     lines.push(
       link(
-        t({ ru: 'Стратегия цифровых активов', en: 'Digital Asset Strategy' }),
+        t({ ru: 'Консалтинг по токенизации', en: 'Tokenization Consulting' }),
         '/product/digital-assets',
         t({
-          ru: 'Стратегия токенизации реальных активов и структурирования инвестиционных прав.',
-          en: 'Digital-asset strategy for real assets and investable rights.',
+          ru: 'Привлечение капитала через токенизацию реального актива: структура, юрисдикция, запуск.',
+          en: 'Raising capital by tokenizing a real asset: structure, jurisdiction, launch.',
         }),
       ),
     )
+    for (const country of TOKENIZATION_COUNTRIES) {
+      const { label, meta } = tokenization[country]
+      lines.push(link(label, `/product/tokenization/${country}`, meta.description))
+    }
     lines.push(
       link(
         t({ ru: 'Гид владельца', en: "Owner's Guide" }),

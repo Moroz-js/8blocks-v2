@@ -41,6 +41,8 @@ export const siteConfig = {
   blogEnabled: true,
   /** When false, /product/digital-assets returns 404 and nav links are hidden. */
   digitalAssetsEnabled: true,
+  /** When false, /product/token-launch returns 404 and is hidden from navigation and sitemap. */
+  tokenLaunchEnabled: false,
   /** When false, the events link is hidden from the navigation. */
   eventsEnabled: true,
 } as const
@@ -73,7 +75,9 @@ export const navGroups: NavGroup[] = [
   {
     label: t({ ru: 'Продукты', en: 'Products' }),
     items: [
-      { label: t({ ru: 'Запуск токена с Fibonacci и BingX', en: 'Token launch with Fibonacci & BingX' }), href: '/product/token-launch', section: t({ ru: 'Токеномика', en: 'Tokenomics' }) },
+      ...(siteConfig.tokenLaunchEnabled
+        ? [{ label: t({ ru: 'Запуск токена с Fibonacci и BingX', en: 'Token launch with Fibonacci & BingX' }), href: '/product/token-launch', section: t({ ru: 'Токеномика', en: 'Tokenomics' }) }]
+        : []),
       { label: t({ ru: 'Калькулятор токеномики', en: 'Calculator' }), href: '/product/calculator', section: t({ ru: 'Токеномика', en: 'Tokenomics' }) },
       { label: t({ ru: 'Бенчмарки вестинга токенов', en: 'Token Vesting Benchmarks' }), href: '/learn/token-vesting-benchmarks', section: t({ ru: 'Токеномика', en: 'Tokenomics' }) },
       { label: 'Tokenomics AI', href: '/product/tokenomics-ai', section: t({ ru: 'Токеномика', en: 'Tokenomics' }) },

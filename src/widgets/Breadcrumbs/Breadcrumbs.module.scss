@@ -1,0 +1,66 @@
+@use '@/shared/ds/styles' as *;
+
+// Header heights (Header.module.scss): heroes marked data-under-header start under the header.
+$header: 92px;
+$header-mobile: 64px;
+
+// Zero-height layer at the top of <main>: the crumbs lie over the first block without moving it.
+.anchor {
+  position: relative;
+  z-index: 2;
+  height: 0;
+}
+
+.crumbs {
+  @include ds-container;
+  position: absolute;
+  top: $ds-space-5;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+
+  :global(body:has([data-under-header])) & { top: calc(#{$header} + #{$ds-space-5}); }
+
+  @include ds-tablet {
+    top: $ds-space-4;
+
+    :global(body:has([data-under-header])) & { top: calc(#{$header-mobile} + #{$ds-space-4}); }
+  }
+}
+
+// Declares the dark theme itself, like the header, so it also works on v1 pages.
+.list {
+  @include ds-theme-dark;
+  @include ds-text-sm;
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  color: $ds-text;
+  list-style: none;
+  pointer-events: auto;
+
+  // One line: on narrow screens the parents are cut with an ellipsis first, then the page itself.
+  li {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  li:first-child { flex-shrink: 0; }
+  li:last-child { flex-shrink: 0.2; }
+
+  li + li::before {
+    content: '·';
+    margin-inline: 0.4em;
+    color: $ds-pink;
+  }
+
+  a {
+    color: $ds-text;
+    @include ds-transition(color);
+
+    &:hover { color: $ds-accent; }
+  }
+}

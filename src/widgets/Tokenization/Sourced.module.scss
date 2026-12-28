@@ -1,0 +1,23 @@
+@use '@/shared/ds/styles' as *;
+
+// Mockup: 16px pill, 10px label; the DS step is Text XS.
+.chip {
+  @include ds-text-xs;
+  @include ds-transition(color, background-color);
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 $ds-space-2;
+  border-radius: $ds-radius-md;
+  background-color: $ds-surface-raised;
+  color: $ds-text-faint;
+  white-space: nowrap;
+  vertical-align: 1px;
+  text-decoration: none;
+
+  &:hover {
+    background-color: $ds-accent;
+    color: $ds-text;
+  }
+}

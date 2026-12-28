@@ -1,6 +1,9 @@
 import { Container } from '@/shared/ui'
 import { ownersGuideContent } from '@/shared/content/ownersGuide'
+import { withCalendlyUtm } from '@/shared/lib/calendly'
 import styles from './OwnersGuide.module.scss'
+
+const ctaHref = withCalendlyUtm('https://calendly.com/care-8blocks/intro', { utm_medium: 'owners_guide' })
 
 export function OwnersGuide() {
   return (
@@ -26,7 +29,7 @@ export function OwnersGuide() {
 
         <div className={styles.cta}>
           <p>{ownersGuideContent.cta}</p>
-          <a href="https://calendly.com/care-8blocks/intro" target="_blank" rel="noopener noreferrer">
+          <a href={ctaHref} target="_blank" rel="noopener noreferrer">
             {ownersGuideContent.ctaLabel} →
           </a>
         </div>

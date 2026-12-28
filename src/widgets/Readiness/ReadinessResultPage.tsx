@@ -11,6 +11,7 @@ import {
   type Answers,
   type StatusId,
 } from '@/shared/lib/platform/readiness/scoring'
+import { withCalendlyUtm } from '@/shared/lib/calendly'
 import { CallSteps } from '@/widgets/ServicePages/blocks/CallSteps'
 import { CoverCard } from '@/widgets/ServicePages/blocks/CoverCard'
 import { ServiceFaq } from '@/widgets/ServicePages/blocks/ServiceFaq'
@@ -150,7 +151,7 @@ export function ReadinessResultPage({ answers, content }: { answers: Answers; co
           size="md"
           title={result.feasibility.title}
           description={result.feasibility.description}
-          primary={result.feasibility.primary}
+          primary={{ ...result.feasibility.primary, href: withCalendlyUtm(result.feasibility.primary.href, { utm_campaign: status }) }}
           secondary={{ label: result.feasibility.restart, href: `${CHECK_PATH}#quiz` }}
         />
       </Section>
@@ -205,7 +206,7 @@ export function ReadinessResultPage({ answers, content }: { answers: Answers; co
         title={result.call.title}
         imageAlt={result.call.imageAlt}
         steps={result.call.steps}
-        action={result.call.action}
+        action={{ ...result.call.action, href: withCalendlyUtm(result.call.action.href, { utm_campaign: status }) }}
         imageFirst
       />
 

@@ -17,6 +17,8 @@ interface SectionProps extends Omit<ComponentPropsWithoutRef<'section'>, 'title'
   bleed?: boolean
   /** Narrow centred column (FAQ, form): 720px. */
   narrow?: boolean
+  /** `h3` — Heading 3 (Figma); `h4` — Heading 4 (project 2 tokenization pages). */
+  titleSize?: 'h3' | 'h4'
 }
 
 /**
@@ -31,11 +33,12 @@ export function Section({
   actions,
   bleed = false,
   narrow = false,
+  titleSize = 'h3',
   className,
   children,
   ...props
 }: SectionProps) {
-  const heading = title && <h2 className={clsx(styles.title, sheen && styles.sheen)}>{title}</h2>
+  const heading = title && <h2 className={clsx(styles.title, titleSize === 'h4' && styles.h4, sheen && styles.sheen)}>{title}</h2>
   return (
     <section className={clsx(styles.section, bleed && styles.bleed, className)} {...props}>
       {(title || actions) && (

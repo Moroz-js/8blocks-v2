@@ -1,0 +1,20 @@
+@use '@/shared/ds/styles' as *;
+
+// Outranks PostGrid's three columns regardless of stylesheet order.
+div.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  @include ds-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include ds-mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.grade {
+  display: inline-flex;
+  align-items: baseline;
+  gap: $ds-space-2;
+}
+
+.rating {
+  @include ds-text-lg;
+  color: $ds-accent;
+}
