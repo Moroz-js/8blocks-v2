@@ -39,7 +39,7 @@ export const eventsContent = {
 /** Events hub and event page, design system v2. `{n}` / `{country}` are filled in by the widget. */
 export const eventsHubContent = {
   heroTitle: 'Meet us at events',
-  heroText: "Meet the 8Blocks team at conferences, industry events and online talks. See where we're heading next and book a meeting.",
+  heroText: "Meet the 8Blocks team at conferences, industry events and online talks. See where we've been and where we're heading next, and book a meeting.",
   requestMeeting: 'Request a meeting',
   eventDetails: 'Event details',
   upcomingTitle: 'Upcoming events',
