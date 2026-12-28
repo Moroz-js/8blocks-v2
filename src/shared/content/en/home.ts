@@ -40,7 +40,7 @@ export const home = {
     stats: [
       { value: '$180M+', label: 'raised by clients before TGE' },
       { value: '9 years', label: 'building token economies' },
-      { value: '30+', label: 'partners across exchanges, market making, security, and media' },
+      { value: '100+', label: 'partners across exchanges, market making, security, and media' },
     ],
     offices: 'Offices in Zug, Dubai, and Berlin. Clients across Europe, the US, and MENA.',
   },

@@ -591,7 +591,7 @@ const workshop = {
     title: 'Your workshop fee counts toward full design',
     description:
       'Continue with full tokenomics design at 8Blocks, and the workshop fee is deducted from the project cost.',
-    action: { label: 'Learn about full tokenomics design', href: '/services/tokenomics' },
+    action: { label: 'Explore full design', href: '/services/tokenomics' },
   },
   steps: {
     title: 'Three steps to ready concepts',
@@ -645,7 +645,7 @@ const workshop = {
     stats: [
       { value: '$180M+', label: 'raised by clients before TGE' },
       { value: '9 years', label: 'building token economies' },
-      { value: '30+', label: 'partners across exchanges, market making, security, and media' },
+      { value: '100+', label: 'partners across exchanges, market making, security, and media' },
     ],
     offices: 'Offices in Zug, Dubai, and Berlin. Clients across Europe, the US, and MENA.',
   },
@@ -832,7 +832,7 @@ const whitepaper = {
     twitterDescription: 'We turn your roadmap, tokenomics and product docs into a clear whitepaper.',
   },
   hero: {
-    title: 'Get a whitepaper investors trust',
+    title: 'Get a crypto whitepaper investors can trust',
     description:
       'We turn your roadmap, tokenomics and product docs into a clear whitepaper for investors and exchanges.',
     cta: { label: 'Book a free call', href: '/contact' },

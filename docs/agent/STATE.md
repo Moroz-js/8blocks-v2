@@ -1,9 +1,11 @@
 # Состояние
 
-Обновлено: 2026-12-24.
+Обновлено: 2026-12-28.
 
 ## Проверено
 
+- 2026-12-28, staging (выложено на EN и RU staging по SSH):
+  - **Текстовые правки по запросу Вани:** заменено `30+` → `100+` партнёров на `/`, `/ru`, `/product/workshop`, `/ru/product/workshop`, `/about`, `/ru/about`; на EN `/services/whitepaper-writing` обновлён H1 (`Get a crypto whitepaper investors can trust`); на EN `/product/workshop` сокращена кнопка в блоке зачёта стоимости до `Explore full design`.
 - 2026-12-24, staging (выложено на EN и RU staging по SSH):
   - **Скрыта страница `/product/token-launch`** (по запросу Вани): добавлен флаг `siteConfig.tokenLaunchEnabled: false` — страница отдаёт `404`, убрана из мегаменю и футера (`siteNav.ts`, EN + RU) и из `sitemap.ts` (код и коллекция Payload сохранены).
   - **Обновление 4 страниц услуг и 3 новых страницы (EN и RU)** по Google Doc и макетам дизайнера (`8blocks-pages`):
